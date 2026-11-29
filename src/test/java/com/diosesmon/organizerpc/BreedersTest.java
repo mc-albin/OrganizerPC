@@ -44,6 +44,24 @@ class BreedersTest {
     }
 
     @Test
+    void neverShinyCastratedOrOtherSize() {
+        int[] iv = {31, 5, 5, 5, 5, 5};
+        var g = EnumSet.of(EggGroupKey.FIELD);
+        var normal = new PokemonInfo(UUID.randomUUID(), "x", "cobblemon:x", 1, 1, iv, g, false, PokemonInfo.MALE, 1F, false);
+        assertTrue(Breeders.isBreeder(normal, false));
+        // Shiny: no hay crianza de shiny, se perdería
+        assertFalse(Breeders.isBreeder(new PokemonInfo(UUID.randomUUID(), "x", "cobblemon:x", 1, 1, iv, g, true, PokemonInfo.MALE, 1F, false), false));
+        // Castrado: la guardería no lo acepta
+        assertFalse(Breeders.isBreeder(new PokemonInfo(UUID.randomUUID(), "x", "cobblemon:x", 1, 1, iv, g, false, PokemonInfo.MALE, 1F, true), false));
+        // Solo el tamaño normal (Average 0.91-1.2)
+        assertTrue(Breeders.isBreeder(new PokemonInfo(UUID.randomUUID(), "x", "cobblemon:x", 1, 1, iv, g, false, PokemonInfo.MALE, 0.91F, false), false));
+        assertTrue(Breeders.isBreeder(new PokemonInfo(UUID.randomUUID(), "x", "cobblemon:x", 1, 1, iv, g, false, PokemonInfo.MALE, 1.2F, false), false));
+        assertFalse(Breeders.isBreeder(new PokemonInfo(UUID.randomUUID(), "x", "cobblemon:x", 1, 1, iv, g, false, PokemonInfo.MALE, 0.6F, false), false));
+        assertFalse(Breeders.isBreeder(new PokemonInfo(UUID.randomUUID(), "x", "cobblemon:x", 1, 1, iv, g, false, PokemonInfo.MALE, 1.5F, false), false));
+        assertFalse(Breeders.isBreeder(normal, false, false));
+    }
+
+    @Test
     void lineFormat() {
         UUID id = UUID.fromString("00000000-0000-0000-0000-000000000001");
         var e = new Breeders.Entry(445, "Garchomp", PokemonInfo.FEMALE, EnumSet.of(EggGroupKey.DRAGON, EggGroupKey.MONSTER),

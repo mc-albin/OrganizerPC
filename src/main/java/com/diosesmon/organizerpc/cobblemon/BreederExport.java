@@ -80,7 +80,8 @@ public final class BreederExport {
         if (cfg.noWiki.contains(p.getUuid()) || cfg.pairOf(p.getUuid()) != null) return;
         PokemonInfo info = PcReader.info(p);
         // Muy raros (iniciales, fósiles…): con el filtro puesto no son breeders (siguen en la lista para ver crías)
-        boolean fits = Breeders.isBreeder(info, cfg.breedDitto);
+        // Shinys, castrados y tamaños distintos del normal nunca son breeders (van con «S»)
+        boolean fits = Breeders.isBreeder(info, cfg.breedDitto, com.diosesmon.organizerpc.gui.SizeVariation.isAverage(info.scale()));
         boolean rare = fits && cfg.breedNoUltra && com.diosesmon.organizerpc.core.UltraRare.is(info.dex());
         boolean breeder = fits && !rare;
         String species = p.getSpecies().getTranslatedName().getString();

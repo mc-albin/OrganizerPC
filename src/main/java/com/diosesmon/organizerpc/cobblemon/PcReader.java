@@ -61,7 +61,7 @@ public final class PcReader {
                 : p.getSpecies().getTranslatedName().getString();
         PokemonInfo info = new PokemonInfo(p.getUuid(), name, p.getSpecies().getResourceIdentifier().toString(),
                 p.getSpecies().getNationalPokedexNumber(),
-                p.getLevel(), ivs, EggGroupData.lookup(p), p.getShiny(), gender(p), scale(p));
+                p.getLevel(), ivs, EggGroupData.lookup(p), p.getShiny(), gender(p), scale(p), castrated(p));
         CACHE.put(p, info);
         return info;
     }
@@ -71,6 +71,17 @@ public final class PcReader {
             return p.getScaleModifier();
         } catch (Exception e) {
             return 1F;
+        }
+    }
+
+    /** Clave que pone la guardería del servidor (mod diosesmon) al castrar: ese Pokémon ya no cría. */
+    public static final String CASTRATED_KEY = "daycareCastrated";
+
+    public static boolean castrated(Pokemon p) {
+        try {
+            return p.getPersistentData().getBoolean(CASTRATED_KEY);
+        } catch (Exception e) {
+            return false;
         }
     }
 

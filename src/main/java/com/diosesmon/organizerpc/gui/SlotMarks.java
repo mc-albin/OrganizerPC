@@ -113,6 +113,17 @@ final class SlotMarks {
         }
     }
 
+    /** Castrado: señal roja de prohibido (círculo con una barra blanca), 7×7 con su esquina en (x, y). */
+    static void castrated(DrawContext ctx, int x, int y) {
+        int x0 = x + 1;
+        ctx.fill(x0 + 2, y, x0 + 5, y + 7, 0xFF1A0A0C);
+        ctx.fill(x0, y + 2, x0 + 7, y + 5, 0xFF1A0A0C);
+        ctx.fill(x0 + 1, y + 1, x0 + 6, y + 6, 0xFF1A0A0C);
+        ctx.fill(x0 + 2, y + 1, x0 + 5, y + 6, 0xFFE5484D);
+        ctx.fill(x0 + 1, y + 2, x0 + 6, y + 5, 0xFFE5484D);
+        ctx.fill(x0 + 2, y + 3, x0 + 5, y + 4, 0xFFFFFFFF);
+    }
+
     static void render(OrganizerPanel p, DrawContext ctx, int mx, int my) {
         var cfg = p.cfg();
         Category highlight = p.highlightedCategory();
@@ -120,7 +131,7 @@ final class SlotMarks {
         boolean locked = p.locked(p.currentBox());
         boolean searching = Search.active();
         boolean tint = locked && cfg.lockTint, borders = Borders.any(cfg);
-        if (!cfg.showIvBadges && highlight == null && PanelState.selection.isEmpty() && !tint && !marking && !searching && !borders) return;
+        if (!cfg.showIvBadges && !cfg.castratedMark && highlight == null && PanelState.selection.isEmpty() && !tint && !marking && !searching && !borders) return;
 
         Ui ui = new Ui(Ui.Mode.DRAW, ctx, mx, my);
         int size = StorageSlot.SIZE;
@@ -146,6 +157,7 @@ final class SlotMarks {
             }
             if (borders) Borders.slot(ui, ctx, x, y, size, mon, cfg);
             if (cfg.showIvBadges) ivBar(ctx, x, y, info);
+            if (cfg.castratedMark && info.castrated()) castrated(ctx, x, y + size - 8);
             if (searching) {
                 // Búsqueda: los que coinciden se iluminan, el resto se oscurece.
                 if (Search.hit(mon.getUuid())) {
@@ -156,7 +168,7 @@ final class SlotMarks {
                 }
             }
         }
-        if (cfg.showIvBadges) p.partyIvMarks(ctx);
+        if (cfg.showIvBadges || cfg.castratedMark) p.partyIvMarks(ctx);
         if (tint) {
             int[] g = p.gridRect();
             if (g != null) {

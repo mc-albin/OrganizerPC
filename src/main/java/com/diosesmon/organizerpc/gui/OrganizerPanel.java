@@ -277,7 +277,11 @@ public final class OrganizerPanel {
         for (var slot : partySlots()) {
             Pokemon mon = slot.getPokemon();
             // Más abajo que en las cajas: abajo a la derecha del hueco del equipo va el objeto equipado
-            if (mon != null) SlotMarks.ivBar(ctx, slot.getX(), slot.getY() + 6, PcReader.info(mon));
+            if (mon == null) continue;
+            var info = PcReader.info(mon);
+            var c = cfg();
+            if (c.showIvBadges) SlotMarks.ivBar(ctx, slot.getX(), slot.getY() + 6, info);
+            if (c.castratedMark && info.castrated()) SlotMarks.castrated(ctx, slot.getX(), slot.getY() + StorageSlot.SIZE - 2);
         }
     }
 

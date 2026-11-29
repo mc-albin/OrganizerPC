@@ -15,10 +15,16 @@ import java.util.UUID;
  * @param eggGroups grupos huevo reales; vacío si no se pudieron determinar.
  * @param gender {@link #MALE}, {@link #FEMALE}, {@link #GENDERLESS} o {@link #UNKNOWN}.
  * @param scale modificador de tamaño (1 = normal; lo cambia el mod de tamaños).
+ * @param castrated castrado en la guardería del servidor: ya no puede criar.
  */
 public record PokemonInfo(UUID uuid, String name, String speciesId, int dex, int level, int[] ivs,
-                          Set<EggGroupKey> eggGroups, boolean shiny, int gender, float scale) {
+                          Set<EggGroupKey> eggGroups, boolean shiny, int gender, float scale, boolean castrated) {
     public static final int UNKNOWN = 0, MALE = 1, FEMALE = 2, GENDERLESS = 3;
+
+    public PokemonInfo(UUID uuid, String name, String speciesId, int dex, int level, int[] ivs,
+                       Set<EggGroupKey> eggGroups, boolean shiny, int gender, float scale) {
+        this(uuid, name, speciesId, dex, level, ivs, eggGroups, shiny, gender, scale, false);
+    }
 
     public PokemonInfo(UUID uuid, String name, String speciesId, int dex, int level, int[] ivs,
                        Set<EggGroupKey> eggGroups, boolean shiny, int gender) {

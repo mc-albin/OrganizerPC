@@ -36,8 +36,21 @@ final class Icons {
         return new ItemStack(item == Items.AIR ? fallback : item);
     }
 
-    /** Color de cada estadística. */
+    /** Color de cada estadística (con la opción para daltónicos, otra paleta). */
     static int statColor(StatKey s) {
+        var cfg = com.diosesmon.organizerpc.OrganizerPCClient.config();
+        if (cfg != null && cfg.colorBlind) {
+            // Paleta Okabe-Ito: se distingue con cualquier tipo de daltonismo. Defensa blanca y Defensa Especial
+            // amarilla (antes casi iguales); PS verde azulado y Ataque bermellón (antes verde y rojo)
+            return switch (s) {
+                case HP -> 0xFF009E73;              // verde azulado
+                case ATTACK -> 0xFFD55E00;          // bermellón
+                case DEFENCE -> 0xFFFFFFFF;         // blanco
+                case SPECIAL_ATTACK -> 0xFFCC79A7;  // rosa
+                case SPECIAL_DEFENCE -> 0xFFF0E442; // amarillo
+                case SPEED -> 0xFF56B4E9;           // celeste
+            };
+        }
         return switch (s) {
             case HP -> 0xFF4CD07D;              // verde
             case ATTACK -> 0xFFFF5C5C;          // rojo

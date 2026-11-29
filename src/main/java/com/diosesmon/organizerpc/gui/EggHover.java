@@ -47,6 +47,7 @@ final class EggHover {
         if (eggs) {
             for (EggGroupKey g : cachedGroups) names.add(g.label);
             if (names.isEmpty()) names.add("Desconocido");
+            if (PcReader.info(mon).castrated()) names.add("Castrado");
         }
         // Crianza de la wiki: a qué crianza y pareja va, qué paso y si cambia de género.
         List<String> wiki = new ArrayList<>();

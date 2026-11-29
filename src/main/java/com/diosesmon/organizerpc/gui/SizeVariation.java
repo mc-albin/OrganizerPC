@@ -18,7 +18,7 @@ import java.util.Locale;
  * (config/cobblemonsizevariation/sizes/&lt;algoritmo&gt;.json) y clasifica el modificador de
  * tamaño de cada Pokémon. Si el mod no está, usa los rangos «basic» por defecto.
  */
-final class SizeVariation {
+public final class SizeVariation {
     record Size(String name, float min, float max, int color) {
     }
 
@@ -86,6 +86,14 @@ final class SizeVariation {
             }
         }
         return best == null ? "" : best.name();
+    }
+
+    /** ¿Tamaño normal («Average»)? Si la configuración del mod no tiene ese nombre, usa el rango por defecto. */
+    public static boolean isAverage(float scale) {
+        for (Size s : sizes()) {
+            if (s.name().equalsIgnoreCase("average")) return "average".equalsIgnoreCase(sizeOf(scale));
+        }
+        return com.diosesmon.organizerpc.core.Breeders.averageScale(scale);
     }
 
     /** Tamaño escrito en la búsqueda (inglés del mod o español), o null. */

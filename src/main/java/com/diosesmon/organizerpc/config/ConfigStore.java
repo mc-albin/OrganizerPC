@@ -123,6 +123,8 @@ public final class ConfigStore {
         o.addProperty("breedDitto", cfg.breedDitto);
         o.addProperty("breedNoUltra", cfg.breedNoUltra);
         o.addProperty("lockTint", cfg.lockTint);
+        o.addProperty("castratedMark", cfg.castratedMark);
+        o.addProperty("colorBlind", cfg.colorBlind);
         o.addProperty("borderLegend", cfg.borderLegend);
         o.addProperty("borderShiny", cfg.borderShiny);
         o.addProperty("borderUltra", cfg.borderUltra);
@@ -237,6 +239,8 @@ public final class ConfigStore {
         cfg.breedDitto = o.has("breedDitto") && o.get("breedDitto").getAsBoolean();
         if (o.has("breedNoUltra")) cfg.breedNoUltra = o.get("breedNoUltra").getAsBoolean();
         if (o.has("lockTint")) cfg.lockTint = o.get("lockTint").getAsBoolean();
+        if (o.has("castratedMark")) cfg.castratedMark = o.get("castratedMark").getAsBoolean();
+        cfg.colorBlind = o.has("colorBlind") && o.get("colorBlind").getAsBoolean();
         cfg.borderLegend = o.has("borderLegend") && o.get("borderLegend").getAsBoolean();
         cfg.borderShiny = o.has("borderShiny") && o.get("borderShiny").getAsBoolean();
         cfg.borderUltra = o.has("borderUltra") && o.get("borderUltra").getAsBoolean();

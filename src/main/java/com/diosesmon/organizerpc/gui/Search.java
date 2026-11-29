@@ -37,6 +37,8 @@ final class Search {
     static final Set<Integer> genders = new java.util.TreeSet<>();
     /** Solo shinys. */
     static boolean shinyOnly;
+    /** Solo castrados (no pueden criar). */
+    static boolean castratedOnly;
     /** Generaciones marcadas (1 a 9), por número de Pokédex. Vacío: todas. */
     static final Set<Integer> gens = new java.util.TreeSet<>();
     /** Último nº de Pokédex de cada generación: Gen 1 hasta el 151, Gen 2 hasta el 251… */
@@ -61,7 +63,7 @@ final class Search {
     }
 
     static boolean filterActive() {
-        if (!groups.isEmpty() || count >= 0 || !genders.isEmpty() || shinyOnly || !sizes.isEmpty() || !gens.isEmpty()) return true;
+        if (!groups.isEmpty() || count >= 0 || !genders.isEmpty() || shinyOnly || castratedOnly || !sizes.isEmpty() || !gens.isEmpty()) return true;
         for (int v : stats) if (v >= 0) return true;
         return false;
     }
@@ -76,6 +78,7 @@ final class Search {
         gens.clear();
         sizes.clear();
         shinyOnly = false;
+        castratedOnly = false;
         eggOnly = false;
         eggExact = false;
         countOrMore = false;
@@ -90,7 +93,7 @@ final class Search {
 
     // ------------------------------------------------------------------ texto
 
-    private sealed interface Term permits StatTerm, CountTerm, GroupTerm, NameTerm, DexTerm, GenderTerm, ShinyTerm, SizeTerm, PairTerm {
+    private sealed interface Term permits StatTerm, CountTerm, GroupTerm, NameTerm, DexTerm, GenderTerm, ShinyTerm, CastratedTerm, SizeTerm, PairTerm {
     }
 
     private record StatTerm(StatKey stat, int value) implements Term {
@@ -110,6 +113,9 @@ final class Search {
     }
 
     private record ShinyTerm() implements Term {
+    }
+
+    private record CastratedTerm() implements Term {
     }
 
     /** Pareja de crianza «p1», «p2»… */
@@ -193,6 +199,10 @@ final class Search {
                 out.add(new ShinyTerm());
                 continue;
             }
+            if (t.equals("castrado") || t.equals("castrada") || t.equals("castrados") || t.equals("castradas")) {
+                out.add(new CastratedTerm());
+                continue;
+            }
             String size = SizeVariation.byToken(t);
             if (size != null) {
                 out.add(new SizeTerm(size));
@@ -220,6 +230,7 @@ final class Search {
                 case DexTerm d -> d.from() == d.to() ? "· Pokédex nº " + d.from() : "· Pokédex del " + d.from() + " al " + d.to();
                 case GenderTerm g -> "· " + genderLabel(g.gender());
                 case ShinyTerm s -> "· Shiny";
+                case CastratedTerm c -> "· Castrado";
                 case PairTerm pt -> "· Pareja P" + pt.number();
                 case SizeTerm z -> "· Tamaño " + z.size();
             });
@@ -231,6 +242,7 @@ final class Search {
         }
         if (!gens.isEmpty()) l.add("· Filtro: generación " + String.join(" o ", gens.stream().map(String::valueOf).toList()));
         if (shinyOnly) l.add("· Filtro: shiny");
+        if (castratedOnly) l.add("· Filtro: castrados");
         if (!sizes.isEmpty()) l.add("· Filtro: tamaño " + String.join(" o ", sizes));
         if (!genders.isEmpty()) {
             List<String> gl = new ArrayList<>();
@@ -255,6 +267,7 @@ final class Search {
             return false;
         }
         if (shinyOnly && !p.shiny()) return false;
+        if (castratedOnly && !p.castrated()) return false;
         if (!sizes.isEmpty() && !sizes.contains(SizeVariation.sizeOf(p.scale()))) return false;
         for (StatKey k : StatKey.values()) {
             int want = stats[k.ordinal()];
@@ -274,6 +287,7 @@ final class Search {
                 case DexTerm d -> p.dex() >= d.from() && p.dex() <= d.to();
                 case GenderTerm g -> p.gender() == g.gender();
                 case ShinyTerm s -> p.shiny();
+                case CastratedTerm c -> p.castrated();
                 case PairTerm pt -> {
                     var bp = com.diosesmon.organizerpc.OrganizerPCClient.config().pairOf(p.uuid());
                     yield bp != null && bp.number == pt.number();
@@ -298,7 +312,7 @@ final class Search {
     private static String key() {
         int pairsHash = 0;
         for (var bp : com.diosesmon.organizerpc.OrganizerPCClient.config().pairs) pairsHash = pairsHash * 31 + bp.number * 7 + bp.members.hashCode();
-        return pairsHash + "|" + text + "|" + groups + "|" + eggOnly + eggExact + countOrMore + "|" + genders + "|" + gens + "|" + shinyOnly + "|" + sizes + "|" + java.util.Arrays.toString(stats) + "|" + count;
+        return pairsHash + "|" + text + "|" + groups + "|" + eggOnly + eggExact + countOrMore + "|" + genders + "|" + gens + "|" + shinyOnly + castratedOnly + "|" + sizes + "|" + java.util.Arrays.toString(stats) + "|" + count;
     }
 
     static String genderLabel(int g) {
@@ -436,7 +450,7 @@ final class Search {
         }
         ry += 15;
 
-        ui.small(lx, ry, "Shiny y tamaño", Ui.TEXT_DIM);
+        ui.small(lx, ry, "Shiny, castrado y tamaño", Ui.TEXT_DIM);
         ry += 9;
         List<SizeVariation.Size> svs = SizeVariation.sizes();
         int cols = 4, sw2 = (iw - (cols - 1) * 2) / cols;
@@ -451,7 +465,12 @@ final class Search {
             }
             ui.tooltip(bx, by, sw2, 11, "Tamaño " + z.name(), "Modificador de " + z.min() + " a " + z.max() + ".");
         }
-        ry += ((svs.size() + 1 + cols - 1) / cols) * 12 + 3;
+        // Castrado: el siguiente hueco después de los tamaños
+        int ck = svs.size() + 1, cbx = lx + (ck % cols) * (sw2 + 2), cby = ry + (ck / cols) * 12;
+        int cbw = ck % cols == cols - 1 ? iw - (cols - 1) * (sw2 + 2) : sw2;
+        if (ui.chip(cbx, cby, cbw, 11, "Castrado", castratedOnly, 0xFFE5484D)) castratedOnly = !castratedOnly;
+        ui.tooltip(cbx, cby, cbw, 11, "Solo Pokémon castrados.", "Ya no pueden criar.");
+        ry += ((svs.size() + 2 + cols - 1) / cols) * 12 + 3;
 
         ui.small(lx, ry, "IV de cada estadística (click: — / 31 / 0)", Ui.TEXT_DIM);
         ry += 9;

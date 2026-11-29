@@ -239,6 +239,18 @@ final class SettingsWindow {
             save();
         }
         r += 20;
+        if (toggle(ui, lx, r, iw, "Colores para daltónicos", c.colorBlind,
+                "Otra paleta para las estadísticas:", "Defensa blanca y Defensa Especial amarilla,", "PS verde azulado y Ataque bermellón.")) {
+            c.colorBlind = !c.colorBlind;
+            save();
+        }
+        r += 20;
+        if (toggle(ui, lx, r, iw, "Marca de castrados", c.castratedMark,
+                "Señal roja abajo a la izquierda en los", "Pokémon castrados: ya no pueden criar.", "Búscalos con castrado.")) {
+            c.castratedMark = !c.castratedMark;
+            save();
+        }
+        r += 20;
         if (toggle(ui, lx, r, iw, "Grupo huevo al pasar el ratón", c.eggGroupHover,
                 "Ventanita con el grupo huevo del", "Pokémon que tienes debajo del ratón.")) {
             c.eggGroupHover = !c.eggGroupHover;

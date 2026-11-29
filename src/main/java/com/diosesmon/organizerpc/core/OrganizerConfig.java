@@ -52,6 +52,10 @@ public final class OrganizerConfig {
     public boolean breedDitto = false;
     /** No dar a la wiki como breeders las especies muy raras (iniciales, fósiles…): no se quieren gastar en crianza. */
     public boolean breedNoUltra = true;
+    /** Marca roja en los Pokémon castrados por la guardería del servidor. */
+    public boolean castratedMark = true;
+    /** Colores de las estadísticas para daltónicos: Defensa y Defensa Especial, PS y Ataque bien distintos. */
+    public boolean colorBlind = false;
     /** Cajas bloqueadas con borde y tono rojo (No = solo el candado). */
     public boolean lockTint = true;
     /** Bordes visuales en la PC: legendarios (dorado), shinys (arcoíris) y muy raros (morado). */

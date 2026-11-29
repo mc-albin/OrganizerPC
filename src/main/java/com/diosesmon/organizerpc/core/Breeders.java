@@ -45,13 +45,26 @@ public final class Breeders {
     private Breeders() {
     }
 
+    /** Tamaño normal («Average» de Cobblemon Size Variation) con sus rangos por defecto. */
+    public static boolean averageScale(float scale) {
+        return scale >= 0.905F && scale <= 1.205F;
+    }
+
+    /** Igual que {@link #isBreeder(PokemonInfo, boolean, boolean)} con el tamaño por defecto. */
+    public static boolean isBreeder(PokemonInfo p, boolean includeDitto) {
+        return p != null && isBreeder(p, includeDitto, averageScale(p.scale()));
+    }
+
     /**
      * ¿Sirve como breeder? IVs conocidos, grupo huevo que no sea «Desconocido» (bebés y legendarios),
      * sexo conocido (los sin sexo cuentan si tienen grupo), sin Ditto salvo que se pida, y algún IV
      * útil: de 1 a 5 en 31, o alguno en 0 (crianzas de 0 Ataque, 0 Velocidad…). Los 6x31 no cuentan.
+     * Nunca: shinys (se perderían al criar), castrados (la guardería no los acepta) ni tamaños que no
+     * sean el normal ({@code averageSize}: lo decide quien llama con los rangos del mod de tamaños).
      */
-    public static boolean isBreeder(PokemonInfo p, boolean includeDitto) {
+    public static boolean isBreeder(PokemonInfo p, boolean includeDitto, boolean averageSize) {
         if (p == null || !p.ivsKnown()) return false;
+        if (p.shiny() || p.castrated() || !averageSize) return false;
         Set<EggGroupKey> g = p.eggGroups();
         if (g.isEmpty() || g.contains(EggGroupKey.UNDISCOVERED)) return false;
         if (g.contains(EggGroupKey.DITTO) && !includeDitto) return false;
