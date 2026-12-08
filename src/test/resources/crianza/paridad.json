@@ -1,0 +1,5796 @@
+[
+ {
+  "dex": 4,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31
+  },
+  "spStat": "Ataque",
+  "spMas": [
+   "PS"
+  ],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": "F",
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ]
+  },
+  "picks": {
+   "rB": "00000000-0000-0000-0000-000000000710",
+   "rAB": "00000000-0000-0000-0000-000000000667",
+   "rAA": "00000000-0000-0000-0000-000000000647"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000710",
+   "set": [
+    "PS",
+    "Ataque"
+   ]
+  },
+  "asig": {
+   "rAA": "00000000-0000-0000-0000-000000000647",
+   "rAB": "00000000-0000-0000-0000-000000000667",
+   "rB": "00000000-0000-0000-0000-000000000710"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": "F",
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ]
+  }
+ },
+ {
+  "dex": 23,
+  "val": {
+   "PS": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rBBA": "00000000-0000-0000-0000-000000000535",
+   "rBAB": "00000000-0000-0000-0000-000000000620",
+   "rBAA": "00000000-0000-0000-0000-000000000604",
+   "rABB": "00000000-0000-0000-0000-000000000621",
+   "rABA": "00000000-0000-0000-0000-000000000554",
+   "rAAB": "00000000-0000-0000-0000-000000000743",
+   "rAAA": "00000000-0000-0000-0000-000000000608"
+  },
+  "hembra": {
+   "id": null,
+   "set": [
+    "Velocidad"
+   ]
+  },
+  "asig": {
+   "rAAA": "00000000-0000-0000-0000-000000000608",
+   "rAAB": "00000000-0000-0000-0000-000000000743",
+   "rABA": "00000000-0000-0000-0000-000000000554",
+   "rABB": "00000000-0000-0000-0000-000000000621",
+   "rBAA": "00000000-0000-0000-0000-000000000604",
+   "rBAB": "00000000-0000-0000-0000-000000000620",
+   "rBBA": "00000000-0000-0000-0000-000000000535"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 37,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "PS",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAA": "M"
+  },
+  "picks": {
+   "rBBBB": "00000000-0000-0000-0000-000000000635",
+   "rBBBA": "00000000-0000-0000-0000-000000000604",
+   "rBBAB": "00000000-0000-0000-0000-000000000620",
+   "rBBAA": "00000000-0000-0000-0000-000000000608",
+   "rBABB": "00000000-0000-0000-0000-000000000621",
+   "rBABA": "00000000-0000-0000-0000-000000000554",
+   "rBAAB": "00000000-0000-0000-0000-000000000743",
+   "rBAAA": "00000000-0000-0000-0000-000000000622",
+   "rABBB": "00000000-0000-0000-0000-000000000614",
+   "rABBA": "00000000-0000-0000-0000-000000000555",
+   "rABAB": "00000000-0000-0000-0000-000000000617",
+   "rABAA": "00000000-0000-0000-0000-000000000639",
+   "rAA": "00000000-0000-0000-0000-000000000009"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000635",
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAA": "00000000-0000-0000-0000-000000000009",
+   "rABAA": "00000000-0000-0000-0000-000000000639",
+   "rABAB": "00000000-0000-0000-0000-000000000617",
+   "rABBA": "00000000-0000-0000-0000-000000000555",
+   "rABBB": "00000000-0000-0000-0000-000000000614",
+   "rBAAA": "00000000-0000-0000-0000-000000000622",
+   "rBAAB": "00000000-0000-0000-0000-000000000743",
+   "rBABA": "00000000-0000-0000-0000-000000000554",
+   "rBABB": "00000000-0000-0000-0000-000000000621",
+   "rBBAA": "00000000-0000-0000-0000-000000000608",
+   "rBBAB": "00000000-0000-0000-0000-000000000620",
+   "rBBBA": "00000000-0000-0000-0000-000000000604",
+   "rBBBB": "00000000-0000-0000-0000-000000000635"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAA": "M"
+  }
+ },
+ {
+  "dex": 43,
+  "val": {
+   "PS": 31,
+   "Ataque Especial": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Defensa Especial",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rB": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rBB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rBBA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBA": [
+    "Defensa",
+    "PS"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBAA": "M",
+   "rA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAB": "F",
+   "rAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  },
+  "picks": {
+   "rBBBB": "00000000-0000-0000-0000-000000000392",
+   "rBBBA": "00000000-0000-0000-0000-000000000420",
+   "rBBAB": "00000000-0000-0000-0000-000000000530",
+   "rBBAA": "00000000-0000-0000-0000-000000000482",
+   "rBABB": "00000000-0000-0000-0000-000000000397",
+   "rBABA": "00000000-0000-0000-0000-000000000404",
+   "rBAA": "00000000-0000-0000-0000-000000000340",
+   "rAB": "00000000-0000-0000-0000-000000000421",
+   "rAABB": "00000000-0000-0000-0000-000000000401",
+   "rAABA": "00000000-0000-0000-0000-000000000647",
+   "rAAAB": "00000000-0000-0000-0000-000000000411",
+   "rAAAA": "00000000-0000-0000-0000-000000000405"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000392",
+   "set": [
+    "Defensa Especial"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000405",
+   "rAAAB": "00000000-0000-0000-0000-000000000411",
+   "rAABA": "00000000-0000-0000-0000-000000000647",
+   "rAABB": "00000000-0000-0000-0000-000000000401",
+   "rAB": "00000000-0000-0000-0000-000000000421",
+   "rBAA": "00000000-0000-0000-0000-000000000340",
+   "rBABA": "00000000-0000-0000-0000-000000000404",
+   "rBABB": "00000000-0000-0000-0000-000000000397",
+   "rBBAA": "00000000-0000-0000-0000-000000000482",
+   "rBBAB": "00000000-0000-0000-0000-000000000530",
+   "rBBBA": "00000000-0000-0000-0000-000000000420",
+   "rBBBB": "00000000-0000-0000-0000-000000000392"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rB": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rBB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rBBA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBA": [
+    "Defensa",
+    "PS"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBAA": "M",
+   "rA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAB": "F",
+   "rAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  }
+ },
+ {
+  "dex": 46,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Ataque Especial": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Ataque Especial",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "Ataque Especial",
+    "PS"
+   ],
+   "rB": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBBBB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBBA": "M",
+   "rBBA": "M",
+   "rBA": "M",
+   "rA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAB": "F",
+   "rAA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rAAB": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rAABB": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rAABA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAAA": "M"
+  },
+  "picks": {
+   "rBBBBB": "00000000-0000-0000-0000-000000000530",
+   "rBBBBA": "00000000-0000-0000-0000-000000000482",
+   "rBBBA": "00000000-0000-0000-0000-000000000486",
+   "rBBA": "00000000-0000-0000-0000-000000000529",
+   "rBA": "00000000-0000-0000-0000-000000000520",
+   "rAB": "00000000-0000-0000-0000-000000000229",
+   "rAABBB": "00000000-0000-0000-0000-000000000484",
+   "rAABBA": "00000000-0000-0000-0000-000000000506",
+   "rAABAB": "00000000-0000-0000-0000-000000000525",
+   "rAABAA": "00000000-0000-0000-0000-000000000524",
+   "rAAA": "00000000-0000-0000-0000-000000000518"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000530",
+   "set": [
+    "Ataque Especial"
+   ]
+  },
+  "asig": {
+   "rAAA": "00000000-0000-0000-0000-000000000518",
+   "rAABAA": "00000000-0000-0000-0000-000000000524",
+   "rAABAB": "00000000-0000-0000-0000-000000000525",
+   "rAABBA": "00000000-0000-0000-0000-000000000506",
+   "rAABBB": "00000000-0000-0000-0000-000000000484",
+   "rAB": "00000000-0000-0000-0000-000000000229",
+   "rBA": "00000000-0000-0000-0000-000000000520",
+   "rBBA": "00000000-0000-0000-0000-000000000529",
+   "rBBBA": "00000000-0000-0000-0000-000000000486",
+   "rBBBBA": "00000000-0000-0000-0000-000000000482",
+   "rBBBBB": "00000000-0000-0000-0000-000000000530"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Ataque Especial",
+    "PS"
+   ],
+   "rB": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBBBB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBBA": "M",
+   "rBBA": "M",
+   "rBA": "M",
+   "rA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAB": "F",
+   "rAA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rAAB": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rAABB": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rAABA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAAA": "M"
+  }
+ },
+ {
+  "dex": 48,
+  "val": {
+   "PS": 31,
+   "Ataque Especial": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 0,
+   "Ataque": 0
+  },
+  "spStat": "Ataque Especial",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rB": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBBBB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBBA": "M",
+   "rBBA": "M",
+   "rBA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rBAB": "F",
+   "rBAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBAAB": "F",
+   "rBAAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rABB": [
+    "PS",
+    "Defensa"
+   ],
+   "rABBB": [
+    "Ataque Especial",
+    "PS"
+   ],
+   "rABBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rABA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rABAB": [
+    "PS",
+    "Defensa"
+   ],
+   "rABAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAA": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rAAB": "F",
+   "rAAA": [
+    "PS",
+    "Ataque"
+   ],
+   "rAAAB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rAAAA": "M"
+  },
+  "picks": {
+   "rBBBBB": "00000000-0000-0000-0000-000000000481",
+   "rBBBBA": "00000000-0000-0000-0000-000000000482",
+   "rBBBA": "00000000-0000-0000-0000-000000000514",
+   "rBBA": "00000000-0000-0000-0000-000000000529",
+   "rBAB": "00000000-0000-0000-0000-000000000523",
+   "rBAAB": "00000000-0000-0000-0000-000000000522",
+   "rBAAAB": "00000000-0000-0000-0000-000000000485",
+   "rBAAAA": "00000000-0000-0000-0000-000000000498",
+   "rABBBB": "00000000-0000-0000-0000-000000000530",
+   "rABBBA": "00000000-0000-0000-0000-000000000490",
+   "rABBAB": "00000000-0000-0000-0000-000000000480",
+   "rABBAA": "00000000-0000-0000-0000-000000000196",
+   "rABABB": "00000000-0000-0000-0000-000000000406",
+   "rABABA": "00000000-0000-0000-0000-000000000420",
+   "rABAAB": "00000000-0000-0000-0000-000000000397",
+   "rABAAA": "00000000-0000-0000-0000-000000000033",
+   "rAAB": "00000000-0000-0000-0000-000000000421",
+   "rAAABB": "00000000-0000-0000-0000-000000000415",
+   "rAAABA": "00000000-0000-0000-0000-000000000491",
+   "rAAAA": "00000000-0000-0000-0000-000000000252"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000481",
+   "set": [
+    "Ataque Especial"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000252",
+   "rAAABA": "00000000-0000-0000-0000-000000000491",
+   "rAAABB": "00000000-0000-0000-0000-000000000415",
+   "rAAB": "00000000-0000-0000-0000-000000000421",
+   "rABAAA": "00000000-0000-0000-0000-000000000033",
+   "rABAAB": "00000000-0000-0000-0000-000000000397",
+   "rABABA": "00000000-0000-0000-0000-000000000420",
+   "rABABB": "00000000-0000-0000-0000-000000000406",
+   "rABBAA": "00000000-0000-0000-0000-000000000196",
+   "rABBAB": "00000000-0000-0000-0000-000000000480",
+   "rABBBA": "00000000-0000-0000-0000-000000000490",
+   "rABBBB": "00000000-0000-0000-0000-000000000530",
+   "rBAAAA": "00000000-0000-0000-0000-000000000498",
+   "rBAAAB": "00000000-0000-0000-0000-000000000485",
+   "rBAAB": "00000000-0000-0000-0000-000000000522",
+   "rBAB": "00000000-0000-0000-0000-000000000523",
+   "rBBA": "00000000-0000-0000-0000-000000000529",
+   "rBBBA": "00000000-0000-0000-0000-000000000514",
+   "rBBBBA": "00000000-0000-0000-0000-000000000482",
+   "rBBBBB": "00000000-0000-0000-0000-000000000481"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rB": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBBBB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBBA": "M",
+   "rBBA": "M",
+   "rBA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rBAB": "F",
+   "rBAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBAAB": "F",
+   "rBAAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rABB": [
+    "PS",
+    "Defensa"
+   ],
+   "rABBB": [
+    "Ataque Especial",
+    "PS"
+   ],
+   "rABBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rABA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rABAB": [
+    "PS",
+    "Defensa"
+   ],
+   "rABAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAA": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rAAB": "F",
+   "rAAA": [
+    "PS",
+    "Ataque"
+   ],
+   "rAAAB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rAAAA": "M"
+  }
+ },
+ {
+  "dex": 54,
+  "val": {
+   "Ataque": 31,
+   "Velocidad": 0,
+   "PS": 31
+  },
+  "spStat": "PS",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Velocidad"
+   ],
+   "rB": [
+    "PS",
+    "Ataque"
+   ],
+   "rA": [
+    "Velocidad",
+    "Ataque"
+   ]
+  },
+  "picks": {
+   "rBB": "00000000-0000-0000-0000-000000000753",
+   "rBA": "00000000-0000-0000-0000-000000000540",
+   "rAB": "00000000-0000-0000-0000-000000000141",
+   "rAA": "00000000-0000-0000-0000-000000000533"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000753",
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAA": "00000000-0000-0000-0000-000000000533",
+   "rAB": "00000000-0000-0000-0000-000000000141",
+   "rBA": "00000000-0000-0000-0000-000000000540",
+   "rBB": "00000000-0000-0000-0000-000000000753"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Velocidad"
+   ],
+   "rB": [
+    "PS",
+    "Ataque"
+   ],
+   "rA": [
+    "Velocidad",
+    "Ataque"
+   ]
+  }
+ },
+ {
+  "dex": 56,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31
+  },
+  "spStat": "Ataque",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "Ataque",
+    "PS"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ]
+  },
+  "picks": {
+   "rBB": "00000000-0000-0000-0000-000000000552",
+   "rBA": "00000000-0000-0000-0000-000000000535",
+   "rAB": "00000000-0000-0000-0000-000000000217",
+   "rAA": "00000000-0000-0000-0000-000000000554"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000552",
+   "set": [
+    "Ataque"
+   ]
+  },
+  "asig": {
+   "rAA": "00000000-0000-0000-0000-000000000554",
+   "rAB": "00000000-0000-0000-0000-000000000217",
+   "rBA": "00000000-0000-0000-0000-000000000535",
+   "rBB": "00000000-0000-0000-0000-000000000552"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "Ataque",
+    "PS"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ]
+  }
+ },
+ {
+  "dex": 58,
+  "val": {
+   "PS": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [
+   "PS"
+  ],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": "F",
+   "rBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rBB": "00000000-0000-0000-0000-000000000231",
+   "rBAB": "00000000-0000-0000-0000-000000000620",
+   "rBAA": "00000000-0000-0000-0000-000000000604",
+   "rABB": "00000000-0000-0000-0000-000000000621",
+   "rABA": "00000000-0000-0000-0000-000000000554",
+   "rAAB": "00000000-0000-0000-0000-000000000743",
+   "rAAA": "00000000-0000-0000-0000-000000000608"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000231",
+   "set": [
+    "PS",
+    "Velocidad"
+   ]
+  },
+  "asig": {
+   "rAAA": "00000000-0000-0000-0000-000000000608",
+   "rAAB": "00000000-0000-0000-0000-000000000743",
+   "rABA": "00000000-0000-0000-0000-000000000554",
+   "rABB": "00000000-0000-0000-0000-000000000621",
+   "rBAA": "00000000-0000-0000-0000-000000000604",
+   "rBAB": "00000000-0000-0000-0000-000000000620",
+   "rBB": "00000000-0000-0000-0000-000000000231"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": "F",
+   "rBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 60,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [
+   "Ataque"
+  ],
+  "plan": {
+   "r": [
+    "Ataque",
+    "PS"
+   ],
+   "rB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBBB": "F",
+   "rBBA": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAB": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rA": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rABB": [
+    "PS",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "PS"
+   ],
+   "rAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rBBB": "00000000-0000-0000-0000-000000000755",
+   "rBBAB": "00000000-0000-0000-0000-000000000743",
+   "rBBAA": "00000000-0000-0000-0000-000000000554",
+   "rBABB": "00000000-0000-0000-0000-000000000716",
+   "rBABA": "00000000-0000-0000-0000-000000000604",
+   "rBAAB": "00000000-0000-0000-0000-000000000744",
+   "rBAAA": "00000000-0000-0000-0000-000000000735",
+   "rABBB": "00000000-0000-0000-0000-000000000224",
+   "rABBA": "00000000-0000-0000-0000-000000000647",
+   "rABAB": "00000000-0000-0000-0000-000000000746",
+   "rABAA": "00000000-0000-0000-0000-000000000714",
+   "rAABB": "00000000-0000-0000-0000-000000000704",
+   "rAABA": "00000000-0000-0000-0000-000000000420",
+   "rAAAB": "00000000-0000-0000-0000-000000000401",
+   "rAAAA": "00000000-0000-0000-0000-000000000410"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000755",
+   "set": [
+    "Ataque",
+    "Velocidad"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000410",
+   "rAAAB": "00000000-0000-0000-0000-000000000401",
+   "rAABA": "00000000-0000-0000-0000-000000000420",
+   "rAABB": "00000000-0000-0000-0000-000000000704",
+   "rABAA": "00000000-0000-0000-0000-000000000714",
+   "rABAB": "00000000-0000-0000-0000-000000000746",
+   "rABBA": "00000000-0000-0000-0000-000000000647",
+   "rABBB": "00000000-0000-0000-0000-000000000224",
+   "rBAAA": "00000000-0000-0000-0000-000000000735",
+   "rBAAB": "00000000-0000-0000-0000-000000000744",
+   "rBABA": "00000000-0000-0000-0000-000000000604",
+   "rBABB": "00000000-0000-0000-0000-000000000716",
+   "rBBAA": "00000000-0000-0000-0000-000000000554",
+   "rBBAB": "00000000-0000-0000-0000-000000000743",
+   "rBBB": "00000000-0000-0000-0000-000000000755"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Ataque",
+    "PS"
+   ],
+   "rB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBBB": "F",
+   "rBBA": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAB": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rA": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rABB": [
+    "PS",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "PS"
+   ],
+   "rAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 63,
+  "val": {
+   "PS": 31,
+   "Ataque Especial": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "PS",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBAB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  },
+  "picks": {
+   "rBBBB": "00000000-0000-0000-0000-000000000220",
+   "rBBBA": "00000000-0000-0000-0000-000000000463",
+   "rBBAA": "00000000-0000-0000-0000-000000000456",
+   "rBABB": "00000000-0000-0000-0000-000000000453",
+   "rBABA": "00000000-0000-0000-0000-000000000460",
+   "rBAAA": "00000000-0000-0000-0000-000000000455",
+   "rABBA": "00000000-0000-0000-0000-000000000442",
+   "rABAA": "00000000-0000-0000-0000-000000000457",
+   "rAABA": "00000000-0000-0000-0000-000000000445",
+   "rAAAA": "00000000-0000-0000-0000-000000000447"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000220",
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000447",
+   "rAABA": "00000000-0000-0000-0000-000000000445",
+   "rABAA": "00000000-0000-0000-0000-000000000457",
+   "rABBA": "00000000-0000-0000-0000-000000000442",
+   "rBAAA": "00000000-0000-0000-0000-000000000455",
+   "rBABA": "00000000-0000-0000-0000-000000000460",
+   "rBABB": "00000000-0000-0000-0000-000000000453",
+   "rBBAA": "00000000-0000-0000-0000-000000000456",
+   "rBBBA": "00000000-0000-0000-0000-000000000463",
+   "rBBBB": "00000000-0000-0000-0000-000000000220"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBAB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  }
+ },
+ {
+  "dex": 66,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Ataque Especial": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBBBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBBA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBBAB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rBABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rAB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rABB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rABBA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rABA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rABAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAABB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAABA": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAAAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  },
+  "picks": {
+   "rBBBBA": "00000000-0000-0000-0000-000000000456",
+   "rBBBAB": "00000000-0000-0000-0000-000000000220",
+   "rBBBAA": "00000000-0000-0000-0000-000000000463",
+   "rBBABB": "00000000-0000-0000-0000-000000000453",
+   "rBBABA": "00000000-0000-0000-0000-000000000460",
+   "rBBAAA": "00000000-0000-0000-0000-000000000455",
+   "rBABBA": "00000000-0000-0000-0000-000000000442",
+   "rBABAA": "00000000-0000-0000-0000-000000000457",
+   "rBAABA": "00000000-0000-0000-0000-000000000445",
+   "rBAAAA": "00000000-0000-0000-0000-000000000447",
+   "rABBBA": "00000000-0000-0000-0000-000000000441",
+   "rABBAA": "00000000-0000-0000-0000-000000000440",
+   "rABABA": "00000000-0000-0000-0000-000000000448",
+   "rABAAA": "00000000-0000-0000-0000-000000000449",
+   "rAABBA": "00000000-0000-0000-0000-000000000443",
+   "rAABAA": "00000000-0000-0000-0000-000000000444",
+   "rAAABA": "00000000-0000-0000-0000-000000000450",
+   "rAAAAA": "00000000-0000-0000-0000-000000000452"
+  },
+  "hembra": {
+   "id": null,
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAAAAA": "00000000-0000-0000-0000-000000000452",
+   "rAAABA": "00000000-0000-0000-0000-000000000450",
+   "rAABAA": "00000000-0000-0000-0000-000000000444",
+   "rAABBA": "00000000-0000-0000-0000-000000000443",
+   "rABAAA": "00000000-0000-0000-0000-000000000449",
+   "rABABA": "00000000-0000-0000-0000-000000000448",
+   "rABBAA": "00000000-0000-0000-0000-000000000440",
+   "rABBBA": "00000000-0000-0000-0000-000000000441",
+   "rBAAAA": "00000000-0000-0000-0000-000000000447",
+   "rBAABA": "00000000-0000-0000-0000-000000000445",
+   "rBABAA": "00000000-0000-0000-0000-000000000457",
+   "rBABBA": "00000000-0000-0000-0000-000000000442",
+   "rBBAAA": "00000000-0000-0000-0000-000000000455",
+   "rBBABA": "00000000-0000-0000-0000-000000000460",
+   "rBBABB": "00000000-0000-0000-0000-000000000453",
+   "rBBBAA": "00000000-0000-0000-0000-000000000463",
+   "rBBBAB": "00000000-0000-0000-0000-000000000220",
+   "rBBBBA": "00000000-0000-0000-0000-000000000456"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBBBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBBA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBBAB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rBABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rAB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rABB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rABBA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rABA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rABAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAABB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAABA": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAAAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  }
+ },
+ {
+  "dex": 69,
+  "val": {
+   "PS": 31,
+   "Ataque Especial": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 0,
+   "Ataque": 0
+  },
+  "spStat": "PS",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBBB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBBBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBBA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBBA": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rBBAB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBBAA": [
+    "PS",
+    "Ataque"
+   ],
+   "rBA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBAB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBABB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBABA": "M",
+   "rBAA": "M",
+   "rA": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rABB": "F",
+   "rABA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rABAB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rABAA": "M",
+   "rAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAABB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAABA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rAAAB": "F",
+   "rAAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rBBBBB": "00000000-0000-0000-0000-000000000418",
+   "rBBBBA": "00000000-0000-0000-0000-000000000410",
+   "rBBBAB": "00000000-0000-0000-0000-000000000397",
+   "rBBBAA": "00000000-0000-0000-0000-000000000326",
+   "rBBABB": "00000000-0000-0000-0000-000000000406",
+   "rBBABA": "00000000-0000-0000-0000-000000000420",
+   "rBBAAB": "00000000-0000-0000-0000-000000000415",
+   "rBBAAA": "00000000-0000-0000-0000-000000000075",
+   "rBABBB": "00000000-0000-0000-0000-000000000530",
+   "rBABBA": "00000000-0000-0000-0000-000000000482",
+   "rBABA": "00000000-0000-0000-0000-000000000514",
+   "rBAA": "00000000-0000-0000-0000-000000000529",
+   "rABB": "00000000-0000-0000-0000-000000000421",
+   "rABABB": "00000000-0000-0000-0000-000000000388",
+   "rABABA": "00000000-0000-0000-0000-000000000033",
+   "rABAA": "00000000-0000-0000-0000-000000000340",
+   "rAABBB": "00000000-0000-0000-0000-000000000398",
+   "rAABBA": "00000000-0000-0000-0000-000000000327",
+   "rAABAB": "00000000-0000-0000-0000-000000000389",
+   "rAABAA": "00000000-0000-0000-0000-000000000404",
+   "rAAAB": "00000000-0000-0000-0000-000000000338",
+   "rAAAAB": "00000000-0000-0000-0000-000000000137",
+   "rAAAAA": "00000000-0000-0000-0000-000000000310"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000418",
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAAAAA": "00000000-0000-0000-0000-000000000310",
+   "rAAAAB": "00000000-0000-0000-0000-000000000137",
+   "rAAAB": "00000000-0000-0000-0000-000000000338",
+   "rAABAA": "00000000-0000-0000-0000-000000000404",
+   "rAABAB": "00000000-0000-0000-0000-000000000389",
+   "rAABBA": "00000000-0000-0000-0000-000000000327",
+   "rAABBB": "00000000-0000-0000-0000-000000000398",
+   "rABAA": "00000000-0000-0000-0000-000000000340",
+   "rABABA": "00000000-0000-0000-0000-000000000033",
+   "rABABB": "00000000-0000-0000-0000-000000000388",
+   "rABB": "00000000-0000-0000-0000-000000000421",
+   "rBAA": "00000000-0000-0000-0000-000000000529",
+   "rBABA": "00000000-0000-0000-0000-000000000514",
+   "rBABBA": "00000000-0000-0000-0000-000000000482",
+   "rBABBB": "00000000-0000-0000-0000-000000000530",
+   "rBBAAA": "00000000-0000-0000-0000-000000000075",
+   "rBBAAB": "00000000-0000-0000-0000-000000000415",
+   "rBBABA": "00000000-0000-0000-0000-000000000420",
+   "rBBABB": "00000000-0000-0000-0000-000000000406",
+   "rBBBAA": "00000000-0000-0000-0000-000000000326",
+   "rBBBAB": "00000000-0000-0000-0000-000000000397",
+   "rBBBBA": "00000000-0000-0000-0000-000000000410",
+   "rBBBBB": "00000000-0000-0000-0000-000000000418"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBBB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBBBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBBA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBBA": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rBBAB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBBAA": [
+    "PS",
+    "Ataque"
+   ],
+   "rBA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBAB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBABB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBABA": "M",
+   "rBAA": "M",
+   "rA": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rABB": "F",
+   "rABA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rABAB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rABAA": "M",
+   "rAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAABB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAABA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rAAAB": "F",
+   "rAAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 74,
+  "val": {
+   "Ataque": 31,
+   "Velocidad": 0,
+   "PS": 31
+  },
+  "spStat": "Ataque",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Velocidad"
+   ],
+   "rB": [
+    "Ataque",
+    "PS"
+   ],
+   "rA": [
+    "Ataque",
+    "Velocidad"
+   ]
+  },
+  "picks": {
+   "rBB": "00000000-0000-0000-0000-000000000349",
+   "rBA": "00000000-0000-0000-0000-000000000490",
+   "rAB": "00000000-0000-0000-0000-000000000353"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000349",
+   "set": [
+    "Ataque"
+   ]
+  },
+  "asig": {
+   "rAB": "00000000-0000-0000-0000-000000000353",
+   "rBA": "00000000-0000-0000-0000-000000000490",
+   "rBB": "00000000-0000-0000-0000-000000000349"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Velocidad"
+   ],
+   "rB": [
+    "Ataque",
+    "PS"
+   ],
+   "rA": [
+    "Ataque",
+    "Velocidad"
+   ]
+  }
+ },
+ {
+  "dex": 77,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31
+  },
+  "spStat": "Defensa",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ]
+  },
+  "picks": {
+   "rBA": "00000000-0000-0000-0000-000000000554",
+   "rAB": "00000000-0000-0000-0000-000000000217",
+   "rAA": "00000000-0000-0000-0000-000000000555"
+  },
+  "hembra": {
+   "id": null,
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAA": "00000000-0000-0000-0000-000000000555",
+   "rAB": "00000000-0000-0000-0000-000000000217",
+   "rBA": "00000000-0000-0000-0000-000000000554"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ]
+  }
+ },
+ {
+  "dex": 79,
+  "val": {
+   "PS": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "PS",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rBBB": "00000000-0000-0000-0000-000000000224",
+   "rBBA": "00000000-0000-0000-0000-000000000647",
+   "rBAB": "00000000-0000-0000-0000-000000000704",
+   "rBAA": "00000000-0000-0000-0000-000000000420",
+   "rABB": "00000000-0000-0000-0000-000000000226",
+   "rABA": "00000000-0000-0000-0000-000000000604",
+   "rAAB": "00000000-0000-0000-0000-000000000743",
+   "rAAA": "00000000-0000-0000-0000-000000000608"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000224",
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAAA": "00000000-0000-0000-0000-000000000608",
+   "rAAB": "00000000-0000-0000-0000-000000000743",
+   "rABA": "00000000-0000-0000-0000-000000000604",
+   "rABB": "00000000-0000-0000-0000-000000000226",
+   "rBAA": "00000000-0000-0000-0000-000000000420",
+   "rBAB": "00000000-0000-0000-0000-000000000704",
+   "rBBA": "00000000-0000-0000-0000-000000000647",
+   "rBBB": "00000000-0000-0000-0000-000000000224"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 86,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Ataque",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBB": [
+    "Ataque",
+    "PS"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rBA": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rAB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rABB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAA": "M"
+  },
+  "picks": {
+   "rBBBB": "00000000-0000-0000-0000-000000000716",
+   "rBBBA": "00000000-0000-0000-0000-000000000535",
+   "rBBAB": "00000000-0000-0000-0000-000000000620",
+   "rBBAA": "00000000-0000-0000-0000-000000000540",
+   "rBABB": "00000000-0000-0000-0000-000000000621",
+   "rBABA": "00000000-0000-0000-0000-000000000533",
+   "rBAAB": "00000000-0000-0000-0000-000000000743",
+   "rBAAA": "00000000-0000-0000-0000-000000000604",
+   "rABBB": "00000000-0000-0000-0000-000000000597",
+   "rABBA": "00000000-0000-0000-0000-000000000554",
+   "rABAB": "00000000-0000-0000-0000-000000000614",
+   "rABAA": "00000000-0000-0000-0000-000000000608",
+   "rAA": "00000000-0000-0000-0000-000000000009"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000716",
+   "set": [
+    "Ataque"
+   ]
+  },
+  "asig": {
+   "rAA": "00000000-0000-0000-0000-000000000009",
+   "rABAA": "00000000-0000-0000-0000-000000000608",
+   "rABAB": "00000000-0000-0000-0000-000000000614",
+   "rABBA": "00000000-0000-0000-0000-000000000554",
+   "rABBB": "00000000-0000-0000-0000-000000000597",
+   "rBAAA": "00000000-0000-0000-0000-000000000604",
+   "rBAAB": "00000000-0000-0000-0000-000000000743",
+   "rBABA": "00000000-0000-0000-0000-000000000533",
+   "rBABB": "00000000-0000-0000-0000-000000000621",
+   "rBBAA": "00000000-0000-0000-0000-000000000540",
+   "rBBAB": "00000000-0000-0000-0000-000000000620",
+   "rBBBA": "00000000-0000-0000-0000-000000000535",
+   "rBBBB": "00000000-0000-0000-0000-000000000716"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBB": [
+    "Ataque",
+    "PS"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rBA": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rAB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rABB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAA": "M"
+  }
+ },
+ {
+  "dex": 88,
+  "val": {
+   "PS": 31,
+   "Ataque Especial": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Ataque Especial",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rBBB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBA": "M",
+   "rBA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBAB": "F",
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rBBBB": "00000000-0000-0000-0000-000000000337",
+   "rBBBA": "00000000-0000-0000-0000-000000000326",
+   "rBBA": "00000000-0000-0000-0000-000000000340",
+   "rBAB": "00000000-0000-0000-0000-000000000338",
+   "rBAAB": "00000000-0000-0000-0000-000000000331",
+   "rBAAA": "00000000-0000-0000-0000-000000000327",
+   "rABBB": "00000000-0000-0000-0000-000000000332",
+   "rABBA": "00000000-0000-0000-0000-000000000311",
+   "rABAB": "00000000-0000-0000-0000-000000000333",
+   "rABAA": "00000000-0000-0000-0000-000000000410",
+   "rAABB": "00000000-0000-0000-0000-000000000330",
+   "rAABA": "00000000-0000-0000-0000-000000000324",
+   "rAAAB": "00000000-0000-0000-0000-000000000409",
+   "rAAAA": "00000000-0000-0000-0000-000000000310"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000337",
+   "set": [
+    "Ataque Especial"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000310",
+   "rAAAB": "00000000-0000-0000-0000-000000000409",
+   "rAABA": "00000000-0000-0000-0000-000000000324",
+   "rAABB": "00000000-0000-0000-0000-000000000330",
+   "rABAA": "00000000-0000-0000-0000-000000000410",
+   "rABAB": "00000000-0000-0000-0000-000000000333",
+   "rABBA": "00000000-0000-0000-0000-000000000311",
+   "rABBB": "00000000-0000-0000-0000-000000000332",
+   "rBAAA": "00000000-0000-0000-0000-000000000327",
+   "rBAAB": "00000000-0000-0000-0000-000000000331",
+   "rBAB": "00000000-0000-0000-0000-000000000338",
+   "rBBA": "00000000-0000-0000-0000-000000000340",
+   "rBBBA": "00000000-0000-0000-0000-000000000326",
+   "rBBBB": "00000000-0000-0000-0000-000000000337"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rBBB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBA": "M",
+   "rBA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBAB": "F",
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 92,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Ataque Especial": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Defensa Especial",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "Ataque",
+    "PS"
+   ],
+   "rB": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBBB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBBBB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBBBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBBA": "M",
+   "rBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rBABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBAAB": "F",
+   "rBAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rABBB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rABBA": "M",
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rABAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rABAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAAB": "F",
+   "rAAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  },
+  "picks": {
+   "rBBBBB": "00000000-0000-0000-0000-000000000329",
+   "rBBBBA": "00000000-0000-0000-0000-000000000324",
+   "rBBBAB": "00000000-0000-0000-0000-000000000331",
+   "rBBBAA": "00000000-0000-0000-0000-000000000326",
+   "rBBA": "00000000-0000-0000-0000-000000000343",
+   "rBABBB": "00000000-0000-0000-0000-000000000332",
+   "rBABBA": "00000000-0000-0000-0000-000000000311",
+   "rBABAB": "00000000-0000-0000-0000-000000000333",
+   "rBABAA": "00000000-0000-0000-0000-000000000327",
+   "rBAAB": "00000000-0000-0000-0000-000000000338",
+   "rBAAAB": "00000000-0000-0000-0000-000000000330",
+   "rBAAAA": "00000000-0000-0000-0000-000000000410",
+   "rABBBB": "00000000-0000-0000-0000-000000000409",
+   "rABBBA": "00000000-0000-0000-0000-000000000404",
+   "rABBA": "00000000-0000-0000-0000-000000000340",
+   "rABABB": "00000000-0000-0000-0000-000000000401",
+   "rABABA": "00000000-0000-0000-0000-000000000405",
+   "rABAAB": "00000000-0000-0000-0000-000000000530",
+   "rABAAA": "00000000-0000-0000-0000-000000000482",
+   "rAAB": "00000000-0000-0000-0000-000000000421",
+   "rAAABB": "00000000-0000-0000-0000-000000000411",
+   "rAAABA": "00000000-0000-0000-0000-000000000420",
+   "rAAAAB": "00000000-0000-0000-0000-000000000412",
+   "rAAAAA": "00000000-0000-0000-0000-000000000407"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000329",
+   "set": [
+    "Defensa Especial"
+   ]
+  },
+  "asig": {
+   "rAAAAA": "00000000-0000-0000-0000-000000000407",
+   "rAAAAB": "00000000-0000-0000-0000-000000000412",
+   "rAAABA": "00000000-0000-0000-0000-000000000420",
+   "rAAABB": "00000000-0000-0000-0000-000000000411",
+   "rAAB": "00000000-0000-0000-0000-000000000421",
+   "rABAAA": "00000000-0000-0000-0000-000000000482",
+   "rABAAB": "00000000-0000-0000-0000-000000000530",
+   "rABABA": "00000000-0000-0000-0000-000000000405",
+   "rABABB": "00000000-0000-0000-0000-000000000401",
+   "rABBA": "00000000-0000-0000-0000-000000000340",
+   "rABBBA": "00000000-0000-0000-0000-000000000404",
+   "rABBBB": "00000000-0000-0000-0000-000000000409",
+   "rBAAAA": "00000000-0000-0000-0000-000000000410",
+   "rBAAAB": "00000000-0000-0000-0000-000000000330",
+   "rBAAB": "00000000-0000-0000-0000-000000000338",
+   "rBABAA": "00000000-0000-0000-0000-000000000327",
+   "rBABAB": "00000000-0000-0000-0000-000000000333",
+   "rBABBA": "00000000-0000-0000-0000-000000000311",
+   "rBABBB": "00000000-0000-0000-0000-000000000332",
+   "rBBA": "00000000-0000-0000-0000-000000000343",
+   "rBBBAA": "00000000-0000-0000-0000-000000000326",
+   "rBBBAB": "00000000-0000-0000-0000-000000000331",
+   "rBBBBA": "00000000-0000-0000-0000-000000000324",
+   "rBBBBB": "00000000-0000-0000-0000-000000000329"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Ataque",
+    "PS"
+   ],
+   "rB": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBBB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBBBB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBBBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBBA": "M",
+   "rBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rBABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBAAB": "F",
+   "rBAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rABBB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rABBA": "M",
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rABAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rABAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAAB": "F",
+   "rAAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  }
+ },
+ {
+  "dex": 95,
+  "val": {
+   "PS": 31,
+   "Ataque Especial": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 0,
+   "Ataque": 0
+  },
+  "spStat": "Defensa Especial",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBBBB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBBBA": "M",
+   "rBBA": [
+    "Ataque",
+    "PS"
+   ],
+   "rBBAB": "F",
+   "rBBAA": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAB": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rBABB": "F",
+   "rBABA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBAA": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rBAAB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rBAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rABB": [
+    "PS",
+    "Defensa"
+   ],
+   "rABBB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rABBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rABAB": "F",
+   "rABAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAAB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rAABB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAABA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Defensa",
+    "PS"
+   ],
+   "rAAAB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAAA": "M"
+  },
+  "picks": {
+   "rBBBBB": "00000000-0000-0000-0000-000000000372",
+   "rBBBBA": "00000000-0000-0000-0000-000000000196",
+   "rBBBA": "00000000-0000-0000-0000-000000000252",
+   "rBBAB": "00000000-0000-0000-0000-000000000371",
+   "rBBAAB": "00000000-0000-0000-0000-000000000346",
+   "rBBAAA": "00000000-0000-0000-0000-000000000368",
+   "rBABB": "00000000-0000-0000-0000-000000000705",
+   "rBABAB": "00000000-0000-0000-0000-000000000373",
+   "rBABAA": "00000000-0000-0000-0000-000000000491",
+   "rBAABB": "00000000-0000-0000-0000-000000000029",
+   "rBAABA": "00000000-0000-0000-0000-000000000407",
+   "rBAAAB": "00000000-0000-0000-0000-000000000014",
+   "rBAAAA": "00000000-0000-0000-0000-000000000580",
+   "rABBBB": "00000000-0000-0000-0000-000000000345",
+   "rABBBA": "00000000-0000-0000-0000-000000000361",
+   "rABBAB": "00000000-0000-0000-0000-000000000358",
+   "rABBAA": "00000000-0000-0000-0000-000000000363",
+   "rABAB": "00000000-0000-0000-0000-000000000255",
+   "rABAAB": "00000000-0000-0000-0000-000000000359",
+   "rABAAA": "00000000-0000-0000-0000-000000000382",
+   "rAABBB": "00000000-0000-0000-0000-000000000415",
+   "rAABBA": "00000000-0000-0000-0000-000000000410",
+   "rAABAB": "00000000-0000-0000-0000-000000000375",
+   "rAABAA": "00000000-0000-0000-0000-000000000377",
+   "rAAABB": "00000000-0000-0000-0000-000000000397",
+   "rAAABA": "00000000-0000-0000-0000-000000000324",
+   "rAAAA": "00000000-0000-0000-0000-000000000340"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000372",
+   "set": [
+    "Defensa Especial"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000340",
+   "rAAABA": "00000000-0000-0000-0000-000000000324",
+   "rAAABB": "00000000-0000-0000-0000-000000000397",
+   "rAABAA": "00000000-0000-0000-0000-000000000377",
+   "rAABAB": "00000000-0000-0000-0000-000000000375",
+   "rAABBA": "00000000-0000-0000-0000-000000000410",
+   "rAABBB": "00000000-0000-0000-0000-000000000415",
+   "rABAAA": "00000000-0000-0000-0000-000000000382",
+   "rABAAB": "00000000-0000-0000-0000-000000000359",
+   "rABAB": "00000000-0000-0000-0000-000000000255",
+   "rABBAA": "00000000-0000-0000-0000-000000000363",
+   "rABBAB": "00000000-0000-0000-0000-000000000358",
+   "rABBBA": "00000000-0000-0000-0000-000000000361",
+   "rABBBB": "00000000-0000-0000-0000-000000000345",
+   "rBAAAA": "00000000-0000-0000-0000-000000000580",
+   "rBAAAB": "00000000-0000-0000-0000-000000000014",
+   "rBAABA": "00000000-0000-0000-0000-000000000407",
+   "rBAABB": "00000000-0000-0000-0000-000000000029",
+   "rBABAA": "00000000-0000-0000-0000-000000000491",
+   "rBABAB": "00000000-0000-0000-0000-000000000373",
+   "rBABB": "00000000-0000-0000-0000-000000000705",
+   "rBBAAA": "00000000-0000-0000-0000-000000000368",
+   "rBBAAB": "00000000-0000-0000-0000-000000000346",
+   "rBBAB": "00000000-0000-0000-0000-000000000371",
+   "rBBBA": "00000000-0000-0000-0000-000000000252",
+   "rBBBBA": "00000000-0000-0000-0000-000000000196",
+   "rBBBBB": "00000000-0000-0000-0000-000000000372"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBBBB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBBBA": "M",
+   "rBBA": [
+    "Ataque",
+    "PS"
+   ],
+   "rBBAB": "F",
+   "rBBAA": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAB": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rBABB": "F",
+   "rBABA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBAA": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rBAAB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rBAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rABB": [
+    "PS",
+    "Defensa"
+   ],
+   "rABBB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rABBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rABAB": "F",
+   "rABAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAAB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rAABB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAABA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Defensa",
+    "PS"
+   ],
+   "rAAAB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAAA": "M"
+  }
+ },
+ {
+  "dex": 100,
+  "val": {
+   "Ataque": 31,
+   "Velocidad": 0,
+   "PS": 31
+  },
+  "spStat": "Ataque",
+  "spMas": [
+   "PS"
+  ],
+  "plan": {
+   "r": [
+    "PS",
+    "Velocidad"
+   ],
+   "rB": "F",
+   "rA": [
+    "Ataque",
+    "Velocidad"
+   ]
+  },
+  "picks": {
+   "rB": "00000000-0000-0000-0000-000000000378",
+   "rAB": "00000000-0000-0000-0000-000000000353"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000378",
+   "set": [
+    "PS",
+    "Ataque"
+   ]
+  },
+  "asig": {
+   "rAB": "00000000-0000-0000-0000-000000000353",
+   "rB": "00000000-0000-0000-0000-000000000378"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Velocidad"
+   ],
+   "rB": "F",
+   "rA": [
+    "Ataque",
+    "Velocidad"
+   ]
+  }
+ },
+ {
+  "dex": 102,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31
+  },
+  "spStat": "Defensa",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ]
+  },
+  "picks": {
+   "rBA": "00000000-0000-0000-0000-000000000420",
+   "rAB": "00000000-0000-0000-0000-000000000390",
+   "rAA": "00000000-0000-0000-0000-000000000647"
+  },
+  "hembra": {
+   "id": null,
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAA": "00000000-0000-0000-0000-000000000647",
+   "rAB": "00000000-0000-0000-0000-000000000390",
+   "rBA": "00000000-0000-0000-0000-000000000420"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ]
+  }
+ },
+ {
+  "dex": 111,
+  "val": {
+   "PS": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rBBB": "00000000-0000-0000-0000-000000000686",
+   "rBBA": "00000000-0000-0000-0000-000000000535",
+   "rBAB": "00000000-0000-0000-0000-000000000620",
+   "rBAA": "00000000-0000-0000-0000-000000000604",
+   "rABB": "00000000-0000-0000-0000-000000000621",
+   "rABA": "00000000-0000-0000-0000-000000000554",
+   "rAAB": "00000000-0000-0000-0000-000000000743",
+   "rAAA": "00000000-0000-0000-0000-000000000608"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000686",
+   "set": [
+    "Velocidad"
+   ]
+  },
+  "asig": {
+   "rAAA": "00000000-0000-0000-0000-000000000608",
+   "rAAB": "00000000-0000-0000-0000-000000000743",
+   "rABA": "00000000-0000-0000-0000-000000000554",
+   "rABB": "00000000-0000-0000-0000-000000000621",
+   "rBAA": "00000000-0000-0000-0000-000000000604",
+   "rBAB": "00000000-0000-0000-0000-000000000620",
+   "rBBA": "00000000-0000-0000-0000-000000000535",
+   "rBBB": "00000000-0000-0000-0000-000000000686"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 114,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "PS",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rAB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rBBBB": "00000000-0000-0000-0000-000000000419",
+   "rBBBA": "00000000-0000-0000-0000-000000000410",
+   "rBBAB": "00000000-0000-0000-0000-000000000401",
+   "rBBAA": "00000000-0000-0000-0000-000000000400",
+   "rBABB": "00000000-0000-0000-0000-000000000397",
+   "rBABA": "00000000-0000-0000-0000-000000000326",
+   "rBAAB": "00000000-0000-0000-0000-000000000411",
+   "rBAAA": "00000000-0000-0000-0000-000000000420",
+   "rABBB": "00000000-0000-0000-0000-000000000389",
+   "rABBA": "00000000-0000-0000-0000-000000000391",
+   "rABAB": "00000000-0000-0000-0000-000000000412",
+   "rABAA": "00000000-0000-0000-0000-000000000393",
+   "rAABB": "00000000-0000-0000-0000-000000000392",
+   "rAABA": "00000000-0000-0000-0000-000000000647",
+   "rAAAB": "00000000-0000-0000-0000-000000000409",
+   "rAAAA": "00000000-0000-0000-0000-000000000327"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000419",
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000327",
+   "rAAAB": "00000000-0000-0000-0000-000000000409",
+   "rAABA": "00000000-0000-0000-0000-000000000647",
+   "rAABB": "00000000-0000-0000-0000-000000000392",
+   "rABAA": "00000000-0000-0000-0000-000000000393",
+   "rABAB": "00000000-0000-0000-0000-000000000412",
+   "rABBA": "00000000-0000-0000-0000-000000000391",
+   "rABBB": "00000000-0000-0000-0000-000000000389",
+   "rBAAA": "00000000-0000-0000-0000-000000000420",
+   "rBAAB": "00000000-0000-0000-0000-000000000411",
+   "rBABA": "00000000-0000-0000-0000-000000000326",
+   "rBABB": "00000000-0000-0000-0000-000000000397",
+   "rBBAA": "00000000-0000-0000-0000-000000000400",
+   "rBBAB": "00000000-0000-0000-0000-000000000401",
+   "rBBBA": "00000000-0000-0000-0000-000000000410",
+   "rBBBB": "00000000-0000-0000-0000-000000000419"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rAB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABB": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 115,
+  "val": {
+   "PS": 31,
+   "Ataque Especial": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  },
+  "picks": {
+   "rBBBA": "00000000-0000-0000-0000-000000000692",
+   "rBBAB": "00000000-0000-0000-0000-000000000680",
+   "rBBAA": "00000000-0000-0000-0000-000000000669",
+   "rBABB": "00000000-0000-0000-0000-000000000674",
+   "rBABA": "00000000-0000-0000-0000-000000000404",
+   "rBAAB": "00000000-0000-0000-0000-000000000401",
+   "rBAAA": "00000000-0000-0000-0000-000000000410",
+   "rABBB": "00000000-0000-0000-0000-000000000704",
+   "rABBA": "00000000-0000-0000-0000-000000000420",
+   "rABAB": "00000000-0000-0000-0000-000000000411",
+   "rABAA": "00000000-0000-0000-0000-000000000647",
+   "rAABB": "00000000-0000-0000-0000-000000000389",
+   "rAABA": "00000000-0000-0000-0000-000000000405",
+   "rAAAB": "00000000-0000-0000-0000-000000000270",
+   "rAAAA": "00000000-0000-0000-0000-000000000196"
+  },
+  "hembra": {
+   "id": null,
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000196",
+   "rAAAB": "00000000-0000-0000-0000-000000000270",
+   "rAABA": "00000000-0000-0000-0000-000000000405",
+   "rAABB": "00000000-0000-0000-0000-000000000389",
+   "rABAA": "00000000-0000-0000-0000-000000000647",
+   "rABAB": "00000000-0000-0000-0000-000000000411",
+   "rABBA": "00000000-0000-0000-0000-000000000420",
+   "rABBB": "00000000-0000-0000-0000-000000000704",
+   "rBAAA": "00000000-0000-0000-0000-000000000410",
+   "rBAAB": "00000000-0000-0000-0000-000000000401",
+   "rBABA": "00000000-0000-0000-0000-000000000404",
+   "rBABB": "00000000-0000-0000-0000-000000000674",
+   "rBBAA": "00000000-0000-0000-0000-000000000669",
+   "rBBAB": "00000000-0000-0000-0000-000000000680",
+   "rBBBA": "00000000-0000-0000-0000-000000000692"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  }
+ },
+ {
+  "dex": 116,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Ataque Especial": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [
+   "Ataque",
+   "Defensa",
+   "Ataque Especial",
+   "Defensa Especial"
+  ],
+  "plan": {
+   "r": [
+    "Defensa",
+    "PS"
+   ],
+   "rB": "F",
+   "rA": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAB": "F",
+   "rAA": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rAAB": "F",
+   "rAAA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAAB": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  },
+  "picks": {
+   "rB": "00000000-0000-0000-0000-000000000438",
+   "rAB": "00000000-0000-0000-0000-000000000286",
+   "rAAB": "00000000-0000-0000-0000-000000000755",
+   "rAAABB": "00000000-0000-0000-0000-000000000743",
+   "rAAABA": "00000000-0000-0000-0000-000000000604",
+   "rAAAAB": "00000000-0000-0000-0000-000000000744",
+   "rAAAAA": "00000000-0000-0000-0000-000000000407"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000438",
+   "set": [
+    "Ataque",
+    "Defensa",
+    "Ataque Especial",
+    "Defensa Especial",
+    "Velocidad"
+   ]
+  },
+  "asig": {
+   "rAAAAA": "00000000-0000-0000-0000-000000000407",
+   "rAAAAB": "00000000-0000-0000-0000-000000000744",
+   "rAAABA": "00000000-0000-0000-0000-000000000604",
+   "rAAABB": "00000000-0000-0000-0000-000000000743",
+   "rAAB": "00000000-0000-0000-0000-000000000755",
+   "rAB": "00000000-0000-0000-0000-000000000286",
+   "rB": "00000000-0000-0000-0000-000000000438"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Defensa",
+    "PS"
+   ],
+   "rB": "F",
+   "rA": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAB": "F",
+   "rAA": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rAAB": "F",
+   "rAAA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rAAAB": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  }
+ },
+ {
+  "dex": 120,
+  "val": {
+   "PS": 31,
+   "Ataque Especial": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 0,
+   "Ataque": 0
+  },
+  "spStat": "Velocidad",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBBA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBBAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBABB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rBABA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBAAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBAAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rAB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rABB": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rABBB": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rABBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rABAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rABAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAABB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAABA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAAAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rAAAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ]
+  },
+  "picks": {
+   "rBBABB": "00000000-0000-0000-0000-000000000114"
+  },
+  "hembra": {
+   "id": null,
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAAAAA": "00000000-0000-0000-0000-000000000033",
+   "rAAAAB": "00000000-0000-0000-0000-000000000329",
+   "rAAABA": "00000000-0000-0000-0000-000000000143",
+   "rAABAB": "00000000-0000-0000-0000-000000000260",
+   "rAABBB": "00000000-0000-0000-0000-000000000247",
+   "rABAAB": "00000000-0000-0000-0000-000000000284",
+   "rABBAB": "00000000-0000-0000-0000-000000000285",
+   "rBAAAB": "00000000-0000-0000-0000-000000000373",
+   "rBAABB": "00000000-0000-0000-0000-000000000361",
+   "rBABAB": "00000000-0000-0000-0000-000000000375",
+   "rBBABB": "00000000-0000-0000-0000-000000000114"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBBBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBBA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBBAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBABB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rBABA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBAAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBAAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rAB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rABB": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rABBB": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rABBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rABAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rABAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAABB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAABA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rAAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAAAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rAAAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ]
+  }
+ },
+ {
+  "dex": 123,
+  "val": {
+   "Ataque": 31,
+   "Velocidad": 0,
+   "PS": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "Velocidad",
+    "PS"
+   ],
+   "rB": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rA": [
+    "Ataque",
+    "PS"
+   ]
+  },
+  "picks": {
+   "rBA": "00000000-0000-0000-0000-000000000478",
+   "rAB": "00000000-0000-0000-0000-000000000484",
+   "rAA": "00000000-0000-0000-0000-000000000490"
+  },
+  "hembra": {
+   "id": null,
+   "set": [
+    "Velocidad"
+   ]
+  },
+  "asig": {
+   "rAA": "00000000-0000-0000-0000-000000000490",
+   "rAB": "00000000-0000-0000-0000-000000000484",
+   "rBA": "00000000-0000-0000-0000-000000000478"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Velocidad",
+    "PS"
+   ],
+   "rB": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rA": [
+    "Ataque",
+    "PS"
+   ]
+  }
+ },
+ {
+  "dex": 129,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31
+  },
+  "spStat": "PS",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque"
+   ]
+  },
+  "picks": {
+   "rBB": "00000000-0000-0000-0000-000000000435",
+   "rAB": "00000000-0000-0000-0000-000000000195",
+   "rAA": "00000000-0000-0000-0000-000000000735"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000435",
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rAA": "00000000-0000-0000-0000-000000000735",
+   "rAB": "00000000-0000-0000-0000-000000000195",
+   "rBB": "00000000-0000-0000-0000-000000000435"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Ataque"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque"
+   ]
+  }
+ },
+ {
+  "dex": 133,
+  "val": {
+   "PS": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rBBA": "00000000-0000-0000-0000-000000000535",
+   "rBAB": "00000000-0000-0000-0000-000000000620",
+   "rBAA": "00000000-0000-0000-0000-000000000604",
+   "rABB": "00000000-0000-0000-0000-000000000621",
+   "rABA": "00000000-0000-0000-0000-000000000554",
+   "rAAB": "00000000-0000-0000-0000-000000000743",
+   "rAAA": "00000000-0000-0000-0000-000000000608"
+  },
+  "hembra": {
+   "id": null,
+   "set": [
+    "Velocidad"
+   ]
+  },
+  "asig": {
+   "rAAA": "00000000-0000-0000-0000-000000000608",
+   "rAAB": "00000000-0000-0000-0000-000000000743",
+   "rABA": "00000000-0000-0000-0000-000000000554",
+   "rABB": "00000000-0000-0000-0000-000000000621",
+   "rBAA": "00000000-0000-0000-0000-000000000604",
+   "rBAB": "00000000-0000-0000-0000-000000000620",
+   "rBBA": "00000000-0000-0000-0000-000000000535"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 137,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Ataque",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Velocidad"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBB": [
+    "Ataque",
+    "PS"
+   ],
+   "rBBA": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rBAA": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rA": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rABA": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rAA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rBBBB": "00000000-0000-0000-0000-000000000354",
+   "rBBBA": "00000000-0000-0000-0000-000000000490",
+   "rBBAB": "00000000-0000-0000-0000-000000000373",
+   "rBBAA": "00000000-0000-0000-0000-000000000225",
+   "rBABB": "00000000-0000-0000-0000-000000000358",
+   "rBABA": "00000000-0000-0000-0000-000000000235",
+   "rBAAB": "00000000-0000-0000-0000-000000000375",
+   "rBAAA": "00000000-0000-0000-0000-000000000238",
+   "rABBB": "00000000-0000-0000-0000-000000000359",
+   "rABBA": "00000000-0000-0000-0000-000000000242",
+   "rABAB": "00000000-0000-0000-0000-000000000372",
+   "rABAA": "00000000-0000-0000-0000-000000000259",
+   "rAABB": "00000000-0000-0000-0000-000000000270",
+   "rAABA": "00000000-0000-0000-0000-000000000420",
+   "rAAAB": "00000000-0000-0000-0000-000000000412",
+   "rAAAA": "00000000-0000-0000-0000-000000000410"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000354",
+   "set": [
+    "Ataque"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000410",
+   "rAAAB": "00000000-0000-0000-0000-000000000412",
+   "rAABA": "00000000-0000-0000-0000-000000000420",
+   "rAABB": "00000000-0000-0000-0000-000000000270",
+   "rABAA": "00000000-0000-0000-0000-000000000259",
+   "rABAB": "00000000-0000-0000-0000-000000000372",
+   "rABBA": "00000000-0000-0000-0000-000000000242",
+   "rABBB": "00000000-0000-0000-0000-000000000359",
+   "rBAAA": "00000000-0000-0000-0000-000000000238",
+   "rBAAB": "00000000-0000-0000-0000-000000000375",
+   "rBABA": "00000000-0000-0000-0000-000000000235",
+   "rBABB": "00000000-0000-0000-0000-000000000358",
+   "rBBAA": "00000000-0000-0000-0000-000000000225",
+   "rBBAB": "00000000-0000-0000-0000-000000000373",
+   "rBBBA": "00000000-0000-0000-0000-000000000490",
+   "rBBBB": "00000000-0000-0000-0000-000000000354"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Velocidad"
+   ],
+   "rB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBBB": [
+    "Ataque",
+    "PS"
+   ],
+   "rBBA": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rBAA": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rA": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rABA": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rAA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rAAB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 147,
+  "val": {
+   "PS": 31,
+   "Ataque Especial": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [
+   "PS",
+   "Defensa",
+   "Defensa Especial"
+  ],
+  "plan": {
+   "r": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rB": "F",
+   "rA": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAB": "F",
+   "rAA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rB": "00000000-0000-0000-0000-000000000717",
+   "rAB": "00000000-0000-0000-0000-000000000435",
+   "rAABB": "00000000-0000-0000-0000-000000000718",
+   "rAABA": "00000000-0000-0000-0000-000000000117",
+   "rAAAB": "00000000-0000-0000-0000-000000000743",
+   "rAAAA": "00000000-0000-0000-0000-000000000604"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000717",
+   "set": [
+    "PS",
+    "Defensa",
+    "Defensa Especial",
+    "Velocidad"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000604",
+   "rAAAB": "00000000-0000-0000-0000-000000000743",
+   "rAABA": "00000000-0000-0000-0000-000000000117",
+   "rAABB": "00000000-0000-0000-0000-000000000718",
+   "rAB": "00000000-0000-0000-0000-000000000435",
+   "rB": "00000000-0000-0000-0000-000000000717"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rB": "F",
+   "rA": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rAB": "F",
+   "rAA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 152,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Ataque Especial": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Defensa Especial",
+  "spMas": [
+   "Ataque",
+   "Ataque Especial"
+  ],
+  "plan": {
+   "r": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rB": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBBB": "F",
+   "rBBA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rBBAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBBAA": "M",
+   "rBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rBABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAB": [
+    "PS",
+    "Ataque"
+   ],
+   "rABB": "F",
+   "rABA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rABAB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rABAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAA": [
+    "PS",
+    "Ataque"
+   ],
+   "rAAB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rAABB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rAABA": "M",
+   "rAAA": "M"
+  },
+  "picks": {
+   "rBBB": "00000000-0000-0000-0000-000000000197",
+   "rBBABB": "00000000-0000-0000-0000-000000000530",
+   "rBBABA": "00000000-0000-0000-0000-000000000506",
+   "rBBAA": "00000000-0000-0000-0000-000000000486",
+   "rBABBB": "00000000-0000-0000-0000-000000000401",
+   "rBABBA": "00000000-0000-0000-0000-000000000420",
+   "rBABAB": "00000000-0000-0000-0000-000000000411",
+   "rBABAA": "00000000-0000-0000-0000-000000000410",
+   "rBAABB": "00000000-0000-0000-0000-000000000389",
+   "rBAABA": "00000000-0000-0000-0000-000000000404",
+   "rBAAAB": "00000000-0000-0000-0000-000000000412",
+   "rBAAAA": "00000000-0000-0000-0000-000000000405",
+   "rABB": "00000000-0000-0000-0000-000000000421",
+   "rABABB": "00000000-0000-0000-0000-000000000390",
+   "rABABA": "00000000-0000-0000-0000-000000000407",
+   "rABAAB": "00000000-0000-0000-0000-000000000397",
+   "rABAAA": "00000000-0000-0000-0000-000000000324",
+   "rAABBB": "00000000-0000-0000-0000-000000000409",
+   "rAABBA": "00000000-0000-0000-0000-000000000669",
+   "rAABA": "00000000-0000-0000-0000-000000000340",
+   "rAAA": "00000000-0000-0000-0000-000000000343"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000197",
+   "set": [
+    "Ataque",
+    "Ataque Especial",
+    "Defensa Especial"
+   ]
+  },
+  "asig": {
+   "rAAA": "00000000-0000-0000-0000-000000000343",
+   "rAABA": "00000000-0000-0000-0000-000000000340",
+   "rAABBA": "00000000-0000-0000-0000-000000000669",
+   "rAABBB": "00000000-0000-0000-0000-000000000409",
+   "rABAAA": "00000000-0000-0000-0000-000000000324",
+   "rABAAB": "00000000-0000-0000-0000-000000000397",
+   "rABABA": "00000000-0000-0000-0000-000000000407",
+   "rABABB": "00000000-0000-0000-0000-000000000390",
+   "rABB": "00000000-0000-0000-0000-000000000421",
+   "rBAAAA": "00000000-0000-0000-0000-000000000405",
+   "rBAAAB": "00000000-0000-0000-0000-000000000412",
+   "rBAABA": "00000000-0000-0000-0000-000000000404",
+   "rBAABB": "00000000-0000-0000-0000-000000000389",
+   "rBABAA": "00000000-0000-0000-0000-000000000410",
+   "rBABAB": "00000000-0000-0000-0000-000000000411",
+   "rBABBA": "00000000-0000-0000-0000-000000000420",
+   "rBABBB": "00000000-0000-0000-0000-000000000401",
+   "rBBAA": "00000000-0000-0000-0000-000000000486",
+   "rBBABA": "00000000-0000-0000-0000-000000000506",
+   "rBBABB": "00000000-0000-0000-0000-000000000530",
+   "rBBB": "00000000-0000-0000-0000-000000000197"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rB": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBBB": "F",
+   "rBBA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rBBAB": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rBBAA": "M",
+   "rBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rBABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBAA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBAAB": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAB": [
+    "PS",
+    "Ataque"
+   ],
+   "rABB": "F",
+   "rABA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rABAB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rABAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAA": [
+    "PS",
+    "Ataque"
+   ],
+   "rAAB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rAABB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rAABA": "M",
+   "rAAA": "M"
+  }
+ },
+ {
+  "dex": 155,
+  "val": {
+   "PS": 31,
+   "Ataque Especial": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 0,
+   "Ataque": 0
+  },
+  "spStat": "Ataque Especial",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rB": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBB": [
+    "Ataque Especial",
+    "Ataque"
+   ],
+   "rBBBB": [
+    "Ataque Especial",
+    "Defensa"
+   ],
+   "rBBBA": "M",
+   "rBBA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBBAB": "F",
+   "rBBAA": "M",
+   "rBA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBABB": "F",
+   "rBABA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBAA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rBAAB": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBAAA": "M",
+   "rA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAB": [
+    "PS",
+    "Ataque"
+   ],
+   "rABB": [
+    "PS",
+    "Defensa"
+   ],
+   "rABBB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rABBA": [
+    "Ataque Especial",
+    "Defensa"
+   ],
+   "rABA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rABAB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rABAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rAAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rAABB": "F",
+   "rAABA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rAAAB": "F",
+   "rAAAA": [
+    "Defensa",
+    "Ataque Especial"
+   ]
+  },
+  "picks": {
+   "rBBBBB": "00000000-0000-0000-0000-000000000577",
+   "rBBBBA": "00000000-0000-0000-0000-000000000554",
+   "rBBBA": "00000000-0000-0000-0000-000000000630",
+   "rBBAB": "00000000-0000-0000-0000-000000000632",
+   "rBBAA": "00000000-0000-0000-0000-000000000592",
+   "rBABB": "00000000-0000-0000-0000-000000000227",
+   "rBABAB": "00000000-0000-0000-0000-000000000141",
+   "rBABAA": "00000000-0000-0000-0000-000000000580",
+   "rBAABB": "00000000-0000-0000-0000-000000000014",
+   "rBAABA": "00000000-0000-0000-0000-000000000604",
+   "rBAAA": "00000000-0000-0000-0000-000000000591",
+   "rABBBB": "00000000-0000-0000-0000-000000000226",
+   "rABBBA": "00000000-0000-0000-0000-000000000587",
+   "rABBAB": "00000000-0000-0000-0000-000000000581",
+   "rABBAA": "00000000-0000-0000-0000-000000000555",
+   "rABABB": "00000000-0000-0000-0000-000000000029",
+   "rABABA": "00000000-0000-0000-0000-000000000724",
+   "rABAAB": "00000000-0000-0000-0000-000000000653",
+   "rABAAA": "00000000-0000-0000-0000-000000000692",
+   "rAABB": "00000000-0000-0000-0000-000000000684",
+   "rAABAB": "00000000-0000-0000-0000-000000000648",
+   "rAABAA": "00000000-0000-0000-0000-000000000404",
+   "rAAAB": "00000000-0000-0000-0000-000000000705",
+   "rAAAAB": "00000000-0000-0000-0000-000000000358",
+   "rAAAAA": "00000000-0000-0000-0000-000000000196"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000577",
+   "set": [
+    "Ataque Especial"
+   ]
+  },
+  "asig": {
+   "rAAAAA": "00000000-0000-0000-0000-000000000196",
+   "rAAAAB": "00000000-0000-0000-0000-000000000358",
+   "rAAAB": "00000000-0000-0000-0000-000000000705",
+   "rAABAA": "00000000-0000-0000-0000-000000000404",
+   "rAABAB": "00000000-0000-0000-0000-000000000648",
+   "rAABB": "00000000-0000-0000-0000-000000000684",
+   "rABAAA": "00000000-0000-0000-0000-000000000692",
+   "rABAAB": "00000000-0000-0000-0000-000000000653",
+   "rABABA": "00000000-0000-0000-0000-000000000724",
+   "rABABB": "00000000-0000-0000-0000-000000000029",
+   "rABBAA": "00000000-0000-0000-0000-000000000555",
+   "rABBAB": "00000000-0000-0000-0000-000000000581",
+   "rABBBA": "00000000-0000-0000-0000-000000000587",
+   "rABBBB": "00000000-0000-0000-0000-000000000226",
+   "rBAAA": "00000000-0000-0000-0000-000000000591",
+   "rBAABA": "00000000-0000-0000-0000-000000000604",
+   "rBAABB": "00000000-0000-0000-0000-000000000014",
+   "rBABAA": "00000000-0000-0000-0000-000000000580",
+   "rBABAB": "00000000-0000-0000-0000-000000000141",
+   "rBABB": "00000000-0000-0000-0000-000000000227",
+   "rBBAA": "00000000-0000-0000-0000-000000000592",
+   "rBBAB": "00000000-0000-0000-0000-000000000632",
+   "rBBBA": "00000000-0000-0000-0000-000000000630",
+   "rBBBBA": "00000000-0000-0000-0000-000000000554",
+   "rBBBBB": "00000000-0000-0000-0000-000000000577"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rB": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBBB": [
+    "Ataque Especial",
+    "Ataque"
+   ],
+   "rBBBB": [
+    "Ataque Especial",
+    "Defensa"
+   ],
+   "rBBBA": "M",
+   "rBBA": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rBBAB": "F",
+   "rBBAA": "M",
+   "rBA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBABB": "F",
+   "rBABA": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBAA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rBAAB": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBAAA": "M",
+   "rA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAB": [
+    "PS",
+    "Ataque"
+   ],
+   "rABB": [
+    "PS",
+    "Defensa"
+   ],
+   "rABBB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rABBA": [
+    "Ataque Especial",
+    "Defensa"
+   ],
+   "rABA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rABAB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rABAA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAA": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rAAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rAABB": "F",
+   "rAABA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rAAAB": "F",
+   "rAAAA": [
+    "Defensa",
+    "Ataque Especial"
+   ]
+  }
+ },
+ {
+  "dex": 158,
+  "val": {
+   "Ataque": 31,
+   "Velocidad": 0,
+   "PS": 31
+  },
+  "spStat": "Ataque",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Velocidad"
+   ],
+   "rB": [
+    "Ataque",
+    "PS"
+   ],
+   "rA": [
+    "Velocidad",
+    "Ataque"
+   ]
+  },
+  "picks": {
+   "rBB": "00000000-0000-0000-0000-000000000702",
+   "rBA": "00000000-0000-0000-0000-000000000714",
+   "rAB": "00000000-0000-0000-0000-000000000014",
+   "rAA": "00000000-0000-0000-0000-000000000735"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000702",
+   "set": [
+    "Ataque"
+   ]
+  },
+  "asig": {
+   "rAA": "00000000-0000-0000-0000-000000000735",
+   "rAB": "00000000-0000-0000-0000-000000000014",
+   "rBA": "00000000-0000-0000-0000-000000000714",
+   "rBB": "00000000-0000-0000-0000-000000000702"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Velocidad"
+   ],
+   "rB": [
+    "Ataque",
+    "PS"
+   ],
+   "rA": [
+    "Velocidad",
+    "Ataque"
+   ]
+  }
+ },
+ {
+  "dex": 165,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31
+  },
+  "spStat": "Ataque",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "Ataque",
+    "PS"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque"
+   ]
+  },
+  "picks": {
+   "rBB": "00000000-0000-0000-0000-000000000484",
+   "rBA": "00000000-0000-0000-0000-000000000490",
+   "rAB": "00000000-0000-0000-0000-000000000480",
+   "rAA": "00000000-0000-0000-0000-000000000478"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000484",
+   "set": [
+    "Ataque"
+   ]
+  },
+  "asig": {
+   "rAA": "00000000-0000-0000-0000-000000000478",
+   "rAB": "00000000-0000-0000-0000-000000000480",
+   "rBA": "00000000-0000-0000-0000-000000000490",
+   "rBB": "00000000-0000-0000-0000-000000000484"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "Ataque",
+    "PS"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque"
+   ]
+  }
+ },
+ {
+  "dex": 167,
+  "val": {
+   "PS": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rA": "M"
+  },
+  "picks": {
+   "rBBA": "00000000-0000-0000-0000-000000000506",
+   "rBAB": "00000000-0000-0000-0000-000000000525",
+   "rBAA": "00000000-0000-0000-0000-000000000524",
+   "rA": "00000000-0000-0000-0000-000000000518"
+  },
+  "hembra": {
+   "id": null,
+   "set": [
+    "PS"
+   ]
+  },
+  "asig": {
+   "rA": "00000000-0000-0000-0000-000000000518",
+   "rBAA": "00000000-0000-0000-0000-000000000524",
+   "rBAB": "00000000-0000-0000-0000-000000000525",
+   "rBBA": "00000000-0000-0000-0000-000000000506"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rBB": [
+    "PS",
+    "Velocidad"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rA": "M"
+  }
+ },
+ {
+  "dex": 170,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Velocidad",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rB": [
+    "PS",
+    "Ataque"
+   ],
+   "rBB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBBB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBBA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rBA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBAB": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rBAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAB": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rABB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABA": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rAA": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa"
+   ]
+  },
+  "picks": {
+   "rBBBB": "00000000-0000-0000-0000-000000000127",
+   "rBBAB": "00000000-0000-0000-0000-000000000195",
+   "rBABA": "00000000-0000-0000-0000-000000000735",
+   "rABBB": "00000000-0000-0000-0000-000000000423",
+   "rABAB": "00000000-0000-0000-0000-000000000428",
+   "rABAA": "00000000-0000-0000-0000-000000000279",
+   "rAABB": "00000000-0000-0000-0000-000000000210",
+   "rAABA": "00000000-0000-0000-0000-000000000646",
+   "rAAAB": "00000000-0000-0000-0000-000000000680",
+   "rAAAA": "00000000-0000-0000-0000-000000000647"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000127",
+   "set": [
+    "Velocidad"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000647",
+   "rAAAB": "00000000-0000-0000-0000-000000000680",
+   "rAABA": "00000000-0000-0000-0000-000000000646",
+   "rAABB": "00000000-0000-0000-0000-000000000210",
+   "rABAA": "00000000-0000-0000-0000-000000000279",
+   "rABAB": "00000000-0000-0000-0000-000000000428",
+   "rABBB": "00000000-0000-0000-0000-000000000423",
+   "rBAAA": "00000000-0000-0000-0000-000000000506",
+   "rBAAB": "00000000-0000-0000-0000-000000000480",
+   "rBABA": "00000000-0000-0000-0000-000000000735",
+   "rBBAB": "00000000-0000-0000-0000-000000000195",
+   "rBBBB": "00000000-0000-0000-0000-000000000127"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa Especial"
+   ],
+   "rB": [
+    "PS",
+    "Ataque"
+   ],
+   "rBB": [
+    "PS",
+    "Defensa"
+   ],
+   "rBBB": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBBA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rBA": [
+    "Ataque",
+    "Defensa"
+   ],
+   "rBAB": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rBAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rAB": [
+    "Velocidad",
+    "Ataque"
+   ],
+   "rABB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rABA": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rAA": [
+    "Ataque",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa"
+   ]
+  }
+ },
+ {
+  "dex": 172,
+  "val": {
+   "PS": 31,
+   "Ataque Especial": 31,
+   "Defensa": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Defensa Especial",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  },
+  "picks": {
+   "rBBBB": "00000000-0000-0000-0000-000000000245",
+   "rBBBA": "00000000-0000-0000-0000-000000000400",
+   "rBBAB": "00000000-0000-0000-0000-000000000270",
+   "rBBAA": "00000000-0000-0000-0000-000000000490",
+   "rBABB": "00000000-0000-0000-0000-000000000412",
+   "rBABA": "00000000-0000-0000-0000-000000000404",
+   "rBAAB": "00000000-0000-0000-0000-000000000401",
+   "rBAAA": "00000000-0000-0000-0000-000000000410",
+   "rABBB": "00000000-0000-0000-0000-000000000620",
+   "rABBA": "00000000-0000-0000-0000-000000000554",
+   "rABAB": "00000000-0000-0000-0000-000000000621",
+   "rABAA": "00000000-0000-0000-0000-000000000604",
+   "rAABB": "00000000-0000-0000-0000-000000000581",
+   "rAABA": "00000000-0000-0000-0000-000000000608",
+   "rAAAB": "00000000-0000-0000-0000-000000000743",
+   "rAAAA": "00000000-0000-0000-0000-000000000622"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000245",
+   "set": [
+    "Defensa Especial"
+   ]
+  },
+  "asig": {
+   "rAAAA": "00000000-0000-0000-0000-000000000622",
+   "rAAAB": "00000000-0000-0000-0000-000000000743",
+   "rAABA": "00000000-0000-0000-0000-000000000608",
+   "rAABB": "00000000-0000-0000-0000-000000000581",
+   "rABAA": "00000000-0000-0000-0000-000000000604",
+   "rABAB": "00000000-0000-0000-0000-000000000621",
+   "rABBA": "00000000-0000-0000-0000-000000000554",
+   "rABBB": "00000000-0000-0000-0000-000000000620",
+   "rBAAA": "00000000-0000-0000-0000-000000000410",
+   "rBAAB": "00000000-0000-0000-0000-000000000401",
+   "rBABA": "00000000-0000-0000-0000-000000000404",
+   "rBABB": "00000000-0000-0000-0000-000000000412",
+   "rBBAA": "00000000-0000-0000-0000-000000000490",
+   "rBBAB": "00000000-0000-0000-0000-000000000270",
+   "rBBBA": "00000000-0000-0000-0000-000000000400",
+   "rBBBB": "00000000-0000-0000-0000-000000000245"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "PS",
+    "Defensa"
+   ],
+   "rB": [
+    "PS",
+    "Ataque Especial"
+   ],
+   "rBB": [
+    "Defensa Especial",
+    "Velocidad"
+   ],
+   "rBBB": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rBBA": [
+    "Velocidad",
+    "PS"
+   ],
+   "rBA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAB": [
+    "Defensa",
+    "Defensa Especial"
+   ],
+   "rABB": [
+    "Velocidad",
+    "Defensa"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "Ataque Especial",
+    "Velocidad"
+   ],
+   "rAAB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAAA": [
+    "Velocidad",
+    "Defensa Especial"
+   ]
+  }
+ },
+ {
+  "dex": 173,
+  "val": {
+   "PS": 31,
+   "Ataque": 31,
+   "Defensa": 31,
+   "Ataque Especial": 31,
+   "Defensa Especial": 31,
+   "Velocidad": 31
+  },
+  "spStat": "Defensa",
+  "spMas": [],
+  "plan": {
+   "r": [
+    "Ataque",
+    "PS"
+   ],
+   "rB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rBBB": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rBBBB": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rBBBA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rBBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBBAB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rBBAA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBAB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBABB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBAA": "M",
+   "rA": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rAB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rABB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rABBB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rABBA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rABAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rABAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAAB": "F",
+   "rAAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAAAB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  },
+  "picks": {
+   "rBBBBB": "00000000-0000-0000-0000-000000000241",
+   "rBBBBA": "00000000-0000-0000-0000-000000000235",
+   "rBBBAB": "00000000-0000-0000-0000-000000000260",
+   "rBBBAA": "00000000-0000-0000-0000-000000000420",
+   "rBBABB": "00000000-0000-0000-0000-000000000389",
+   "rBBABA": "00000000-0000-0000-0000-000000000647",
+   "rBBAAB": "00000000-0000-0000-0000-000000000392",
+   "rBBAAA": "00000000-0000-0000-0000-000000000404",
+   "rBABBB": "00000000-0000-0000-0000-000000000270",
+   "rBABBA": "00000000-0000-0000-0000-000000000196",
+   "rBABAB": "00000000-0000-0000-0000-000000000412",
+   "rBABAA": "00000000-0000-0000-0000-000000000410",
+   "rBAA": "00000000-0000-0000-0000-000000000230",
+   "rABBBB": "00000000-0000-0000-0000-000000000417",
+   "rABBBA": "00000000-0000-0000-0000-000000000186",
+   "rABBAB": "00000000-0000-0000-0000-000000000704",
+   "rABBAA": "00000000-0000-0000-0000-000000000405",
+   "rABABB": "00000000-0000-0000-0000-000000000401",
+   "rABABA": "00000000-0000-0000-0000-000000000407",
+   "rABAAB": "00000000-0000-0000-0000-000000000530",
+   "rABAAA": "00000000-0000-0000-0000-000000000482",
+   "rAAB": "00000000-0000-0000-0000-000000000421",
+   "rAAABB": "00000000-0000-0000-0000-000000000397",
+   "rAAABA": "00000000-0000-0000-0000-000000000324",
+   "rAAAAB": "00000000-0000-0000-0000-000000000331",
+   "rAAAAA": "00000000-0000-0000-0000-000000000325"
+  },
+  "hembra": {
+   "id": "00000000-0000-0000-0000-000000000241",
+   "set": [
+    "Defensa"
+   ]
+  },
+  "asig": {
+   "rAAAAA": "00000000-0000-0000-0000-000000000325",
+   "rAAAAB": "00000000-0000-0000-0000-000000000331",
+   "rAAABA": "00000000-0000-0000-0000-000000000324",
+   "rAAABB": "00000000-0000-0000-0000-000000000397",
+   "rAAB": "00000000-0000-0000-0000-000000000421",
+   "rABAAA": "00000000-0000-0000-0000-000000000482",
+   "rABAAB": "00000000-0000-0000-0000-000000000530",
+   "rABABA": "00000000-0000-0000-0000-000000000407",
+   "rABABB": "00000000-0000-0000-0000-000000000401",
+   "rABBAA": "00000000-0000-0000-0000-000000000405",
+   "rABBAB": "00000000-0000-0000-0000-000000000704",
+   "rABBBA": "00000000-0000-0000-0000-000000000186",
+   "rABBBB": "00000000-0000-0000-0000-000000000417",
+   "rBAA": "00000000-0000-0000-0000-000000000230",
+   "rBABAA": "00000000-0000-0000-0000-000000000410",
+   "rBABAB": "00000000-0000-0000-0000-000000000412",
+   "rBABBA": "00000000-0000-0000-0000-000000000196",
+   "rBABBB": "00000000-0000-0000-0000-000000000270",
+   "rBBAAA": "00000000-0000-0000-0000-000000000404",
+   "rBBAAB": "00000000-0000-0000-0000-000000000392",
+   "rBBABA": "00000000-0000-0000-0000-000000000647",
+   "rBBABB": "00000000-0000-0000-0000-000000000389",
+   "rBBBAA": "00000000-0000-0000-0000-000000000420",
+   "rBBBAB": "00000000-0000-0000-0000-000000000260",
+   "rBBBBA": "00000000-0000-0000-0000-000000000235",
+   "rBBBBB": "00000000-0000-0000-0000-000000000241"
+  },
+  "cambio": [],
+  "fijo": {
+   "r": [
+    "Ataque",
+    "PS"
+   ],
+   "rB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rBB": [
+    "Ataque",
+    "Ataque Especial"
+   ],
+   "rBBB": [
+    "Ataque",
+    "Defensa Especial"
+   ],
+   "rBBBB": [
+    "Defensa",
+    "Ataque"
+   ],
+   "rBBBA": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rBBA": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rBBAB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rBBAA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rBA": [
+    "Defensa Especial",
+    "Ataque"
+   ],
+   "rBAB": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rBABB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rBABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rBAA": "M",
+   "rA": [
+    "Defensa Especial",
+    "PS"
+   ],
+   "rAB": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rABB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rABBB": [
+    "Defensa Especial",
+    "Defensa"
+   ],
+   "rABBA": [
+    "Defensa Especial",
+    "Ataque Especial"
+   ],
+   "rABA": [
+    "Velocidad",
+    "Defensa Especial"
+   ],
+   "rABAB": [
+    "Velocidad",
+    "Ataque Especial"
+   ],
+   "rABAA": [
+    "Ataque Especial",
+    "Defensa Especial"
+   ],
+   "rAA": [
+    "PS",
+    "Velocidad"
+   ],
+   "rAAB": "F",
+   "rAAA": [
+    "Defensa",
+    "Velocidad"
+   ],
+   "rAAAB": [
+    "Defensa",
+    "Ataque Especial"
+   ],
+   "rAAAA": [
+    "Velocidad",
+    "Ataque Especial"
+   ]
+  }
+ }
+]

@@ -26,14 +26,19 @@ public final class Breeders {
      * (columna «B»); si no, va igual con «S» para que la wiki pueda seguir la crianza (crías que nacen, bebés…).
      */
     public record Entry(int dex, String species, int gender, Set<EggGroupKey> eggGroups, int[] ivs, String place, UUID id,
-                        boolean breeder, boolean rare) {
+                        boolean breeder, boolean rare, char why) {
         public Entry(int dex, String species, int gender, Set<EggGroupKey> eggGroups, int[] ivs, String place, UUID id) {
-            this(dex, species, gender, eggGroups, ivs, place, id, true, false);
+            this(dex, species, gender, eggGroups, ivs, place, id, true, false, (char) 0);
+        }
+
+        public Entry(int dex, String species, int gender, Set<EggGroupKey> eggGroups, int[] ivs, String place, UUID id,
+                     boolean breeder, boolean rare) {
+            this(dex, species, gender, eggGroups, ivs, place, id, breeder, rare, (char) 0);
         }
 
         public Entry(int dex, String species, int gender, Set<EggGroupKey> eggGroups, int[] ivs, String place, UUID id,
                      boolean breeder) {
-            this(dex, species, gender, eggGroups, ivs, place, id, breeder, false);
+            this(dex, species, gender, eggGroups, ivs, place, id, breeder, false, (char) 0);
         }
 
         /** «B» breeder, «U» breeder muy raro apagado (la wiki solo lo usa como hembra de tu línea), «S» el resto. */
@@ -63,8 +68,13 @@ public final class Breeders {
      * sean el normal ({@code averageSize}: lo decide quien llama con los rangos del mod de tamaños).
      */
     public static boolean isBreeder(PokemonInfo p, boolean includeDitto, boolean averageSize) {
+        return isBreeder(p, includeDitto, averageSize, false);
+    }
+
+    /** Igual, pero con {@code allowShiny} los shinys también cuentan («Seguir con shiny», para eventos shiny). */
+    public static boolean isBreeder(PokemonInfo p, boolean includeDitto, boolean averageSize, boolean allowShiny) {
         if (p == null || !p.ivsKnown()) return false;
-        if (p.shiny() || p.castrated() || !averageSize) return false;
+        if ((p.shiny() && !allowShiny) || p.castrated() || !averageSize) return false;
         Set<EggGroupKey> g = p.eggGroups();
         if (g.isEmpty() || g.contains(EggGroupKey.UNDISCOVERED)) return false;
         if (g.contains(EggGroupKey.DITTO) && !includeDitto) return false;
@@ -75,6 +85,15 @@ public final class Breeders {
             else if (v == 0) n0++;
         }
         return n31 <= 5 && (n31 >= 1 || n0 >= 1);
+    }
+
+    /** Por qué no es breeder, si es por algo que la cría pudo sacar al nacer: 'h' shiny, 'c' castrado, 't' tamaño; 0 si no. */
+    public static char why(PokemonInfo p, boolean averageSize, boolean allowShiny) {
+        if (p == null) return 0;
+        if (p.shiny() && !allowShiny) return 'h';
+        if (p.castrated()) return 'c';
+        if (!averageSize) return 't';
+        return 0;
     }
 
     public static String genderLabel(int gender) {

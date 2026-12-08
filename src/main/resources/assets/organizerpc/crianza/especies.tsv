@@ -1,0 +1,1026 @@
+# i	n	e	v	cr	gr	s	lock
+1	Bulbasaur	Monstruo,Planta	0	45	1	45,49,49,65,65,45	0
+2	Ivysaur	Monstruo,Planta	1	45	1	60,62,63,80,80,60	0
+3	Venusaur	Monstruo,Planta	2	45	1	80,82,83,100,100,80	0
+4	Charmander	Monstruo,Dragón	0	45	1	39,52,43,60,50,65	0
+5	Charmeleon	Monstruo,Dragón	4	45	1	58,64,58,80,65,80	0
+6	Charizard	Monstruo,Dragón	5	45	1	78,84,78,109,85,100	0
+7	Squirtle	Monstruo,Agua 1	0	45	1	44,48,65,50,64,43	0
+8	Wartortle	Monstruo,Agua 1	7	45	1	59,63,80,65,80,58	0
+9	Blastoise	Monstruo,Agua 1	8	45	1	79,83,100,85,105,78	0
+10	Caterpie	Bicho	0	255	4	45,30,35,20,20,45	0
+11	Metapod	Bicho	10	120	4	50,20,55,25,25,30	0
+12	Butterfree	Bicho	11	45	4	60,45,50,90,80,70	0
+13	Weedle	Bicho	0	255	4	40,35,30,20,20,50	0
+14	Kakuna	Bicho	13	120	4	45,25,50,25,25,35	0
+15	Beedrill	Bicho	14	45	4	65,90,40,45,80,75	0
+16	Pidgey	Volador	0	255	4	40,45,40,35,35,56	0
+17	Pidgeotto	Volador	16	120	4	63,60,55,50,50,71	0
+18	Pidgeot	Volador	17	45	4	83,80,75,70,70,101	0
+19	Rattata	Campo	0	255	4	30,56,35,25,35,72	0
+20	Raticate	Campo	19	127	4	55,81,60,50,70,97	0
+21	Spearow	Volador	0	255	4	40,60,30,31,31,70	0
+22	Fearow	Volador	21	90	4	65,90,65,61,61,100	0
+23	Ekans	Campo,Dragón	0	255	4	35,60,44,40,54,55	0
+24	Arbok	Campo,Dragón	23	90	4	60,95,69,65,79,80	0
+25	Pikachu	Campo,Hada	172	190	4	35,55,40,50,50,90	0
+26	Raichu	Campo,Hada	25	75	4	60,90,55,90,80,110	0
+27	Sandshrew	Campo	0	255	4	50,75,85,20,30,40	0
+28	Sandslash	Campo	27	90	4	75,100,110,45,55,65	0
+29	Nidoran♀	Monstruo,Campo	0	235	8	55,47,52,40,40,41	0
+30	Nidorina	Desconocido	29	120	8	70,62,67,55,55,56	0
+31	Nidoqueen	Desconocido	30	45	8	90,92,87,75,85,76	0
+32	Nidoran♂	Monstruo,Campo	0	235	0	46,57,40,40,40,50	0
+33	Nidorino	Monstruo,Campo	32	120	0	61,72,57,55,55,65	0
+34	Nidoking	Monstruo,Campo	33	45	0	81,102,77,85,75,85	0
+35	Clefairy	Hada	173	150	6	70,45,48,60,65,35	0
+36	Clefable	Hada	35	25	6	95,70,73,95,90,60	0
+37	Vulpix	Campo	0	190	6	38,41,40,50,65,65	0
+38	Ninetales	Campo	37	75	6	73,76,75,81,100,100	0
+39	Jigglypuff	Hada	174	170	6	115,45,20,45,25,20	0
+40	Wigglytuff	Hada	39	50	6	140,70,45,85,50,45	0
+41	Zubat	Volador	0	255	4	40,45,35,30,40,55	0
+42	Golbat	Volador	41	90	4	75,80,70,65,75,90	0
+43	Oddish	Planta	0	255	4	45,50,55,75,65,30	0
+44	Gloom	Planta	43	120	4	60,65,70,85,75,40	0
+45	Vileplume	Planta	44	45	4	75,80,85,110,90,50	0
+46	Paras	Bicho,Planta	0	190	4	35,70,55,45,55,25	0
+47	Parasect	Bicho,Planta	46	75	4	60,95,80,60,80,30	0
+48	Venonat	Bicho	0	190	4	60,55,50,40,55,45	0
+49	Venomoth	Bicho	48	75	4	70,65,60,90,75,90	0
+50	Diglett	Campo	0	255	4	10,55,25,35,45,95	0
+51	Dugtrio	Campo	50	50	4	35,100,50,50,70,120	0
+52	Meowth	Campo	0	255	4	40,45,35,40,40,90	0
+53	Persian	Campo	52	90	4	65,70,60,65,65,115	0
+54	Psyduck	Agua 1,Campo	0	190	4	50,52,48,65,50,55	0
+55	Golduck	Agua 1,Campo	54	75	4	80,82,78,95,80,85	0
+56	Mankey	Campo	0	190	4	40,80,35,35,45,70	0
+57	Primeape	Campo	56	75	4	65,105,60,60,70,95	0
+58	Growlithe	Campo	0	190	2	55,70,45,70,50,60	0
+59	Arcanine	Campo	58	75	2	90,110,80,100,80,95	0
+60	Poliwag	Agua 1	0	255	4	40,50,40,40,40,90	0
+61	Poliwhirl	Agua 1	60	120	4	65,65,65,50,50,90	0
+62	Poliwrath	Agua 1	61	45	4	90,95,95,70,90,70	0
+63	Abra	Humanoide	0	200	2	25,20,15,105,55,90	0
+64	Kadabra	Humanoide	63	100	2	40,35,30,120,70,105	0
+65	Alakazam	Humanoide	64	50	2	55,50,45,135,95,120	0
+66	Machop	Humanoide	0	180	2	70,80,50,35,35,35	0
+67	Machoke	Humanoide	66	90	2	80,100,70,50,60,45	0
+68	Machamp	Humanoide	67	45	2	90,130,80,65,85,55	0
+69	Bellsprout	Planta	0	255	4	50,75,35,70,30,40	0
+70	Weepinbell	Planta	69	120	4	65,90,50,85,45,55	0
+71	Victreebel	Planta	70	45	4	80,105,65,100,70,70	0
+72	Tentacool	Agua 3	0	190	4	40,40,35,50,100,70	0
+73	Tentacruel	Agua 3	72	60	4	80,70,65,80,120,100	0
+74	Geodude	Mineral	0	255	4	40,80,100,30,30,20	0
+75	Graveler	Mineral	74	120	4	55,95,115,45,45,35	0
+76	Golem	Mineral	75	45	4	80,120,130,55,65,45	0
+77	Ponyta	Campo	0	190	4	50,85,55,65,65,90	0
+78	Rapidash	Campo	77	60	4	65,100,70,80,80,105	0
+79	Slowpoke	Monstruo,Agua 1	0	190	4	90,65,65,40,40,15	0
+80	Slowbro	Monstruo,Agua 1	79	75	4	95,75,110,100,80,30	0
+81	Magnemite	Mineral	0	190	-1	25,35,70,95,55,45	0
+82	Magneton	Mineral	81	60	-1	50,60,95,120,70,70	0
+83	Farfetch’d	Volador,Campo	0	45	4	52,90,55,58,62,60	0
+84	Doduo	Volador	0	190	4	35,85,45,35,35,75	0
+85	Dodrio	Volador	84	45	4	60,110,70,60,60,110	0
+86	Seel	Agua 1,Campo	0	190	4	65,45,55,45,70,45	0
+87	Dewgong	Agua 1,Campo	86	75	4	90,70,80,70,95,70	0
+88	Grimer	Amorfo	0	190	4	80,80,50,40,50,25	0
+89	Muk	Amorfo	88	75	4	105,105,75,65,100,50	0
+90	Shellder	Agua 3	0	190	4	30,65,100,45,25,40	0
+91	Cloyster	Agua 3	90	60	4	50,95,180,85,45,70	0
+92	Gastly	Amorfo	0	190	4	30,35,30,100,35,80	0
+93	Haunter	Amorfo	92	90	4	45,50,45,115,55,95	0
+94	Gengar	Amorfo	93	45	4	60,65,60,130,75,110	0
+95	Onix	Mineral	0	45	4	35,45,160,30,45,70	0
+96	Drowzee	Humanoide	0	190	4	60,48,45,43,90,42	0
+97	Hypno	Humanoide	96	75	4	85,73,70,73,115,67	0
+98	Krabby	Agua 3	0	225	4	30,105,90,25,25,50	0
+99	Kingler	Agua 3	98	60	4	55,130,115,50,50,75	0
+100	Voltorb	Mineral	0	190	-1	40,30,50,55,55,100	0
+101	Electrode	Mineral	100	60	-1	60,50,70,80,80,150	0
+102	Exeggcute	Planta	0	90	4	60,40,80,60,45,40	0
+103	Exeggutor	Planta	102	45	4	95,95,85,125,75,55	0
+104	Cubone	Monstruo	0	190	4	50,50,95,40,50,35	0
+105	Marowak	Monstruo	104	75	4	60,80,110,50,80,45	0
+106	Hitmonlee	Humanoide	236	45	0	50,120,53,35,110,87	0
+107	Hitmonchan	Humanoide	236	45	0	50,105,79,35,110,76	0
+108	Lickitung	Monstruo	0	45	4	90,55,75,60,75,30	0
+109	Koffing	Amorfo	0	190	4	40,65,95,60,45,35	0
+110	Weezing	Amorfo	109	60	4	65,90,120,85,70,60	0
+111	Rhyhorn	Monstruo,Campo	0	120	4	80,85,95,30,30,25	0
+112	Rhydon	Monstruo,Campo	111	60	4	105,130,120,45,45,40	0
+113	Chansey	Hada	440	30	8	250,5,5,35,105,50	0
+114	Tangela	Planta	0	45	4	65,55,115,100,40,60	0
+115	Kangaskhan	Monstruo	0	45	8	105,95,80,40,80,90	0
+116	Horsea	Agua 1,Dragón	0	225	4	30,40,70,70,25,60	0
+117	Seadra	Agua 1,Dragón	116	75	4	55,65,95,95,45,85	0
+118	Goldeen	Agua 2	0	225	4	45,67,60,35,50,63	0
+119	Seaking	Agua 2	118	60	4	80,92,65,65,80,68	0
+120	Staryu	Agua 3	0	225	-1	30,45,55,70,55,85	0
+121	Starmie	Agua 3	120	60	-1	60,75,85,100,85,115	0
+122	Mr. Mime	Humanoide	439	45	4	40,45,65,100,120,90	0
+123	Scyther	Bicho	0	45	4	70,110,80,55,80,105	0
+124	Jynx	Humanoide	238	45	8	65,50,35,115,95,95	0
+125	Electabuzz	Humanoide	239	45	2	65,83,57,95,85,105	0
+126	Magmar	Humanoide	240	45	2	65,95,57,100,85,93	0
+127	Pinsir	Bicho	0	45	4	65,125,100,55,70,85	0
+128	Tauros	Campo	0	45	0	75,100,95,40,70,110	0
+129	Magikarp	Agua 2,Dragón	0	255	4	20,10,55,15,20,80	0
+130	Gyarados	Agua 2,Dragón	129	45	4	95,125,79,60,100,81	0
+131	Lapras	Monstruo,Agua 1	0	45	4	130,85,80,85,95,60	0
+132	Ditto	Ditto	0	35	-1	48,48,48,48,48,48	0
+133	Eevee	Campo	0	45	1	55,55,50,45,65,55	0
+134	Vaporeon	Campo	133	45	1	130,65,60,110,95,65	0
+135	Jolteon	Campo	133	45	1	65,65,60,110,95,130	0
+136	Flareon	Campo	133	45	1	65,130,60,95,110,65	0
+137	Porygon	Mineral	0	45	-1	65,60,70,85,75,40	0
+138	Omanyte	Agua 1,Agua 3	0	45	1	35,40,100,90,55,35	0
+139	Omastar	Agua 1,Agua 3	138	45	1	70,60,125,115,70,55	0
+140	Kabuto	Agua 1,Agua 3	0	45	1	30,80,90,55,45,55	0
+141	Kabutops	Agua 1,Agua 3	140	45	1	60,115,105,65,70,80	0
+142	Aerodactyl	Volador	0	45	1	80,105,65,60,75,130	0
+143	Snorlax	Monstruo	446	25	1	160,110,65,65,110,30	0
+144	Articuno	Desconocido	0	3	-1	90,85,100,95,125,85	0
+145	Zapdos	Desconocido	0	3	-1	90,90,85,125,90,100	0
+146	Moltres	Desconocido	0	3	-1	90,100,90,125,85,90	0
+147	Dratini	Agua 1,Dragón	0	45	4	41,64,45,50,50,50	0
+148	Dragonair	Agua 1,Dragón	147	45	4	61,84,65,70,70,70	0
+149	Dragonite	Agua 1,Dragón	148	45	4	91,134,95,100,100,80	0
+150	Mewtwo	Desconocido	0	3	-1	106,110,90,154,90,130	0
+151	Mew	Desconocido	0	45	-1	100,100,100,100,100,100	0
+152	Chikorita	Monstruo,Planta	0	45	1	45,49,65,49,65,45	0
+153	Bayleef	Monstruo,Planta	152	45	1	60,62,80,63,80,60	0
+154	Meganium	Monstruo,Planta	153	45	1	80,82,100,83,100,80	0
+155	Cyndaquil	Campo	0	45	1	39,52,43,60,50,65	0
+156	Quilava	Campo	155	45	1	58,64,58,80,65,80	0
+157	Typhlosion	Campo	156	45	1	78,84,78,109,85,100	0
+158	Totodile	Monstruo,Agua 1	0	45	1	50,65,64,44,48,43	0
+159	Croconaw	Monstruo,Agua 1	158	45	1	65,80,80,59,63,58	0
+160	Feraligatr	Monstruo,Agua 1	159	45	1	85,105,100,79,83,78	0
+161	Sentret	Campo	0	255	4	35,46,34,35,45,20	0
+162	Furret	Campo	161	90	4	85,76,64,45,55,90	0
+163	Hoothoot	Volador	0	255	4	60,30,30,36,56,50	0
+164	Noctowl	Volador	163	90	4	100,50,50,86,96,70	0
+165	Ledyba	Bicho	0	255	4	40,20,30,40,80,55	0
+166	Ledian	Bicho	165	90	4	55,35,50,55,110,85	0
+167	Spinarak	Bicho	0	255	4	40,60,40,40,40,30	0
+168	Ariados	Bicho	167	90	4	70,90,70,60,70,40	0
+169	Crobat	Volador	42	90	4	85,90,80,70,80,130	0
+170	Chinchou	Agua 2	0	190	4	75,38,38,56,56,67	0
+171	Lanturn	Agua 2	170	75	4	125,58,58,76,76,67	0
+172	Pichu	Desconocido	0	190	4	20,40,15,35,35,60	0
+173	Cleffa	Desconocido	0	150	6	50,25,28,45,55,15	0
+174	Igglybuff	Desconocido	0	170	6	90,30,15,40,20,15	0
+175	Togepi	Desconocido	0	190	1	35,20,65,40,65,20	0
+176	Togetic	Volador,Hada	175	75	1	55,40,85,80,105,40	0
+177	Natu	Volador	0	190	4	40,50,45,70,45,70	0
+178	Xatu	Volador	177	75	4	65,75,70,95,70,95	0
+179	Mareep	Monstruo,Campo	0	235	4	55,40,40,65,45,35	0
+180	Flaaffy	Monstruo,Campo	179	120	4	70,55,55,80,60,45	0
+181	Ampharos	Monstruo,Campo	180	45	4	90,75,85,115,90,55	0
+182	Bellossom	Planta	44	45	4	75,80,95,90,100,50	0
+183	Marill	Agua 1,Hada	298	190	4	70,20,50,20,50,40	0
+184	Azumarill	Agua 1,Hada	183	75	4	100,50,80,60,80,50	0
+185	Sudowoodo	Mineral	438	65	4	70,100,115,30,65,30	0
+186	Politoed	Agua 1	61	45	4	90,75,75,90,100,70	0
+187	Hoppip	Hada,Planta	0	255	4	35,35,40,35,55,50	0
+188	Skiploom	Hada,Planta	187	120	4	55,45,50,45,65,80	0
+189	Jumpluff	Hada,Planta	188	45	4	75,55,70,55,95,110	0
+190	Aipom	Campo	0	45	4	55,70,55,40,55,85	0
+191	Sunkern	Planta	0	235	4	30,30,30,30,30,30	0
+192	Sunflora	Planta	191	120	4	75,75,55,105,85,30	0
+193	Yanma	Bicho	0	75	4	65,65,45,75,45,95	0
+194	Wooper	Agua 1,Campo	0	255	4	55,45,45,25,25,15	0
+195	Quagsire	Agua 1,Campo	194	90	4	95,85,85,65,65,35	0
+196	Espeon	Campo	133	45	1	65,65,60,130,95,110	0
+197	Umbreon	Campo	133	45	1	95,65,110,60,130,65	0
+198	Murkrow	Volador	0	30	4	60,85,42,85,42,91	0
+199	Slowking	Monstruo,Agua 1	79	70	4	95,75,80,100,110,30	0
+200	Misdreavus	Amorfo	0	45	4	60,60,60,85,85,85	0
+201	Unown	Desconocido	0	225	-1	48,72,48,72,48,48	0
+202	Wobbuffet	Amorfo	360	45	4	190,33,58,33,58,33	0
+203	Girafarig	Campo	0	60	4	70,80,65,90,65,85	0
+204	Pineco	Bicho	0	190	4	50,65,90,35,35,15	0
+205	Forretress	Bicho	204	75	4	75,90,140,60,60,40	0
+206	Dunsparce	Campo	0	190	4	100,70,70,65,65,45	0
+207	Gligar	Bicho	0	60	4	65,75,105,35,65,85	0
+208	Steelix	Mineral	95	25	4	75,85,200,55,65,30	0
+209	Snubbull	Campo,Hada	0	190	6	60,80,50,40,40,30	0
+210	Granbull	Campo,Hada	209	75	6	90,120,75,60,60,45	0
+211	Qwilfish	Agua 2	0	45	4	65,95,85,55,55,85	0
+212	Scizor	Bicho	123	25	4	70,130,100,55,80,65	0
+213	Shuckle	Bicho	0	190	4	20,10,230,10,230,5	0
+214	Heracross	Bicho	0	45	4	80,125,75,40,95,85	0
+215	Sneasel	Campo	0	60	4	55,95,55,35,75,115	0
+216	Teddiursa	Campo	0	120	4	60,80,50,50,50,40	0
+217	Ursaring	Campo	216	60	4	90,130,75,75,75,55	0
+218	Slugma	Amorfo	0	190	4	40,40,40,70,40,20	0
+219	Magcargo	Amorfo	218	75	4	60,50,120,90,80,30	0
+220	Swinub	Campo	0	225	4	50,50,40,30,30,50	0
+221	Piloswine	Campo	220	75	4	100,100,80,60,60,50	0
+222	Corsola	Agua 1,Agua 3	0	60	6	65,55,95,65,95,35	0
+223	Remoraid	Agua 1,Agua 2	0	190	4	35,65,35,65,35,65	0
+224	Octillery	Agua 1,Agua 2	223	75	4	75,105,75,105,75,45	0
+225	Delibird	Agua 1,Campo	0	45	4	45,55,45,65,45,75	0
+226	Mantine	Agua 1	458	25	4	85,40,70,80,140,70	0
+227	Skarmory	Volador	0	25	4	65,80,140,40,70,70	0
+228	Houndour	Campo	0	120	4	45,60,30,80,50,65	0
+229	Houndoom	Campo	228	45	4	75,90,50,110,80,95	0
+230	Kingdra	Agua 1,Dragón	117	45	4	75,95,95,95,95,85	0
+231	Phanpy	Campo	0	120	4	90,60,60,40,40,40	0
+232	Donphan	Campo	231	60	4	90,120,120,60,60,50	0
+233	Porygon2	Mineral	137	45	-1	85,80,90,105,95,60	0
+234	Stantler	Campo	0	45	4	73,95,62,85,65,85	0
+235	Smeargle	Campo	0	45	4	55,20,35,20,45,75	0
+236	Tyrogue	Desconocido	0	75	0	35,35,35,35,35,35	0
+237	Hitmontop	Humanoide	236	45	0	50,95,95,35,110,70	0
+238	Smoochum	Desconocido	0	45	8	45,30,15,85,65,65	0
+239	Elekid	Desconocido	0	45	2	45,63,37,65,55,95	0
+240	Magby	Desconocido	0	45	2	45,75,37,70,55,83	0
+241	Miltank	Campo	0	45	8	95,80,105,40,70,100	0
+242	Blissey	Hada	113	30	8	255,10,10,75,135,55	0
+243	Raikou	Desconocido	0	3	-1	90,85,75,115,100,115	0
+244	Entei	Desconocido	0	3	-1	115,115,85,90,75,100	0
+245	Suicune	Desconocido	0	3	-1	100,75,115,90,115,85	0
+246	Larvitar	Monstruo	0	45	4	50,64,50,45,50,41	0
+247	Pupitar	Monstruo	246	45	4	70,84,70,65,70,51	0
+248	Tyranitar	Monstruo	247	45	4	100,134,110,95,100,61	0
+249	Lugia	Desconocido	0	3	-1	106,90,130,90,154,110	0
+250	Ho-Oh	Desconocido	0	3	-1	106,130,90,110,154,90	0
+251	Celebi	Desconocido	0	45	-1	100,100,100,100,100,100	0
+252	Treecko	Monstruo,Dragón	0	45	1	40,45,35,65,55,70	0
+253	Grovyle	Monstruo,Dragón	252	45	1	50,65,45,85,65,95	0
+254	Sceptile	Monstruo,Dragón	253	45	1	70,85,65,105,85,120	0
+255	Torchic	Campo	0	45	1	45,60,40,70,50,45	0
+256	Combusken	Campo	255	45	1	60,85,60,85,60,55	0
+257	Blaziken	Campo	256	45	1	80,120,70,110,70,80	0
+258	Mudkip	Monstruo,Agua 1	0	45	1	50,70,50,50,50,40	0
+259	Marshtomp	Monstruo,Agua 1	258	45	1	70,85,70,60,70,50	0
+260	Swampert	Monstruo,Agua 1	259	45	1	100,110,90,85,90,60	0
+261	Poochyena	Campo	0	255	4	35,55,35,30,30,35	0
+262	Mightyena	Campo	261	127	4	70,90,70,60,60,70	0
+263	Zigzagoon	Campo	0	255	4	38,30,41,30,41,60	0
+264	Linoone	Campo	263	90	4	78,70,61,50,61,100	0
+265	Wurmple	Bicho	0	255	4	45,45,35,20,30,20	0
+266	Silcoon	Bicho	265	120	4	50,35,55,25,25,15	0
+267	Beautifly	Bicho	266	45	4	60,70,50,100,50,65	0
+268	Cascoon	Bicho	265	120	4	50,35,55,25,25,15	0
+269	Dustox	Bicho	268	45	4	60,50,70,50,90,65	0
+270	Lotad	Agua 1,Planta	0	255	4	40,30,30,40,50,30	0
+271	Lombre	Agua 1,Planta	270	120	4	60,50,50,60,70,50	0
+272	Ludicolo	Agua 1,Planta	271	45	4	80,70,70,90,100,70	0
+273	Seedot	Campo,Planta	0	255	4	40,40,50,30,30,30	0
+274	Nuzleaf	Campo,Planta	273	120	4	70,70,40,60,40,60	0
+275	Shiftry	Campo,Planta	274	45	4	90,100,60,90,60,80	0
+276	Taillow	Volador	0	200	4	40,55,30,30,30,85	0
+277	Swellow	Volador	276	45	4	60,85,60,75,50,125	0
+278	Wingull	Agua 1,Volador	0	190	4	40,30,30,55,30,85	0
+279	Pelipper	Agua 1,Volador	278	45	4	60,50,100,95,70,65	0
+280	Ralts	Humanoide,Amorfo	0	235	4	28,25,25,45,35,40	0
+281	Kirlia	Humanoide,Amorfo	280	120	4	38,35,35,65,55,50	0
+282	Gardevoir	Humanoide,Amorfo	281	45	4	68,65,65,125,115,80	0
+283	Surskit	Agua 1,Bicho	0	200	4	40,30,32,50,52,65	0
+284	Masquerain	Agua 1,Bicho	283	75	4	70,60,62,100,82,80	0
+285	Shroomish	Hada,Planta	0	255	4	60,40,60,40,60,35	0
+286	Breloom	Hada,Planta	285	90	4	60,130,80,60,60,70	0
+287	Slakoth	Campo	0	255	4	60,60,60,35,35,30	0
+288	Vigoroth	Campo	287	120	4	80,80,80,55,55,90	0
+289	Slaking	Campo	288	45	4	150,160,100,95,65,100	0
+290	Nincada	Bicho	0	255	4	31,45,90,30,30,40	0
+291	Ninjask	Bicho	290	120	4	61,90,45,50,50,160	0
+292	Shedinja	Mineral	290	45	-1	1,90,45,30,30,40	0
+293	Whismur	Monstruo,Campo	0	190	4	64,51,23,51,23,28	0
+294	Loudred	Monstruo,Campo	293	120	4	84,71,43,71,43,48	0
+295	Exploud	Monstruo,Campo	294	45	4	104,91,63,91,73,68	0
+296	Makuhita	Humanoide	0	180	2	72,60,30,20,30,25	0
+297	Hariyama	Humanoide	296	200	2	144,120,60,40,60,50	0
+298	Azurill	Desconocido	0	150	6	50,20,40,20,40,20	0
+299	Nosepass	Mineral	0	255	4	30,45,135,45,90,30	0
+300	Skitty	Campo,Hada	0	255	6	50,45,45,35,35,50	0
+301	Delcatty	Campo,Hada	300	60	6	70,65,65,55,55,90	0
+302	Sableye	Humanoide	0	45	4	50,75,75,65,65,50	0
+303	Mawile	Campo,Hada	0	45	4	50,85,85,55,55,50	0
+304	Aron	Monstruo	0	180	4	50,70,100,40,40,30	0
+305	Lairon	Monstruo	304	90	4	60,90,140,50,50,40	0
+306	Aggron	Monstruo	305	45	4	70,110,180,60,60,50	0
+307	Meditite	Humanoide	0	180	4	30,40,55,40,55,60	0
+308	Medicham	Humanoide	307	90	4	60,60,75,60,75,80	0
+309	Electrike	Campo	0	120	4	40,45,40,65,40,65	0
+310	Manectric	Campo	309	45	4	70,75,60,105,60,105	0
+311	Plusle	Hada	0	200	4	60,50,40,85,75,95	0
+312	Minun	Hada	0	200	4	60,40,50,75,85,95	0
+313	Volbeat	Bicho,Humanoide	0	150	0	65,73,75,47,85,85	0
+314	Illumise	Bicho,Humanoide	0	150	8	65,47,75,73,85,85	0
+315	Roselia	Hada,Planta	406	150	4	50,60,45,100,80,65	0
+316	Gulpin	Amorfo	0	225	4	70,43,53,43,53,40	0
+317	Swalot	Amorfo	316	75	4	100,73,83,73,83,55	0
+318	Carvanha	Agua 2	0	225	4	45,90,20,65,20,65	0
+319	Sharpedo	Agua 2	318	60	4	70,120,40,95,40,95	0
+320	Wailmer	Campo,Agua 2	0	125	4	130,70,35,70,35,60	0
+321	Wailord	Campo,Agua 2	320	60	4	170,90,45,90,45,60	0
+322	Numel	Campo	0	255	4	60,60,40,65,45,35	0
+323	Camerupt	Campo	322	150	4	70,100,70,105,75,40	0
+324	Torkoal	Campo	0	90	4	70,85,140,85,70,20	0
+325	Spoink	Campo	0	255	4	60,25,35,70,80,60	0
+326	Grumpig	Campo	325	60	4	80,45,65,90,110,80	0
+327	Spinda	Campo,Humanoide	0	255	4	60,60,60,60,60,60	0
+328	Trapinch	Bicho,Dragón	0	255	4	45,100,45,45,45,10	0
+329	Vibrava	Bicho,Dragón	328	120	4	50,70,50,50,50,70	0
+330	Flygon	Bicho,Dragón	329	45	4	80,100,80,80,80,100	0
+331	Cacnea	Planta,Humanoide	0	190	4	50,85,40,85,40,35	0
+332	Cacturne	Planta,Humanoide	331	60	4	70,115,60,115,60,55	0
+333	Swablu	Volador,Dragón	0	255	4	45,40,60,40,75,50	0
+334	Altaria	Volador,Dragón	333	45	4	75,70,90,70,105,80	0
+335	Zangoose	Campo	0	90	4	73,115,60,60,60,90	0
+336	Seviper	Campo,Dragón	0	90	4	73,100,60,100,60,65	0
+337	Lunatone	Mineral	0	45	-1	90,55,65,95,85,70	0
+338	Solrock	Mineral	0	45	-1	90,95,85,55,65,70	0
+339	Barboach	Agua 2	0	190	4	50,48,43,46,41,60	0
+340	Whiscash	Agua 2	339	75	4	110,78,73,76,71,60	0
+341	Corphish	Agua 1,Agua 3	0	205	4	43,80,65,50,35,35	0
+342	Crawdaunt	Agua 1,Agua 3	341	155	4	63,120,85,90,55,55	0
+343	Baltoy	Mineral	0	255	-1	40,40,55,40,70,55	0
+344	Claydol	Mineral	343	90	-1	60,70,105,70,120,75	0
+345	Lileep	Agua 3	0	45	1	66,41,77,61,87,23	0
+346	Cradily	Agua 3	345	45	1	86,81,97,81,107,43	0
+347	Anorith	Agua 3	0	45	1	45,95,50,40,50,75	0
+348	Armaldo	Agua 3	347	45	1	75,125,100,70,80,45	0
+349	Feebas	Agua 1,Dragón	0	255	4	20,15,20,10,55,80	0
+350	Milotic	Agua 1,Dragón	349	60	4	95,60,79,100,125,81	0
+351	Castform	Hada,Amorfo	0	45	4	70,70,70,70,70,70	0
+352	Kecleon	Campo	0	200	4	60,90,70,60,120,40	0
+353	Shuppet	Amorfo	0	225	4	44,75,35,63,33,45	0
+354	Banette	Amorfo	353	45	4	64,115,65,83,63,65	0
+355	Duskull	Amorfo	0	190	4	20,40,90,30,90,25	0
+356	Dusclops	Amorfo	355	90	4	40,70,130,60,130,25	0
+357	Tropius	Monstruo,Planta	0	200	4	99,68,83,72,87,51	0
+358	Chimecho	Amorfo	433	45	4	75,50,80,95,90,65	0
+359	Absol	Campo	0	30	4	65,130,60,75,60,75	0
+360	Wynaut	Desconocido	0	125	4	95,23,48,23,48,23	0
+361	Snorunt	Hada,Mineral	0	190	4	50,50,50,50,50,50	0
+362	Glalie	Hada,Mineral	361	75	4	80,80,80,80,80,80	0
+363	Spheal	Agua 1,Campo	0	255	4	70,40,50,55,50,25	0
+364	Sealeo	Agua 1,Campo	363	120	4	90,60,70,75,70,45	0
+365	Walrein	Agua 1,Campo	364	45	4	110,80,90,95,90,65	0
+366	Clamperl	Agua 1	0	255	4	35,64,85,74,55,32	0
+367	Huntail	Agua 1	366	60	4	55,104,105,94,75,52	0
+368	Gorebyss	Agua 1	366	60	4	55,84,105,114,75,52	0
+369	Relicanth	Agua 1,Agua 2	0	25	1	100,90,130,45,65,55	0
+370	Luvdisc	Agua 2	0	225	6	43,30,55,40,65,97	0
+371	Bagon	Dragón	0	45	4	45,75,60,40,30,50	0
+372	Shelgon	Dragón	371	45	4	65,95,100,60,50,50	0
+373	Salamence	Dragón	372	45	4	95,135,80,110,80,100	0
+374	Beldum	Mineral	0	3	-1	40,55,80,35,60,30	0
+375	Metang	Mineral	374	3	-1	60,75,100,55,80,50	0
+376	Metagross	Mineral	375	3	-1	80,135,130,95,90,70	0
+377	Regirock	Desconocido	0	3	-1	80,100,200,50,100,50	0
+378	Regice	Desconocido	0	3	-1	80,50,100,100,200,50	0
+379	Registeel	Desconocido	0	3	-1	80,75,150,75,150,50	0
+380	Latias	Desconocido	0	3	8	80,80,90,110,130,110	0
+381	Latios	Desconocido	0	3	0	80,90,80,130,110,110	0
+382	Kyogre	Desconocido	0	3	-1	100,100,90,150,140,90	0
+383	Groudon	Desconocido	0	3	-1	100,150,140,100,90,90	0
+384	Rayquaza	Desconocido	0	45	-1	105,150,90,150,90,95	0
+385	Jirachi	Desconocido	0	3	-1	100,100,100,100,100,100	0
+386	Deoxys	Desconocido	0	3	-1	50,150,50,150,50,150	0
+387	Turtwig	Monstruo,Planta	0	45	1	55,68,64,45,55,31	0
+388	Grotle	Monstruo,Planta	387	45	1	75,89,85,55,65,36	0
+389	Torterra	Monstruo,Planta	388	45	1	95,109,105,75,85,56	0
+390	Chimchar	Campo,Humanoide	0	45	1	44,58,44,58,44,61	0
+391	Monferno	Campo,Humanoide	390	45	1	64,78,52,78,52,81	0
+392	Infernape	Campo,Humanoide	391	45	1	76,104,71,104,71,108	0
+393	Piplup	Agua 1,Campo	0	45	1	53,51,53,61,56,40	0
+394	Prinplup	Agua 1,Campo	393	45	1	64,66,68,81,76,50	0
+395	Empoleon	Agua 1,Campo	394	45	1	84,86,88,111,101,60	0
+396	Starly	Volador	0	255	4	40,55,30,30,30,60	0
+397	Staravia	Volador	396	120	4	55,75,50,40,40,80	0
+398	Staraptor	Volador	397	45	4	85,120,70,50,60,100	0
+399	Bidoof	Agua 1,Campo	0	255	4	59,45,40,35,40,31	0
+400	Bibarel	Agua 1,Campo	399	127	4	79,85,60,55,60,71	0
+401	Kricketot	Bicho	0	255	4	37,25,41,25,41,25	0
+402	Kricketune	Bicho	401	45	4	77,85,51,55,51,65	0
+403	Shinx	Campo	0	235	4	45,65,34,40,34,45	0
+404	Luxio	Campo	403	120	4	60,85,49,60,49,60	0
+405	Luxray	Campo	404	45	4	80,120,79,95,79,70	0
+406	Budew	Desconocido	0	255	4	40,30,35,50,70,55	0
+407	Roserade	Hada,Planta	315	75	4	60,70,65,125,105,90	0
+408	Cranidos	Monstruo	0	45	1	67,125,40,30,30,58	0
+409	Rampardos	Monstruo	408	45	1	97,165,60,65,50,58	0
+410	Shieldon	Monstruo	0	45	1	30,42,118,42,88,30	0
+411	Bastiodon	Monstruo	410	45	1	60,52,168,47,138,30	0
+412	Burmy	Bicho	0	120	4	40,29,45,29,45,36	0
+413	Wormadam	Bicho	412	45	8	60,59,85,79,105,36	0
+414	Mothim	Bicho	412	45	0	70,94,50,94,50,66	0
+415	Combee	Bicho	0	120	1	30,30,42,30,42,70	0
+416	Vespiquen	Bicho	415	45	8	70,80,102,80,102,40	0
+417	Pachirisu	Campo,Hada	0	200	4	60,45,70,45,90,95	0
+418	Buizel	Agua 1,Campo	0	190	4	55,65,35,60,30,85	0
+419	Floatzel	Agua 1,Campo	418	75	4	85,105,55,85,50,115	0
+420	Cherubi	Hada,Planta	0	190	4	45,35,45,62,53,35	0
+421	Cherrim	Hada,Planta	420	75	4	70,60,70,87,78,85	0
+422	Shellos	Agua 1,Amorfo	0	190	4	76,48,48,57,62,34	0
+423	Gastrodon	Agua 1,Amorfo	422	75	4	111,83,68,92,82,39	0
+424	Ambipom	Campo	190	45	4	75,100,66,60,66,115	0
+425	Drifloon	Amorfo	0	125	4	90,50,34,60,44,70	0
+426	Drifblim	Amorfo	425	60	4	150,80,44,90,54,80	0
+427	Buneary	Campo,Humanoide	0	190	4	55,66,44,44,56,85	0
+428	Lopunny	Campo,Humanoide	427	60	4	65,76,84,54,96,105	0
+429	Mismagius	Amorfo	200	45	4	60,60,60,105,105,105	0
+430	Honchkrow	Volador	198	30	4	100,125,52,105,52,71	0
+431	Glameow	Campo	0	190	6	49,55,42,42,37,85	0
+432	Purugly	Campo	431	75	6	71,82,64,64,59,112	0
+433	Chingling	Desconocido	0	120	4	45,30,50,65,50,45	0
+434	Stunky	Campo	0	225	4	63,63,47,41,41,74	0
+435	Skuntank	Campo	434	60	4	103,93,67,71,61,84	0
+436	Bronzor	Mineral	0	255	-1	57,24,86,24,86,23	0
+437	Bronzong	Mineral	436	90	-1	67,89,116,79,116,33	0
+438	Bonsly	Desconocido	0	255	4	50,80,95,10,45,10	0
+439	Mime Jr.	Desconocido	0	145	4	20,25,45,70,90,60	0
+440	Happiny	Desconocido	0	130	8	100,5,5,15,65,30	0
+441	Chatot	Volador	0	30	4	76,65,45,92,42,91	0
+442	Spiritomb	Amorfo	0	100	4	50,92,108,92,108,35	0
+443	Gible	Monstruo,Dragón	0	45	4	58,70,45,40,45,42	0
+444	Gabite	Monstruo,Dragón	443	45	4	68,90,65,50,55,82	0
+445	Garchomp	Monstruo,Dragón	444	45	4	108,130,95,80,85,102	0
+446	Munchlax	Desconocido	0	50	1	135,85,40,40,85,5	0
+447	Riolu	Desconocido	0	75	1	40,70,40,35,40,60	0
+448	Lucario	Campo,Humanoide	447	45	1	70,110,70,115,70,90	0
+449	Hippopotas	Campo	0	140	4	68,72,78,38,42,32	0
+450	Hippowdon	Campo	449	60	4	108,112,118,68,72,47	0
+451	Skorupi	Bicho,Agua 3	0	120	4	40,50,90,30,55,65	0
+452	Drapion	Bicho,Agua 3	451	45	4	70,90,110,60,75,95	0
+453	Croagunk	Humanoide	0	140	4	48,61,40,61,40,50	0
+454	Toxicroak	Humanoide	453	75	4	83,106,65,86,65,85	0
+455	Carnivine	Planta	0	200	4	74,100,72,90,72,46	0
+456	Finneon	Agua 2	0	190	4	49,49,56,49,61,66	0
+457	Lumineon	Agua 2	456	75	4	69,69,76,69,86,91	0
+458	Mantyke	Desconocido	0	25	4	45,20,50,60,120,50	0
+459	Snover	Monstruo,Planta	0	120	4	60,62,50,62,60,40	0
+460	Abomasnow	Monstruo,Planta	459	60	4	90,92,75,92,85,60	0
+461	Weavile	Campo	215	45	4	70,120,65,45,85,125	0
+462	Magnezone	Mineral	82	30	-1	70,70,115,130,90,60	0
+463	Lickilicky	Monstruo	108	30	4	110,85,95,80,95,50	0
+464	Rhyperior	Monstruo,Campo	112	30	4	115,140,130,55,55,40	0
+465	Tangrowth	Planta	114	30	4	100,100,125,110,50,50	0
+466	Electivire	Humanoide	125	30	2	75,123,67,95,85,95	0
+467	Magmortar	Humanoide	126	30	2	75,95,67,125,95,83	0
+468	Togekiss	Volador,Hada	176	30	1	85,50,95,120,115,80	0
+469	Yanmega	Bicho	193	30	4	86,76,86,116,56,95	0
+470	Leafeon	Campo	133	45	1	65,110,130,60,65,95	0
+471	Glaceon	Campo	133	45	1	65,60,110,130,95,65	0
+472	Gliscor	Bicho	207	30	4	75,95,125,45,75,95	0
+473	Mamoswine	Campo	221	50	4	110,130,80,70,60,80	0
+474	Porygon-Z	Mineral	233	30	-1	85,80,70,135,75,90	0
+475	Gallade	Humanoide,Amorfo	281	45	0	68,125,65,65,115,80	0
+476	Probopass	Mineral	299	60	4	60,55,145,75,150,40	0
+477	Dusknoir	Amorfo	356	45	4	45,100,135,65,135,45	0
+478	Froslass	Hada,Mineral	361	75	8	70,80,70,80,70,110	0
+479	Rotom	Amorfo	0	45	-1	50,50,77,95,77,91	0
+480	Uxie	Desconocido	0	3	-1	75,75,130,75,130,95	0
+481	Mesprit	Desconocido	0	3	-1	80,105,105,105,105,80	0
+482	Azelf	Desconocido	0	3	-1	75,125,70,125,70,115	0
+483	Dialga	Desconocido	0	3	-1	100,120,120,150,100,90	0
+484	Palkia	Desconocido	0	3	-1	90,120,100,150,120,100	0
+485	Heatran	Desconocido	0	3	4	91,90,106,130,106,77	0
+486	Regigigas	Desconocido	0	3	-1	110,160,110,80,110,100	0
+487	Giratina	Desconocido	0	3	-1	150,100,120,100,120,90	0
+488	Cresselia	Desconocido	0	3	8	120,70,110,75,120,85	0
+489	Phione	Agua 1,Hada	0	30	-1	80,80,80,80,80,80	0
+490	Manaphy	Agua 1,Hada	0	3	-1	100,100,100,100,100,100	0
+491	Darkrai	Desconocido	0	3	-1	70,90,90,135,90,125	0
+492	Shaymin	Desconocido	0	45	-1	100,100,100,100,100,100	0
+493	Arceus	Desconocido	0	3	-1	120,120,120,120,120,120	0
+494	Victini	Desconocido	0	3	-1	100,100,100,100,100,100	0
+495	Snivy	Campo,Planta	0	45	1	45,45,55,45,55,63	0
+496	Servine	Campo,Planta	495	45	1	60,60,75,60,75,83	0
+497	Serperior	Campo,Planta	496	45	1	75,75,95,75,95,113	0
+498	Tepig	Campo	0	45	1	65,63,45,45,45,45	0
+499	Pignite	Campo	498	45	1	90,93,55,70,55,55	0
+500	Emboar	Campo	499	45	1	110,123,65,100,65,65	0
+501	Oshawott	Campo	0	45	1	55,55,45,63,45,45	0
+502	Dewott	Campo	501	45	1	75,75,60,83,60,60	0
+503	Samurott	Campo	502	45	1	95,100,85,108,70,70	0
+504	Patrat	Campo	0	255	4	45,55,39,35,39,42	0
+505	Watchog	Campo	504	255	4	60,85,69,60,69,77	0
+506	Lillipup	Campo	0	255	4	45,60,45,25,45,55	0
+507	Herdier	Campo	506	120	4	65,80,65,35,65,60	0
+508	Stoutland	Campo	507	45	4	85,110,90,45,90,80	0
+509	Purrloin	Campo	0	255	4	41,50,37,50,37,66	0
+510	Liepard	Campo	509	90	4	64,88,50,88,50,106	0
+511	Pansage	Campo	0	190	1	50,53,48,53,48,64	0
+512	Simisage	Campo	511	75	1	75,98,63,98,63,101	0
+513	Pansear	Campo	0	190	1	50,53,48,53,48,64	0
+514	Simisear	Campo	513	75	1	75,98,63,98,63,101	0
+515	Panpour	Campo	0	190	1	50,53,48,53,48,64	0
+516	Simipour	Campo	515	75	1	75,98,63,98,63,101	0
+517	Munna	Campo	0	190	4	76,25,45,67,55,24	0
+518	Musharna	Campo	517	75	4	116,55,85,107,95,29	0
+519	Pidove	Volador	0	255	4	50,55,50,36,30,43	0
+520	Tranquill	Volador	519	120	4	62,77,62,50,42,65	0
+521	Unfezant	Volador	520	45	4	80,115,80,65,55,93	0
+522	Blitzle	Campo	0	190	4	45,60,32,50,32,76	0
+523	Zebstrika	Campo	522	75	4	75,100,63,80,63,116	0
+524	Roggenrola	Mineral	0	255	4	55,75,85,25,25,15	0
+525	Boldore	Mineral	524	120	4	70,105,105,50,40,20	0
+526	Gigalith	Mineral	525	45	4	85,135,130,60,80,25	0
+527	Woobat	Campo,Volador	0	190	4	65,45,43,55,43,72	0
+528	Swoobat	Campo,Volador	527	45	4	67,57,55,77,55,114	0
+529	Drilbur	Campo	0	120	4	60,85,40,30,45,68	0
+530	Excadrill	Campo	529	60	4	110,135,60,50,65,88	0
+531	Audino	Hada	0	255	4	103,60,86,60,86,50	0
+532	Timburr	Humanoide	0	180	2	75,80,55,25,35,35	0
+533	Gurdurr	Humanoide	532	90	2	85,105,85,40,50,40	0
+534	Conkeldurr	Humanoide	533	45	2	105,140,95,55,65,45	0
+535	Tympole	Agua 1	0	255	4	50,50,40,50,40,64	0
+536	Palpitoad	Agua 1	535	120	4	75,65,55,65,55,69	0
+537	Seismitoad	Agua 1	536	45	4	105,95,75,85,75,74	0
+538	Throh	Humanoide	0	45	0	120,100,85,30,85,45	0
+539	Sawk	Humanoide	0	45	0	75,125,75,30,75,85	0
+540	Sewaddle	Bicho	0	255	4	45,53,70,40,60,42	0
+541	Swadloon	Bicho	540	120	4	55,63,90,50,80,42	0
+542	Leavanny	Bicho	541	45	4	75,103,80,70,80,92	0
+543	Venipede	Bicho	0	255	4	30,45,59,30,39,57	0
+544	Whirlipede	Bicho	543	120	4	40,55,99,40,79,47	0
+545	Scolipede	Bicho	544	45	4	60,100,89,55,69,112	0
+546	Cottonee	Planta,Hada	0	190	4	40,27,60,37,50,66	0
+547	Whimsicott	Planta,Hada	546	75	4	60,67,85,77,75,116	0
+548	Petilil	Planta	0	190	8	45,35,50,70,50,30	0
+549	Lilligant	Planta	548	75	8	70,60,75,110,75,90	0
+550	Basculin	Agua 2	0	25	4	70,92,65,80,55,98	0
+551	Sandile	Campo	0	180	4	50,72,35,35,35,65	0
+552	Krokorok	Campo	551	90	4	60,82,45,45,45,74	0
+553	Krookodile	Campo	552	45	4	95,117,80,65,70,92	0
+554	Darumaka	Campo	0	120	4	70,90,45,15,45,50	0
+555	Darmanitan	Campo	554	60	4	105,140,55,30,55,95	0
+556	Maractus	Planta	0	255	4	75,86,67,106,67,60	0
+557	Dwebble	Bicho,Mineral	0	190	4	50,65,85,35,35,55	0
+558	Crustle	Bicho,Mineral	557	75	4	70,105,125,65,75,45	0
+559	Scraggy	Campo,Dragón	0	180	4	50,75,70,35,70,48	0
+560	Scrafty	Campo,Dragón	559	90	4	65,90,115,45,115,58	0
+561	Sigilyph	Volador	0	45	4	72,58,80,103,80,97	0
+562	Yamask	Mineral,Amorfo	0	190	4	38,30,85,55,65,30	0
+563	Cofagrigus	Mineral,Amorfo	562	90	4	58,50,145,95,105,30	0
+564	Tirtouga	Agua 1,Agua 3	0	45	1	54,78,103,53,45,22	0
+565	Carracosta	Agua 1,Agua 3	564	45	1	74,108,133,83,65,32	0
+566	Archen	Volador,Agua 3	0	45	1	55,112,45,74,45,70	0
+567	Archeops	Volador,Agua 3	566	45	1	75,140,65,112,65,110	0
+568	Trubbish	Mineral	0	190	4	50,50,62,40,62,65	0
+569	Garbodor	Mineral	568	60	4	80,95,82,60,82,75	0
+570	Zorua	Campo	0	75	1	40,65,40,80,40,65	0
+571	Zoroark	Campo	570	45	1	60,105,60,120,60,105	0
+572	Minccino	Campo	0	255	6	55,50,40,40,40,75	0
+573	Cinccino	Campo	572	60	6	75,95,60,65,60,115	0
+574	Gothita	Humanoide	0	200	6	45,30,50,55,65,45	0
+575	Gothorita	Humanoide	574	100	6	60,45,70,75,85,55	0
+576	Gothitelle	Humanoide	575	50	6	70,55,95,95,110,65	0
+577	Solosis	Amorfo	0	200	4	45,30,40,105,50,20	0
+578	Duosion	Amorfo	577	100	4	65,40,50,125,60,30	0
+579	Reuniclus	Amorfo	578	50	4	110,65,75,125,85,30	0
+580	Ducklett	Agua 1,Volador	0	190	4	62,44,50,44,50,55	0
+581	Swanna	Agua 1,Volador	580	45	4	75,87,63,87,63,98	0
+582	Vanillite	Mineral	0	255	4	36,50,50,65,60,44	0
+583	Vanillish	Mineral	582	120	4	51,65,65,80,75,59	0
+584	Vanilluxe	Mineral	583	45	4	71,95,85,110,95,79	0
+585	Deerling	Campo	0	190	4	60,60,50,40,50,75	0
+586	Sawsbuck	Campo	585	75	4	80,100,70,60,70,95	0
+587	Emolga	Campo	0	200	4	55,75,60,75,60,103	0
+588	Karrablast	Bicho	0	200	4	50,75,45,40,45,60	0
+589	Escavalier	Bicho	588	75	4	70,135,105,60,105,20	0
+590	Foongus	Planta	0	190	4	69,55,45,55,55,15	0
+591	Amoonguss	Planta	590	75	4	114,85,70,85,80,30	0
+592	Frillish	Amorfo	0	190	4	55,40,50,65,85,40	0
+593	Jellicent	Amorfo	592	60	4	100,60,70,85,105,60	0
+594	Alomomola	Agua 1,Agua 2	0	75	4	165,75,80,40,45,65	0
+595	Joltik	Bicho	0	190	4	50,47,50,57,50,65	0
+596	Galvantula	Bicho	595	75	4	70,77,60,97,60,108	0
+597	Ferroseed	Planta,Mineral	0	255	4	44,50,91,24,86,10	0
+598	Ferrothorn	Planta,Mineral	597	90	4	74,94,131,54,116,20	0
+599	Klink	Mineral	0	130	-1	40,55,70,45,60,30	0
+600	Klang	Mineral	599	60	-1	60,80,95,70,85,50	0
+601	Klinklang	Mineral	600	30	-1	60,100,115,70,85,90	0
+602	Tynamo	Amorfo	0	190	4	35,55,40,45,40,60	0
+603	Eelektrik	Amorfo	602	60	4	65,85,70,75,70,40	0
+604	Eelektross	Amorfo	603	30	4	85,115,80,105,80,50	0
+605	Elgyem	Humanoide	0	255	4	55,55,55,85,55,30	0
+606	Beheeyem	Humanoide	605	90	4	75,75,75,125,95,40	0
+607	Litwick	Amorfo	0	190	4	50,30,55,65,55,20	0
+608	Lampent	Amorfo	607	90	4	60,40,60,95,60,55	0
+609	Chandelure	Amorfo	608	45	4	60,55,90,145,90,80	0
+610	Axew	Monstruo,Dragón	0	75	4	46,87,60,30,40,57	0
+611	Fraxure	Monstruo,Dragón	610	60	4	66,117,70,40,50,67	0
+612	Haxorus	Monstruo,Dragón	611	45	4	76,147,90,60,70,97	0
+613	Cubchoo	Campo	0	120	4	55,70,40,60,40,40	0
+614	Beartic	Campo	613	60	4	95,130,80,70,80,50	0
+615	Cryogonal	Mineral	0	25	-1	80,50,50,95,135,105	0
+616	Shelmet	Bicho	0	200	4	50,40,85,40,65,25	0
+617	Accelgor	Bicho	616	75	4	80,70,40,100,60,145	0
+618	Stunfisk	Agua 1,Amorfo	0	75	4	109,66,84,81,99,32	0
+619	Mienfoo	Campo,Humanoide	0	180	4	45,85,50,55,50,65	0
+620	Mienshao	Campo,Humanoide	619	45	4	65,125,60,95,60,105	0
+621	Druddigon	Dragón,Monstruo	0	45	4	77,120,90,60,90,48	0
+622	Golett	Mineral	0	190	-1	59,74,50,35,50,35	0
+623	Golurk	Mineral	622	90	-1	89,124,80,55,80,55	0
+624	Pawniard	Humanoide	0	120	4	45,85,70,40,40,60	0
+625	Bisharp	Humanoide	624	45	4	65,125,100,60,70,70	0
+626	Bouffalant	Campo	0	45	4	95,110,95,40,95,55	0
+627	Rufflet	Volador	0	190	0	70,83,50,37,50,60	0
+628	Braviary	Volador	627	60	0	100,123,75,57,75,80	0
+629	Vullaby	Volador	0	190	8	70,55,75,45,65,60	0
+630	Mandibuzz	Volador	629	60	8	110,65,105,55,95,80	0
+631	Heatmor	Campo	0	90	4	85,97,66,105,66,65	0
+632	Durant	Bicho	0	90	4	58,109,112,48,48,109	0
+633	Deino	Dragón	0	45	4	52,65,50,45,50,38	0
+634	Zweilous	Dragón	633	45	4	72,85,70,65,70,58	0
+635	Hydreigon	Dragón	634	45	4	92,105,90,125,90,98	0
+636	Larvesta	Bicho	0	45	4	55,85,55,50,55,60	0
+637	Volcarona	Bicho	636	15	4	85,60,65,135,105,100	0
+638	Cobalion	Desconocido	0	3	-1	91,90,129,90,72,108	0
+639	Terrakion	Desconocido	0	3	-1	91,129,90,72,90,108	0
+640	Virizion	Desconocido	0	3	-1	91,90,72,90,129,108	0
+641	Tornadus	Desconocido	0	3	0	79,115,70,125,80,111	0
+642	Thundurus	Desconocido	0	3	0	79,115,70,125,80,111	0
+643	Reshiram	Desconocido	0	3	-1	100,120,100,150,120,90	0
+644	Zekrom	Desconocido	0	3	-1	100,150,120,120,100,90	0
+645	Landorus	Desconocido	0	3	0	89,125,90,115,80,101	0
+646	Kyurem	Desconocido	0	3	-1	125,130,90,130,90,95	0
+647	Keldeo	Desconocido	0	3	-1	91,72,90,129,90,108	0
+648	Meloetta	Desconocido	0	3	-1	100,77,77,128,128,90	0
+649	Genesect	Desconocido	0	3	-1	71,120,95,120,95,99	0
+650	Chespin	Campo	0	45	1	56,61,65,48,45,38	0
+651	Quilladin	Campo	650	45	1	61,78,95,56,58,57	0
+652	Chesnaught	Campo	651	45	1	88,107,122,74,75,64	0
+653	Fennekin	Campo	0	45	1	40,45,40,62,60,60	0
+654	Braixen	Campo	653	45	1	59,59,58,90,70,73	0
+655	Delphox	Campo	654	45	1	75,69,72,114,100,104	0
+656	Froakie	Agua 1	0	45	1	41,56,40,62,44,71	0
+657	Frogadier	Agua 1	656	45	1	54,63,52,83,56,97	0
+658	Greninja	Agua 1	657	45	1	72,95,67,103,71,122	0
+659	Bunnelby	Campo	0	255	4	38,36,38,32,36,57	0
+660	Diggersby	Campo	659	127	4	85,56,77,50,77,78	0
+661	Fletchling	Volador	0	255	4	45,50,43,40,38,62	0
+662	Fletchinder	Volador	661	120	4	62,73,55,56,52,84	0
+663	Talonflame	Volador	662	45	4	78,81,71,74,69,126	0
+664	Scatterbug	Bicho	0	255	4	38,35,40,27,25,35	0
+665	Spewpa	Bicho	664	120	4	45,22,60,27,30,29	0
+666	Vivillon	Bicho	665	45	4	80,52,50,90,50,89	0
+667	Litleo	Campo	0	220	7	62,50,58,73,54,72	0
+668	Pyroar	Campo	667	65	7	86,68,72,109,66,106	0
+669	Flabébé	Hada	0	225	8	44,38,39,61,79,42	0
+670	Floette	Hada	669	120	8	54,45,47,75,98,52	0
+671	Florges	Hada	670	45	8	78,65,68,112,154,75	0
+672	Skiddo	Campo	0	200	4	66,65,48,62,57,52	0
+673	Gogoat	Campo	672	45	4	123,100,62,97,81,68	0
+674	Pancham	Campo,Humanoide	0	220	4	67,82,62,46,48,43	0
+675	Pangoro	Campo,Humanoide	674	65	4	95,124,78,69,71,58	0
+676	Furfrou	Campo	0	160	4	75,80,60,65,90,102	0
+677	Espurr	Campo	0	190	4	62,48,54,63,60,68	0
+678	Meowstic	Campo	677	75	0	74,48,76,83,81,104	0
+679	Honedge	Mineral	0	180	4	45,80,100,35,37,28	0
+680	Doublade	Mineral	679	90	4	59,110,150,45,49,35	0
+681	Aegislash	Mineral	680	45	4	60,50,140,50,140,60	0
+682	Spritzee	Hada	0	200	4	78,52,60,63,65,23	0
+683	Aromatisse	Hada	682	140	4	101,72,72,99,89,29	0
+684	Swirlix	Hada	0	200	4	62,48,66,59,57,49	0
+685	Slurpuff	Hada	684	140	4	82,80,86,85,75,72	0
+686	Inkay	Agua 1,Agua 2	0	190	4	53,54,53,37,46,45	0
+687	Malamar	Agua 1,Agua 2	686	80	4	86,92,88,68,75,73	0
+688	Binacle	Agua 3	0	120	4	42,52,67,39,56,50	0
+689	Barbaracle	Agua 3	688	45	4	72,105,115,54,86,68	0
+690	Skrelp	Agua 1,Dragón	0	225	4	50,60,60,60,60,30	0
+691	Dragalge	Agua 1,Dragón	690	55	4	65,75,90,97,123,44	0
+692	Clauncher	Agua 1,Agua 3	0	225	4	50,53,62,58,63,44	0
+693	Clawitzer	Agua 1,Agua 3	692	55	4	71,73,88,120,89,59	0
+694	Helioptile	Monstruo,Dragón	0	190	4	44,38,33,61,43,70	0
+695	Heliolisk	Monstruo,Dragón	694	75	4	62,55,52,109,94,109	0
+696	Tyrunt	Monstruo,Dragón	0	45	1	58,89,77,45,45,48	0
+697	Tyrantrum	Monstruo,Dragón	696	45	1	82,121,119,69,59,71	0
+698	Amaura	Monstruo	0	45	1	77,59,50,67,63,46	0
+699	Aurorus	Monstruo	698	45	1	123,77,72,99,92,58	0
+700	Sylveon	Campo	133	45	1	95,65,65,110,130,60	0
+701	Hawlucha	Volador,Humanoide	0	100	4	78,92,75,74,63,118	0
+702	Dedenne	Campo,Hada	0	180	4	67,58,57,81,67,101	0
+703	Carbink	Hada,Mineral	0	60	-1	50,50,150,50,150,50	0
+704	Goomy	Dragón	0	45	4	45,50,35,55,75,40	0
+705	Sliggoo	Dragón	704	45	4	68,75,53,83,113,60	0
+706	Goodra	Dragón	705	45	4	90,100,70,110,150,80	0
+707	Klefki	Mineral	0	75	4	57,80,91,80,87,75	0
+708	Phantump	Planta,Amorfo	0	120	4	43,70,48,50,60,38	0
+709	Trevenant	Planta,Amorfo	708	60	4	85,110,76,65,82,56	0
+710	Pumpkaboo	Amorfo	0	120	4	49,66,70,44,55,51	0
+711	Gourgeist	Amorfo	710	60	4	65,90,122,58,75,84	0
+712	Bergmite	Monstruo,Mineral	0	190	4	55,69,85,32,35,28	0
+713	Avalugg	Monstruo,Mineral	712	55	4	95,117,184,44,46,28	0
+714	Noibat	Volador,Dragón	0	190	4	40,30,35,45,40,55	0
+715	Noivern	Volador,Dragón	714	45	4	85,70,80,97,80,123	0
+716	Xerneas	Desconocido	0	45	-1	126,131,95,131,98,99	0
+717	Yveltal	Desconocido	0	45	-1	126,131,95,131,98,99	0
+718	Zygarde	Desconocido	0	3	-1	108,100,121,81,95,95	0
+719	Diancie	Desconocido	0	3	-1	50,100,150,100,150,50	0
+720	Hoopa	Desconocido	0	3	-1	80,110,60,150,130,70	0
+721	Volcanion	Desconocido	0	3	-1	80,110,120,130,90,70	0
+722	Rowlet	Volador	0	45	1	68,55,55,50,50,42	0
+723	Dartrix	Volador	722	45	1	78,75,75,70,70,52	0
+724	Decidueye	Volador	723	45	1	78,107,75,100,100,70	0
+725	Litten	Campo	0	45	1	45,65,40,60,40,70	0
+726	Torracat	Campo	725	45	1	65,85,50,80,50,90	0
+727	Incineroar	Campo	726	45	1	95,115,90,80,90,60	0
+728	Popplio	Agua 1,Campo	0	45	1	50,54,54,66,56,40	0
+729	Brionne	Agua 1,Campo	728	45	1	60,69,69,91,81,50	0
+730	Primarina	Agua 1,Campo	729	45	1	80,74,74,126,116,60	0
+731	Pikipek	Volador	0	255	4	35,75,30,30,30,65	0
+732	Trumbeak	Volador	731	120	4	55,85,50,40,50,75	0
+733	Toucannon	Volador	732	45	4	80,120,75,75,75,60	0
+734	Yungoos	Campo	0	255	4	48,70,30,30,30,45	0
+735	Gumshoos	Campo	734	127	4	88,110,60,55,60,45	0
+736	Grubbin	Bicho	0	255	4	47,62,45,55,45,46	0
+737	Charjabug	Bicho	736	120	4	57,82,95,55,75,36	0
+738	Vikavolt	Bicho	737	45	4	77,70,90,145,75,43	0
+739	Crabrawler	Agua 3	0	225	4	47,82,57,42,47,63	0
+740	Crabominable	Agua 3	739	60	4	97,132,77,62,67,43	0
+741	Oricorio	Volador	0	45	6	75,70,70,98,70,93	0
+742	Cutiefly	Bicho,Hada	0	190	4	40,45,40,55,40,84	0
+743	Ribombee	Bicho,Hada	742	75	4	60,55,60,95,70,124	0
+744	Rockruff	Campo	0	190	4	45,65,40,30,40,60	0
+745	Lycanroc	Campo	744	90	4	75,115,65,55,65,112	0
+746	Wishiwashi	Agua 2	0	60	4	45,20,20,25,25,40	0
+747	Mareanie	Agua 1	0	190	4	50,53,62,43,52,45	0
+748	Toxapex	Agua 1	747	75	4	50,63,152,53,142,35	0
+749	Mudbray	Campo	0	190	4	70,100,70,45,55,45	0
+750	Mudsdale	Campo	749	60	4	100,125,100,55,85,35	0
+751	Dewpider	Agua 1,Bicho	0	200	4	38,40,52,40,72,27	0
+752	Araquanid	Agua 1,Bicho	751	100	4	68,70,92,50,132,42	0
+753	Fomantis	Planta	0	190	4	40,55,35,50,35,35	0
+754	Lurantis	Planta	753	75	4	70,105,90,80,90,45	0
+755	Morelull	Planta	0	190	4	40,35,55,65,75,15	0
+756	Shiinotic	Planta	755	75	4	60,45,80,90,100,30	0
+757	Salandit	Monstruo,Dragón	0	120	1	48,44,40,71,40,77	0
+758	Salazzle	Monstruo,Dragón	757	45	8	68,64,60,111,60,117	0
+759	Stufful	Campo	0	140	4	70,75,50,45,50,50	0
+760	Bewear	Campo	759	70	4	120,125,80,55,60,60	0
+761	Bounsweet	Planta	0	235	8	42,30,38,30,38,32	0
+762	Steenee	Planta	761	120	8	52,40,48,40,48,62	0
+763	Tsareena	Planta	762	45	8	72,120,98,50,98,72	0
+764	Comfey	Planta	0	60	6	51,52,90,82,110,100	0
+765	Oranguru	Campo	0	45	4	90,60,80,90,110,60	0
+766	Passimian	Campo	0	45	4	100,120,90,40,60,80	0
+767	Wimpod	Bicho,Agua 3	0	90	4	25,35,40,20,30,80	0
+768	Golisopod	Bicho,Agua 3	767	45	4	75,125,140,60,90,40	0
+769	Sandygast	Amorfo	0	140	4	55,55,80,70,45,15	0
+770	Palossand	Amorfo	769	60	4	85,75,110,100,75,35	0
+771	Pyukumuku	Agua 1	0	60	4	55,60,130,30,130,5	0
+772	Código Cero	Desconocido	0	3	-1	95,95,95,95,95,59	0
+773	Silvally	Desconocido	772	3	-1	95,95,95,95,95,95	0
+774	Minior	Mineral	0	255	-1	60,100,60,100,60,120	0
+775	Komala	Campo	0	45	4	65,115,65,75,95,65	0
+776	Turtonator	Monstruo,Dragón	0	70	4	60,78,135,91,85,36	0
+777	Togedemaru	Campo,Hada	0	180	4	65,98,63,40,73,96	0
+778	Mimikyu	Amorfo	0	45	4	55,90,80,50,105,96	0
+779	Bruxish	Agua 2	0	80	4	68,105,70,70,70,92	0
+780	Drampa	Monstruo,Dragón	0	70	4	78,60,85,135,91,36	0
+781	Dhelmise	Mineral	0	25	-1	70,131,100,86,90,40	0
+782	Jangmo-o	Dragón	0	45	4	45,55,65,45,45,45	0
+783	Hakamo-o	Dragón	782	45	4	55,75,90,65,70,65	0
+784	Kommo-o	Dragón	783	45	4	75,110,125,100,105,85	0
+785	Tapu Koko	Desconocido	0	3	-1	70,115,85,95,75,130	0
+786	Tapu Lele	Desconocido	0	3	-1	70,85,75,130,115,95	0
+787	Tapu Bulu	Desconocido	0	3	-1	70,130,115,85,95,75	0
+788	Tapu Fini	Desconocido	0	3	-1	70,75,115,95,130,85	0
+789	Cosmog	Desconocido	0	3	-1	43,29,31,29,31,37	0
+790	Cosmoem	Desconocido	789	3	-1	43,29,131,29,131,37	0
+791	Solgaleo	Desconocido	790	3	-1	137,137,107,113,89,97	0
+792	Lunala	Desconocido	790	3	-1	137,113,89,137,107,97	0
+793	Nihilego	Desconocido	0	45	-1	109,53,47,127,131,103	0
+794	Buzzwole	Desconocido	0	45	-1	107,139,139,53,53,79	0
+795	Pheromosa	Desconocido	0	45	-1	71,137,37,137,37,151	0
+796	Xurkitree	Desconocido	0	45	-1	83,89,71,173,71,83	0
+797	Celesteela	Desconocido	0	45	-1	97,101,103,107,101,61	0
+798	Kartana	Desconocido	0	45	-1	59,181,131,59,31,109	0
+799	Guzzlord	Desconocido	0	45	-1	223,101,53,97,53,43	0
+800	Necrozma	Desconocido	0	3	-1	97,107,101,127,89,79	0
+801	Magearna	Desconocido	0	3	-1	80,95,115,130,115,65	0
+802	Marshadow	Desconocido	0	3	-1	90,125,80,90,90,125	0
+803	Poipole	Desconocido	0	45	-1	67,73,67,73,67,73	0
+804	Naganadel	Desconocido	803	45	-1	73,73,73,127,73,121	0
+805	Stakataka	Desconocido	0	30	-1	61,131,211,53,101,13	0
+806	Blacephalon	Desconocido	0	30	-1	53,127,53,151,79,107	0
+807	Zeraora	Desconocido	0	3	-1	88,112,75,102,80,143	0
+808	Meltan	Desconocido	0	3	-1	46,65,65,55,35,34	0
+809	Melmetal	Desconocido	808	3	-1	135,143,143,80,65,34	0
+810	Grookey	Campo,Planta	0	45	1	50,65,50,40,40,65	1
+811	Thwackey	Campo,Planta	810	45	1	70,85,70,55,60,80	1
+812	Rillaboom	Campo,Planta	811	45	1	100,125,90,60,70,85	1
+813	Scorbunny	Campo,Humanoide	0	45	1	50,71,40,40,40,69	1
+814	Raboot	Campo,Humanoide	813	45	1	65,86,60,55,60,94	1
+815	Cinderace	Campo,Humanoide	814	45	1	80,116,75,65,75,119	1
+816	Sobble	Agua 1,Campo	0	45	1	50,40,40,70,40,70	1
+817	Drizzile	Agua 1,Campo	816	45	1	65,60,55,95,55,90	1
+818	Inteleon	Agua 1,Campo	817	45	1	70,85,65,125,65,120	1
+819	Skwovet	Campo	0	255	4	70,55,55,35,35,25	1
+820	Greedent	Campo	819	90	4	120,95,95,55,75,20	1
+821	Rookidee	Volador	0	255	4	38,47,35,33,35,57	1
+822	Corvisquire	Volador	821	120	4	68,67,55,43,55,77	1
+823	Corviknight	Volador	822	45	4	98,87,105,53,85,67	1
+824	Blipbug	Bicho	0	255	4	25,20,20,25,45,45	1
+825	Dottler	Bicho	824	120	4	50,35,80,50,90,30	1
+826	Orbeetle	Bicho	825	45	4	60,45,110,80,120,90	1
+827	Nickit	Campo	0	255	4	40,28,28,47,52,50	1
+828	Thievul	Campo	827	127	4	70,58,58,87,92,90	1
+829	Gossifleur	Planta	0	190	4	40,40,60,40,60,10	1
+830	Eldegoss	Planta	829	75	4	60,50,90,80,120,60	1
+831	Wooloo	Campo	0	255	4	42,40,55,40,45,48	1
+832	Dubwool	Campo	831	127	4	72,80,100,60,90,88	1
+833	Chewtle	Monstruo,Agua 1	0	255	4	50,64,50,38,38,44	1
+834	Drednaw	Monstruo,Agua 1	833	75	4	90,115,90,48,68,74	1
+835	Yamper	Campo	0	255	4	59,45,50,40,50,26	1
+836	Boltund	Campo	835	45	4	69,90,60,90,60,121	1
+837	Rolycoly	Mineral	0	255	4	30,40,50,40,50,30	1
+838	Carkol	Mineral	837	120	4	80,60,90,60,70,50	1
+839	Coalossal	Mineral	838	45	4	110,80,120,80,90,30	1
+840	Applin	Planta,Dragón	0	255	4	40,40,80,40,40,20	1
+841	Flapple	Planta,Dragón	840	45	4	70,110,80,95,60,70	1
+842	Appletun	Planta,Dragón	840	45	4	110,85,80,100,80,30	1
+843	Silicobra	Campo,Dragón	0	255	4	52,57,75,35,50,46	1
+844	Sandaconda	Campo,Dragón	843	120	4	72,107,125,65,70,71	1
+845	Cramorant	Agua 1,Volador	0	45	4	70,85,55,85,95,85	1
+846	Arrokuda	Agua 2	0	255	4	41,63,40,40,30,66	1
+847	Barraskewda	Agua 2	846	60	4	61,123,60,60,50,136	1
+848	Toxel	Desconocido	0	75	4	40,38,35,54,35,40	1
+849	Toxtricity	Humanoide	848	45	4	75,98,70,114,70,75	1
+850	Sizzlipede	Bicho	0	190	4	50,65,45,50,50,45	1
+851	Centiskorch	Bicho	850	75	4	100,115,65,90,90,65	1
+852	Clobbopus	Agua 1,Humanoide	0	180	4	50,68,60,50,50,32	1
+853	Grapploct	Agua 1,Humanoide	852	45	4	80,118,90,70,80,42	1
+854	Sinistea	Mineral,Amorfo	0	120	-1	40,45,45,74,54,50	1
+855	Polteageist	Mineral,Amorfo	854	60	-1	60,65,65,134,114,70	1
+856	Hatenna	Hada	0	235	8	42,30,45,56,53,39	1
+857	Hattrem	Hada	856	120	8	57,40,65,86,73,49	1
+858	Hatterene	Hada	857	45	8	57,90,95,136,103,29	1
+859	Impidimp	Hada,Humanoide	0	255	0	45,45,30,55,40,50	1
+860	Morgrem	Hada,Humanoide	859	120	0	65,60,45,75,55,70	1
+861	Grimmsnarl	Hada,Humanoide	860	45	0	95,120,65,95,75,60	1
+862	Obstagoon	Campo	264	45	4	93,90,101,60,81,95	1
+863	Perrserker	Campo	52	90	4	70,110,100,50,60,50	1
+864	Cursola	Agua 1,Agua 3	222	30	6	60,95,50,145,130,30	1
+865	Sirfetch’d	Volador,Campo	83	45	4	62,135,95,68,82,65	1
+866	Mr. Rime	Humanoide	122	45	4	80,85,75,110,100,70	0
+867	Runerigus	Mineral,Amorfo	562	90	4	58,95,145,50,105,30	1
+868	Milcery	Hada,Amorfo	0	200	8	45,40,40,50,61,34	1
+869	Alcremie	Hada,Amorfo	868	100	8	65,60,75,110,121,64	1
+870	Falinks	Hada,Mineral	0	45	-1	65,100,100,70,60,75	1
+871	Pincurchin	Agua 1,Amorfo	0	75	4	48,101,95,91,85,15	1
+872	Snom	Bicho	0	190	4	30,25,35,45,30,20	1
+873	Frosmoth	Bicho	872	75	4	70,65,60,125,90,65	1
+874	Stonjourner	Mineral	0	60	4	100,125,135,20,20,70	1
+875	Eiscue	Agua 1,Campo	0	60	4	75,80,110,65,90,50	1
+876	Indeedee	Hada	0	30	0	60,65,55,105,95,95	1
+877	Morpeko	Campo,Hada	0	180	4	58,95,58,70,58,97	1
+878	Cufant	Campo,Mineral	0	190	4	72,80,49,40,49,40	1
+879	Copperajah	Campo,Mineral	878	90	4	122,130,69,80,69,30	1
+880	Dracozolt	Desconocido	0	45	-1	90,100,90,80,70,75	1
+881	Arctozolt	Desconocido	0	45	-1	90,100,90,90,80,55	1
+882	Dracovish	Desconocido	0	45	-1	90,90,100,70,80,75	1
+883	Arctovish	Desconocido	0	45	-1	90,90,100,80,90,55	1
+884	Duraludon	Mineral,Dragón	0	45	4	70,95,115,120,50,85	1
+885	Dreepy	Amorfo,Dragón	0	45	4	28,60,30,40,30,82	1
+886	Drakloak	Amorfo,Dragón	885	45	4	68,80,50,60,50,102	1
+887	Dragapult	Amorfo,Dragón	886	45	4	88,120,75,100,75,142	1
+888	Zacian	Desconocido	0	10	-1	92,120,115,80,115,138	1
+889	Zamazenta	Desconocido	0	10	-1	92,120,115,80,115,138	1
+890	Eternatus	Desconocido	0	255	-1	140,85,95,145,95,130	1
+891	Kubfu	Desconocido	0	3	1	60,90,60,53,50,72	1
+892	Urshifu	Desconocido	891	3	1	100,130,100,63,60,97	1
+893	Zarude	Desconocido	0	3	-1	105,120,105,70,95,105	1
+894	Regieleki	Desconocido	0	3	-1	80,100,50,100,50,200	1
+895	Regidrago	Desconocido	0	3	-1	200,100,50,100,50,80	1
+896	Glastrier	Desconocido	0	3	-1	100,145,130,65,110,30	1
+897	Spectrier	Desconocido	0	3	-1	100,65,60,145,80,130	1
+898	Calyrex	Desconocido	0	3	-1	100,80,80,80,80,80	1
+899	Wyrdeer	Campo	234	45	4	103,105,72,105,75,65	0
+900	Kleavor	Bicho	123	15	4	70,135,95,45,70,85	0
+901	Ursaluna	Campo	217	20	4	130,140,105,45,80,50	0
+902	Basculegion	Agua 2	550	45	0	120,112,65,80,75,78	0
+903	Sneasler	Campo	215	20	4	80,130,60,40,80,120	0
+904	Overqwil	Agua 2	211	45	4	85,115,95,65,65,85	0
+905	Enamorus	Desconocido	0	3	8	74,115,70,135,80,106	1
+906	Sprigatito	Campo,Planta	0	45	1	40,61,54,45,45,65	1
+907	Floragato	Campo,Planta	906	45	1	61,80,63,60,63,83	1
+908	Meowscarada	Campo,Planta	907	45	1	76,110,70,81,70,123	1
+909	Fuecoco	Campo	0	45	1	67,45,59,63,40,36	1
+910	Crocalor	Campo	909	45	1	81,55,78,90,58,49	1
+911	Skeledirge	Campo	910	45	1	104,75,100,110,75,66	1
+912	Quaxly	Volador,Agua 1	0	45	1	55,65,45,50,45,50	1
+913	Quaxwell	Volador,Agua 1	912	45	1	70,85,65,65,60,65	1
+914	Quaquaval	Volador,Agua 1	913	45	1	85,120,80,85,75,85	1
+915	Lechonk	Campo	0	255	4	54,45,40,35,45,35	1
+916	Oinkologne	Campo	915	100	0	110,100,75,59,80,65	1
+917	Tarountula	Bicho	0	255	4	35,41,45,29,40,20	1
+918	Spidops	Bicho	917	120	4	60,79,92,52,86,35	1
+919	Nymble	Bicho	0	190	4	33,46,40,21,25,45	1
+920	Lokix	Bicho	919	30	4	71,102,78,52,55,92	1
+921	Pawmi	Campo	0	190	4	45,50,20,40,25,60	1
+922	Pawmo	Campo	921	80	4	60,75,40,50,40,85	1
+923	Pawmot	Campo	922	45	4	70,115,70,70,60,105	1
+924	Tandemaus	Campo,Hada	0	150	-1	50,50,45,40,45,75	1
+925	Maushold	Campo,Hada	924	75	-1	74,75,70,65,75,111	1
+926	Fidough	Campo,Mineral	0	190	4	37,55,70,30,55,65	1
+927	Dachsbun	Campo,Mineral	926	90	4	57,80,115,50,80,95	1
+928	Smoliv	Planta	0	255	4	41,35,45,58,51,30	1
+929	Dolliv	Planta	928	120	4	52,53,60,78,78,33	1
+930	Arboliva	Planta	929	45	4	78,69,90,125,109,39	1
+931	Squawkabilly	Volador	0	190	4	82,96,51,45,51,92	1
+932	Nacli	Mineral	0	255	4	55,55,75,35,35,25	1
+933	Naclstack	Mineral	932	120	4	60,60,100,35,65,35	1
+934	Garganacl	Mineral	933	45	4	100,100,130,45,90,35	1
+935	Charcadet	Humanoide	0	90	4	40,50,40,50,40,35	1
+936	Armarouge	Humanoide	935	25	4	85,60,100,125,80,75	1
+937	Ceruledge	Humanoide	935	25	4	75,125,80,60,100,85	1
+938	Tadbulb	Agua 1	0	190	4	61,31,41,59,35,45	1
+939	Bellibolt	Agua 1	938	50	4	109,64,91,103,83,45	1
+940	Wattrel	Agua 1,Volador	0	180	4	40,40,35,55,40,70	1
+941	Kilowattrel	Agua 1,Volador	940	90	4	70,70,60,105,60,125	1
+942	Maschiff	Campo	0	150	4	60,78,60,40,51,51	1
+943	Mabosstiff	Campo	942	75	4	80,120,90,60,70,85	1
+944	Shroodle	Campo	0	190	4	40,65,35,40,35,75	1
+945	Grafaiai	Campo	944	90	4	63,95,65,80,72,110	1
+946	Bramblin	Planta	0	190	4	40,65,30,45,35,60	1
+947	Brambleghast	Planta	946	45	4	55,115,70,80,70,90	1
+948	Toedscool	Planta	0	190	4	40,40,35,50,100,70	1
+949	Toedscruel	Planta	948	90	4	80,70,65,80,120,100	1
+950	Klawf	Agua 3	0	120	4	70,100,115,35,55,75	1
+951	Capsakid	Planta	0	190	4	50,62,40,62,40,50	1
+952	Scovillain	Planta	951	75	4	65,108,65,108,65,75	1
+953	Rellor	Bicho	0	190	4	41,50,60,31,58,30	1
+954	Rabsca	Bicho	953	45	4	75,50,85,115,100,45	1
+955	Flittle	Volador	0	120	4	30,35,30,55,30,75	1
+956	Espathra	Volador	955	60	4	95,60,60,101,60,105	1
+957	Tinkatink	Hada	0	190	8	50,45,45,35,64,58	1
+958	Tinkatuff	Hada	957	90	8	65,55,55,45,82,78	1
+959	Tinkaton	Hada	958	45	8	85,75,77,70,105,94	1
+960	Wiglett	Agua 3	0	255	4	10,55,25,35,25,95	1
+961	Wugtrio	Agua 3	960	50	4	35,100,50,50,70,120	1
+962	Bombirdier	Volador	0	25	4	70,103,85,60,85,82	1
+963	Finizen	Campo,Agua 2	0	200	4	70,45,40,45,40,75	1
+964	Palafin	Campo,Agua 2	963	45	4	100,70,72,53,62,100	1
+965	Varoom	Mineral	0	190	4	45,70,63,30,45,47	1
+966	Revavroom	Mineral	965	75	4	80,119,90,54,67,90	1
+967	Cyclizar	Campo	0	190	4	70,95,65,85,65,121	1
+968	Orthworm	Campo	0	25	4	70,85,145,60,55,65	1
+969	Glimmet	Mineral	0	70	4	48,35,42,105,60,60	1
+970	Glimmora	Mineral	969	25	4	83,55,90,130,81,86	1
+971	Greavard	Campo	0	120	4	50,61,60,30,55,34	1
+972	Houndstone	Campo	971	60	4	72,101,100,50,97,68	1
+973	Flamigo	Volador	0	100	4	82,115,74,75,64,90	1
+974	Cetoddle	Campo	0	150	4	108,68,45,30,40,43	1
+975	Cetitan	Campo	974	50	4	170,113,65,45,55,73	1
+976	Veluza	Agua 2	0	100	4	90,102,73,78,65,70	1
+977	Dondozo	Agua 2	0	25	4	150,100,115,65,65,35	1
+978	Tatsugiri	Agua 2	0	100	4	68,50,60,120,95,82	1
+979	Annihilape	Campo	57	45	4	110,115,80,50,90,90	0
+980	Clodsire	Agua 1,Campo	194	90	4	130,75,60,45,100,20	1
+981	Farigiraf	Campo	203	45	4	120,90,70,110,70,60	0
+982	Dudunsparce	Campo	206	45	4	125,100,80,85,75,55	1
+983	Kingambit	Humanoide	625	25	4	100,135,120,60,85,50	0
+984	Colmilargo	Desconocido	0	30	-1	115,131,131,53,53,87	1
+985	Colagrito	Desconocido	0	50	-1	115,65,99,65,115,111	1
+986	Furioseta	Desconocido	0	50	-1	111,127,99,79,99,55	1
+987	Melenaleteo	Desconocido	0	30	-1	55,55,55,135,135,135	1
+988	Reptalada	Desconocido	0	30	-1	85,135,79,85,105,81	1
+989	Pelarena	Desconocido	0	30	-1	85,81,97,121,85,101	1
+990	Ferrodada	Desconocido	0	30	-1	90,112,120,72,70,106	1
+991	Ferrosaco	Desconocido	0	50	-1	56,80,114,124,60,136	1
+992	Ferropalmas	Desconocido	0	50	-1	154,140,108,50,68,50	1
+993	Ferrocuello	Desconocido	0	30	-1	94,80,86,122,80,108	1
+994	Ferropolilla	Desconocido	0	30	-1	80,70,60,140,110,110	1
+995	Ferropúas	Desconocido	0	30	-1	100,134,110,70,84,72	1
+996	Frigibax	Dragón,Mineral	0	45	4	65,75,45,35,45,55	1
+997	Arctibax	Dragón,Mineral	996	25	4	90,95,66,45,65,62	1
+998	Baxcalibur	Dragón,Mineral	997	10	4	115,145,92,75,86,87	1
+999	Gimmighoul	Desconocido	0	45	-1	45,30,70,75,70,10	1
+1000	Gholdengo	Desconocido	999	45	-1	87,60,95,133,91,84	1
+1001	Wo-Chien	Desconocido	0	6	-1	85,85,100,95,135,70	1
+1002	Chien-Pao	Desconocido	0	6	-1	80,120,80,90,65,135	1
+1003	Ting-Lu	Desconocido	0	6	-1	155,110,125,55,80,45	1
+1004	Chi-Yu	Desconocido	0	6	-1	55,80,80,135,120,100	1
+1005	Bramaluna	Desconocido	0	10	-1	105,139,71,55,101,119	1
+1006	Ferropaladín	Desconocido	0	10	-1	74,130,90,120,60,116	1
+1007	Koraidon	Desconocido	0	3	-1	100,135,115,85,100,135	1
+1008	Miraidon	Desconocido	0	3	-1	100,85,100,135,115,135	1
+1009	Ondulagua	Desconocido	0	5	-1	99,83,91,125,83,109	1
+1010	Ferroverdor	Desconocido	0	5	-1	90,130,88,70,108,104	1
+1011	Dipplin	Planta,Dragón	840	45	4	80,80,110,95,80,40	1
+1012	Poltchageist	Mineral,Amorfo	0	120	-1	40,45,45,74,54,50	1
+1013	Sinistcha	Mineral,Amorfo	1012	60	-1	71,60,106,121,80,70	1
+1014	Okidogi	Desconocido	0	3	0	88,128,115,58,86,80	1
+1015	Munkidori	Desconocido	0	3	0	88,75,66,130,90,106	1
+1016	Fezandipiti	Desconocido	0	3	0	88,91,82,70,125,99	1
+1017	Ogerpon	Desconocido	0	5	8	80,120,84,60,96,110	1
+1018	Archaludon	Mineral,Dragón	884	10	4	90,105,130,125,65,85	1
+1019	Hydrapple	Planta,Dragón	1011	10	4	106,80,110,120,80,44	1
+1020	Flamariete	Desconocido	0	10	-1	105,115,121,65,93,91	1
+1021	Electrofuria	Desconocido	0	10	-1	125,73,91,137,89,75	1
+1022	Ferromole	Desconocido	0	10	-1	90,120,80,68,108,124	1
+1023	Ferrotesta	Desconocido	0	10	-1	90,72,100,122,108,98	1
+1024	Terapagos	Desconocido	0	255	4	90,65,85,65,85,60	1
+1025	Pecharunt	Desconocido	0	3	-1	88,88,160,88,88,88	1

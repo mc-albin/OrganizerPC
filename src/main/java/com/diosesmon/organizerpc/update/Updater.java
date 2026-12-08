@@ -14,7 +14,6 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
@@ -108,6 +107,7 @@ public final class Updater {
         }
         resumeStaged();
         if (state == State.READY) {
+            startInstaller();
             return;
         }
         fetchLatest();
@@ -200,44 +200,128 @@ public final class Updater {
                 Files.write(file, data);
                 staged = file;
                 state = State.READY;
+                startInstaller();
             } catch (IOException | NoSuchAlgorithmException e) {
                 fail("No se pudo guardar la actualización.");
             }
         });
     }
 
-    /** Game closing: replace the installed jar with the verified download. */
+    /** True once the helper that copies the jar after the game exits is running. */
+    private static volatile boolean helperStarted;
+
+    /** Game closing: make sure the helper that installs the download is running. */
     public static void applyOnExit() {
-        if (state != State.READY || staged == null || !Files.isRegularFile(staged)) {
+        startInstaller();
+    }
+
+    /**
+     * Starts, as soon as a verified download is ready, a small helper that waits for the game to
+     * exit and then copies the new jar over the installed one. Started right away (not when the
+     * game closes) so it also works when the game is closed from the launcher or crashes.
+     */
+    private static synchronized void startInstaller() {
+        if (helperStarted || state != State.READY || staged == null || !Files.isRegularFile(staged)) {
             return;
         }
         Optional<Path> target = installedJar();
         if (target.isEmpty()) {
             return;
         }
-        // Replace the jar only after the game has fully exited (never while classes may still load from it).
-        if (!copyAfterExit(staged, target.get())) {
+        helperStarted = copyAfterExit(staged, target.get());
+    }
+
+    /**
+     * Starts the helper ({@link Installer}) that copies the download once the game has exited.
+     * It runs with javaw, which has no console, so no window opens. It runs from its own copy of
+     * this jar, because the installed jar is the file being replaced. Launchers such as
+     * CurseForge run the game inside a Windows job and kill every process of that job when the
+     * game ends, so on Windows the helper is created through WMI, which puts it outside the job.
+     * If WMI fails, the helper is started directly. It writes instalar.log next to the download.
+     */
+    private static boolean copyAfterExit(Path from, Path to) {
+        try {
+            Path dir = from.getParent();
+            Path log = dir.resolve("instalar.log");
+            Files.deleteIfExists(log);
+            Files.deleteIfExists(dir.resolve("instalar.ps1"));
+            try (var old = Files.list(dir)) {
+                for (Path f : old.toList()) {
+                    if (f.getFileName().toString().startsWith("ayudante-")) {
+                        try {
+                            Files.deleteIfExists(f);
+                        } catch (IOException ignored) {
+                            // Still in use by a helper that is running.
+                        }
+                    }
+                }
+            }
+            long pid = ProcessHandle.current().pid();
+            Path helper = dir.resolve("ayudante-" + pid + ".jar");
+            Files.copy(to, helper, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            List<String> cmd = List.of(javaBin().toString(), "-Xmx32m", "-cp", helper.toAbsolutePath().toString(),
+                    Installer.class.getName(), String.valueOf(pid), from.toAbsolutePath().toString(),
+                    to.toAbsolutePath().toString(), log.toAbsolutePath().toString());
+            if (!System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win")) {
+                new ProcessBuilder(cmd).start();
+                return true;
+            }
+            Thread t = new Thread(() -> startOutsideJob(cmd), "updater-installer");
+            t.setDaemon(true);
+            t.start();
+            return true;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** Creates the helper through WMI (outside the launcher's job); starts it directly if that fails. */
+    private static void startOutsideJob(List<String> cmd) {
+        StringBuilder line = new StringBuilder();
+        for (String a : cmd) {
+            line.append(line.isEmpty() ? "" : " ").append('"').append(a).append('"');
+        }
+        String launcher = "$c = '" + line.toString().replace("'", "''") + "'\n"
+                + "$r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $c }\n"
+                + "if ($r -and $r.ReturnValue -eq 0) { exit 0 } else { exit 1 }\n";
+        String encoded = java.util.Base64.getEncoder().encodeToString(launcher.getBytes(StandardCharsets.UTF_16LE));
+        boolean ok = false;
+        try {
+            // Started by Java, this PowerShell gets no window; it only asks WMI to create the helper.
+            Process p = new ProcessBuilder(List.of("powershell", "-NoProfile", "-NonInteractive",
+                    "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-EncodedCommand", encoded))
+                    .redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
+            if (p.waitFor(30, java.util.concurrent.TimeUnit.SECONDS)) {
+                ok = p.exitValue() == 0;
+            } else {
+                p.destroyForcibly();
+            }
+        } catch (IOException e) {
+            ok = false;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        if (!ok) {
             try {
-                Files.copy(staged, target.get(), StandardCopyOption.REPLACE_EXISTING);
-                Files.deleteIfExists(staged);
+                new ProcessBuilder(cmd).start();
             } catch (IOException ignored) {
-                // Stays in config/organizerpc/update; offered again on the next start.
+                // Offered again on the next start.
             }
         }
     }
 
-    private static boolean copyAfterExit(Path from, Path to) {
-        String pid = Long.toString(ProcessHandle.current().pid());
-        String script = "Wait-Process -Id " + pid + " -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; "
-                + "Copy-Item -LiteralPath '" + ps(from) + "' -Destination '" + ps(to) + "' -Force; "
-                + "if ($?) { Remove-Item -LiteralPath '" + ps(from) + "' -Force }";
-        try {
-            new ProcessBuilder(List.of("powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", script))
-                    .start();
-            return true;
-        } catch (IOException e) {
-            return false;
+    /** javaw next to the game's own Java, so the helper has no console; java when there is none. */
+    private static Path javaBin() {
+        Path bin = ProcessHandle.current().info().command().map(Path::of).map(Path::getParent)
+                .orElse(Path.of(System.getProperty("java.home"), "bin"));
+        for (Path b : List.of(bin, Path.of(System.getProperty("java.home"), "bin"))) {
+            for (String n : List.of("javaw.exe", "java.exe", "java")) {
+                if (Files.isRegularFile(b.resolve(n))) {
+                    return b.resolve(n);
+                }
+            }
         }
+        return Path.of("java");
     }
 
     /**
@@ -267,10 +351,6 @@ public final class Updater {
         } catch (IOException ignored) {
             // Nothing to resume.
         }
-    }
-
-    private static String ps(Path p) {
-        return p.toAbsolutePath().toString().replace("'", "''");
     }
 
     /** The jar this mod was loaded from (absent in the development environment). */

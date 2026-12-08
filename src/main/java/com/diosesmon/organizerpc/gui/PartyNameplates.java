@@ -77,7 +77,7 @@ public final class PartyNameplates {
         try {
             MinecraftClient mc = MinecraftClient.getInstance();
             if (mc.options.hudHidden || entity.isInvisible() || mc.world == null) return;
-            var wiki = com.diosesmon.organizerpc.cobblemon.WikiSync.pairs();
+            var wiki = com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs();
             if (wiki.isEmpty()) return;
             com.cobblemon.mod.common.pokemon.Pokemon mine = null;
             for (var p : com.cobblemon.mod.common.client.CobblemonClient.INSTANCE.getStorage().getParty().getSlots()) {
@@ -132,10 +132,10 @@ public final class PartyNameplates {
             matrices.pop();
 
             if (stack != null && !stack.isEmpty()) {
-                // El brazal, girando sobre el cartel
-                matrices.translate(0.0, (0.025F * scale) * 22F + 0.1F * scale + MathHelper.sin(time / 10F) * 0.03F * scale, 0.0);
+                // El brazal, girando sobre el cartel, más grande que antes
+                matrices.translate(0.0, (0.025F * scale) * 22F + 0.5F * scale + MathHelper.sin(time / 10F) * 0.03F * scale, 0.0);
                 matrices.multiply(net.minecraft.util.math.RotationAxis.POSITIVE_Y.rotationDegrees(time * 4F));
-                matrices.scale(0.6F * scale, 0.6F * scale, 0.6F * scale);
+                matrices.scale(1.0F * scale, 1.0F * scale, 1.0F * scale);
                 mc.getItemRenderer().renderItem(stack, net.minecraft.client.render.model.json.ModelTransformationMode.GROUND,
                         full, net.minecraft.client.render.OverlayTexture.DEFAULT_UV, matrices, consumers, mc.world, 0);
             }

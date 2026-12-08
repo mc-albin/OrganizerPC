@@ -209,7 +209,8 @@ final class SettingsWindow {
         }
         ui.tooltip(lx, r - 9, iw, 8, "Se aplica al pulsar Capturas y al", "mover Pokémon hacia las cajas de captura.");
         r += 22;
-        if (ui.button(lx, r, iw, 16, "Ver el tutorial", Icons.BOOK, Ui.Style.NORMAL)) {
+        int tw = (iw - 8) / 3;
+        if (ui.button(lx, r, tw, 16, "Tutorial", Icons.BOOK, Ui.Style.NORMAL)) {
             close();
             Guide.open();
             if (OrganizerPCClient.config().hidden) {
@@ -217,6 +218,19 @@ final class SettingsWindow {
                 save();
             }
         }
+        ui.tooltip(lx, r, tw, 16, "§eTutorial", "§7Te enseña a usar el organizador paso a paso.");
+        if (ui.button(lx + tw + 4, r, tw, 16, "Novedades", Icons.BOOK, Ui.Style.NORMAL)) {
+            close();
+            NewsTour.open();
+        }
+        ui.tooltip(lx + tw + 4, r, tw, 16, "§eNovedades", "§7Vuelve a ver lo nuevo de la versión " + com.diosesmon.organizerpc.update.Updater.currentVersion() + ".");
+        int mx2 = lx + 2 * (tw + 4);
+        if (ui.button(mx2, r, lx + iw - mx2, 16, "Mover paneles", Icons.MOVE, Ui.Style.NORMAL)) {
+            close();
+            PanelEditor.open();
+        }
+        ui.tooltip(mx2, r, lx + iw - mx2, 16, "§eMover paneles", "§7Coloca la barra de arriba y Pasos a seguir", "§7donde quieras y cambia su tamaño.", "",
+                "§7Lo que pongas aquí vale dentro y fuera de la PC.", "§7Con §fShift§7 se pegan a la cuadrícula.");
     }
 
     private static void marks(OrganizerPanel p, Ui ui, int lx, int r, int iw) {
@@ -305,11 +319,11 @@ final class SettingsWindow {
             }
             breederCountAt = now;
         }
-        ui.text(lx, r, "Breeders para la wiki", Ui.TEXT);
+        ui.text(lx, r, "Breeders para criar", Ui.TEXT);
         String cnt = breederCount + " Pokémon";
         ui.textRight(lx + iw, r, cnt, Ui.THEME);
         ui.tooltip(lx, r - 2, iw, 12,
-                "Pokémon que la wiki puede usar para criar:",
+                "Pokémon que el planificador puede usar:",
                 "de 1 a 5 IVs en 31 o algún IV en 0,",
                 "y con grupo huevo.",
                 "",
@@ -321,16 +335,16 @@ final class SettingsWindow {
         int hw = (iw - 4) / 2;
         if (toggle(ui, lx, r, hw, "Incluir Ditto", c.breedDitto,
                 "Sí: los Ditto también salen como breeders.",
-                "No: la wiki nunca los usa.")) {
+                "No: nunca se usan para criar.")) {
             c.breedDitto = !c.breedDitto;
             breedersChanged();
         }
         if (toggle(ui, lx + hw + 4, r, iw - hw - 4, "Usar muy raros", !c.breedNoUltra,
                 "Muy raros: tienen alguna aparición Muy raro",
-                "en la Pokédex de la wiki: iniciales, fósiles,",
+                "en la Pokédex: iniciales, fósiles,",
                 "Larvitar, Gible, Eevee, Dratini…",
                 "",
-                "No: la wiki nunca los usa para criar.",
+                "No: nunca se usan para criar.",
                 "Sí: los puede elegir como cualquier otro.")) {
             c.breedNoUltra = !c.breedNoUltra;
             breedersChanged();
@@ -342,10 +356,10 @@ final class SettingsWindow {
             PanelState.pairMode = true;
             PanelState.stripMode = PanelState.StripMode.NAVIGATE;
             Pairs.selected();
-            PanelState.status("Elige No usar arriba y haz click en los Pokémon que la wiki no debe usar.", Ui.TEXT_DIM);
+            PanelState.status("Elige No usar arriba y haz click en los Pokémon que no quieres usar para criar.", Ui.TEXT_DIM);
         }
         ui.tooltip(lx, r, hw, 16,
-                "Marca Pokémon que la wiki nunca debe usar.",
+                "Marca Pokémon que nunca se usan para criar.",
                 "Se cierra esta ventana: elige No usar arriba",
                 "y haz click en cada Pokémon.");
         boolean any = !c.noWiki.isEmpty();
@@ -362,7 +376,7 @@ final class SettingsWindow {
             try {
                 int n = com.diosesmon.organizerpc.cobblemon.BreederExport.write(p.pc());
                 com.diosesmon.organizerpc.cobblemon.BreederExport.openFolder();
-                PanelState.status("breeders.txt listo, " + n + " Pokémon. Súbelo en la wiki: Mi stock → Importar .txt.", Ui.GREEN);
+                PanelState.status("breeders.txt listo, " + n + " Pokémon.", Ui.GREEN);
             } catch (Exception e) {
                 PanelState.status("No se pudo guardar breeders.txt: " + e.getMessage(), Ui.BAD);
             }
@@ -371,23 +385,22 @@ final class SettingsWindow {
                 "Guarda breeders.txt en la carpeta",
                 "organizerpc del juego y la abre.",
                 "",
-                "En la wiki: Crianza → Importar .txt.");
-        boolean viewer = com.diosesmon.organizerpc.cobblemon.BreederExport.viewerPresent();
-        int vx = lx + hw + 4, vw = iw - hw - 4;
-        ui.box(vx, r, vw, 16, Ui.FIELD, viewer ? Ui.alpha(Ui.GREEN, 0xA0) : Ui.alpha(Ui.RED, 0xA0));
-        ui.round(vx + 6, r + 5, 6, 6, viewer ? Ui.GREEN : Ui.RED);
-        ui.text(vx + 16, r + 4, "Tienes Wiki: " + (viewer ? "Sí" : "No"), viewer ? Ui.GREEN : 0xFFFF8A8A);
-        ui.tooltip(vx, r, vw, 16, viewer
-                ? new String[]{"Tienes WikiDiosesmonViewer.", "", "La wiki del juego recibe tus breeders sola",
-                "cada vez que abres la PC, y te dice", "qué parejas criar."}
-                : new String[]{"No tienes WikiDiosesmonViewer.", "", "Sin ese mod no puedes usar la crianza",
-                "automática: la wiki no recibe tus breeders", "ni manda las parejas.", "",
-                "Solo puedes descargar el .txt y subirlo", "a mano en la wiki."});
+                "Sirve para compartir tu stock", "o subirlo a la página de la wiki.");
+        if (toggle(ui, lx + hw + 4, r, iw - hw - 4, "Seguir con shiny", c.breedShiny,
+                "Para eventos shiny.", "",
+                "Sí: los shinys sirven para criar y una cría",
+                "que nace shiny sigue la crianza.",
+                "No: un shiny nunca se gasta. Si una cría",
+                "nace shiny se guarda y ese paso se repite.")) {
+            c.breedShiny = !c.breedShiny;
+            breedersChanged();
+            com.diosesmon.organizerpc.cobblemon.CrianzaMod.refresh();
+        }
         r += 22;
 
         ui.rect(lx, r, iw, 1, 0x26FFFFFF);
         r += 6;
-        breedBoxes(p, ui, lx, r, iw);
+        ui.wrapped(lx, r, iw, "Las cajas de crianza y Mover las parejas ahora están en Planificar crianza, pestaña Cajas.", Ui.TEXT_DIM);
     }
 
     private static void breedersChanged() {
@@ -400,9 +413,9 @@ final class SettingsWindow {
      * Qué crianza mover (todas o una) y sus cajas. Las cajas se eligen tocándolas en la barra de cajas,
      * como al crear una categoría. Cada crianza recuerda las suyas.
      */
-    private static int breedBoxes(OrganizerPanel p, Ui ui, int lx, int r, int iw) {
+    static int breedBoxes(OrganizerPanel p, Ui ui, int lx, int r, int iw) {
         OrganizerConfig c = p.cfg();
-        var wp = com.diosesmon.organizerpc.cobblemon.WikiSync.pairs();
+        var wp = com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs();
         String sel = p.breedSel();
         java.util.List<com.diosesmon.organizerpc.core.WikiPairs.Crianza> cs = wp.crianzas();
         String name = "Todas";
@@ -427,9 +440,9 @@ final class SettingsWindow {
             sel = p.breedSel();
         }
         ui.tooltip(x0 + 16, r, w - 32, 16, sel.isEmpty()
-                ? new String[]{"Todas tus crianzas de la wiki.", "", "Cada una va a sus propias cajas.",
+                ? new String[]{"Todas tus crianzas.", "", "Cada una va a sus propias cajas.",
                 "Las que no tienen cajas propias", "van a las cajas generales.", "", "Con < y > eliges una sola."}
-                : new String[]{"Crianza " + name + " de la wiki.", "", "Tiene sus propias cajas: así no se",
+                : new String[]{"Crianza " + name + ".", "", "Tiene sus propias cajas: así no se",
                 "mezcla con tus otras crianzas.", "", "Con < y > cambias de crianza."});
         r += 20;
 
@@ -475,11 +488,11 @@ final class SettingsWindow {
 
         int n = wp.memberCount(sel);
         boolean can = !p.breedGroups().isEmpty() && n > 0;
-        String label = n == 0 ? "La wiki todavía no eligió parejas"
+        String label = n == 0 ? "Todavía no hay parejas elegidas"
                 : (sel.isEmpty() ? "Mover todas las crianzas: " : "Mover esta crianza: ") + n + " Pokémon";
         if (ui.button(lx, r, iw, 18, label, can ? Ui.Style.PRIMARY : Ui.Style.GHOST) && can) p.startBreedMove();
         ui.tooltip(lx, r, iw, 18, n == 0
-                ? new String[]{"Elige tus parejas en la wiki:", "Crianza → Parejas.", "", "Después vuelve aquí para moverlas."}
+                ? new String[]{"Elige tus parejas en Planificar crianza:", "Resultado y Elegir parejas de mi PC.", "", "Después vuelve aquí para moverlas."}
                 : !can ? new String[]{"Primero elige sus cajas", "con Elegir cajas."}
                 : new String[]{"Lleva las parejas a sus cajas:", "una pareja por fila, macho a la izquierda", "y hembra a la derecha, en orden C1, C2…", "",
                 "Antes ves la vista previa y confirmas."});

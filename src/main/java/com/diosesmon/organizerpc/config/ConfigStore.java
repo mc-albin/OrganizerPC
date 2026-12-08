@@ -92,6 +92,7 @@ public final class ConfigStore {
         o.addProperty("showIvBadges", cfg.showIvBadges);
         o.addProperty("highlightCategory", cfg.highlightCategory);
         o.addProperty("tutorialDone", cfg.tutorialDone);
+        o.addProperty("seenNews", cfg.seenNews);
         o.addProperty("afkCommand", cfg.afkCommand);
         o.addProperty("hidden", cfg.hidden);
         o.addProperty("ivMarksWhenHidden", cfg.ivMarksWhenHidden);
@@ -124,6 +125,21 @@ public final class ConfigStore {
         o.addProperty("breedNoUltra", cfg.breedNoUltra);
         o.addProperty("lockTint", cfg.lockTint);
         o.addProperty("castratedMark", cfg.castratedMark);
+        o.addProperty("breedShiny", cfg.breedShiny);
+        o.addProperty("stepsHud", cfg.stepsHud);
+        o.addProperty("stepsHudOutside", cfg.stepsHudOutside);
+        o.addProperty("stepsX", cfg.stepsX);
+        o.addProperty("stepsScale", cfg.stepsScale);
+        o.addProperty("topWidth", cfg.topWidth);
+        o.addProperty("stepsY", cfg.stepsY);
+        JsonObject offs = new JsonObject();
+        for (var e : cfg.panelOffsets.entrySet()) {
+            JsonArray a = new JsonArray();
+            a.add(e.getValue()[0]);
+            a.add(e.getValue()[1]);
+            offs.add(e.getKey(), a);
+        }
+        o.add("panelOffsets", offs);
         o.addProperty("colorBlind", cfg.colorBlind);
         o.addProperty("borderLegend", cfg.borderLegend);
         o.addProperty("borderShiny", cfg.borderShiny);
@@ -202,6 +218,7 @@ public final class ConfigStore {
         cfg.showIvBadges = !o.has("showIvBadges") || o.get("showIvBadges").getAsBoolean();
         cfg.highlightCategory = !o.has("highlightCategory") || o.get("highlightCategory").getAsBoolean();
         cfg.tutorialDone = o.has("tutorialDone") && o.get("tutorialDone").getAsBoolean();
+        if (o.has("seenNews")) cfg.seenNews = o.get("seenNews").getAsString();
         if (o.has("afkCommand")) cfg.afkCommand = o.get("afkCommand").getAsString();
         cfg.hidden = o.has("hidden") && o.get("hidden").getAsBoolean();
         cfg.ivMarksWhenHidden = o.has("ivMarksWhenHidden") && o.get("ivMarksWhenHidden").getAsBoolean();
@@ -240,6 +257,23 @@ public final class ConfigStore {
         if (o.has("breedNoUltra")) cfg.breedNoUltra = o.get("breedNoUltra").getAsBoolean();
         if (o.has("lockTint")) cfg.lockTint = o.get("lockTint").getAsBoolean();
         if (o.has("castratedMark")) cfg.castratedMark = o.get("castratedMark").getAsBoolean();
+        if (o.has("breedShiny")) cfg.breedShiny = o.get("breedShiny").getAsBoolean();
+        if (o.has("stepsHud")) cfg.stepsHud = o.get("stepsHud").getAsBoolean();
+        if (o.has("stepsHudOutside")) cfg.stepsHudOutside = o.get("stepsHudOutside").getAsBoolean();
+        if (o.has("stepsX")) cfg.stepsX = o.get("stepsX").getAsFloat();
+        if (o.has("stepsScale")) cfg.stepsScale = o.get("stepsScale").getAsFloat();
+        if (o.has("topWidth")) cfg.topWidth = o.get("topWidth").getAsInt();
+        if (o.has("stepsY")) cfg.stepsY = o.get("stepsY").getAsFloat();
+        if (o.has("panelOffsets") && o.get("panelOffsets").isJsonObject()) {
+            for (var e : o.getAsJsonObject("panelOffsets").entrySet()) {
+                try {
+                    JsonArray a = e.getValue().getAsJsonArray();
+                    cfg.panelOffsets.put(e.getKey(), new int[]{a.get(0).getAsInt(), a.get(1).getAsInt()});
+                } catch (Exception ignored) {
+                    // Dato raro: ese panel vuelve a su sitio.
+                }
+            }
+        }
         cfg.colorBlind = o.has("colorBlind") && o.get("colorBlind").getAsBoolean();
         cfg.borderLegend = o.has("borderLegend") && o.get("borderLegend").getAsBoolean();
         cfg.borderShiny = o.has("borderShiny") && o.get("borderShiny").getAsBoolean();

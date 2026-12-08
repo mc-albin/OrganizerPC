@@ -49,6 +49,10 @@ public final class OrganizerPanel {
     final TextFieldWidget searchField;
     /** Colores del tema en hexadecimal (pestaña Tema de Ajustes). */
     final TextFieldWidget hexBaseField, hexAccentField;
+    /** Buscador de Pokémon del planificador de crianza. */
+    final TextFieldWidget pkField;
+    /** El buscador del planificador se dibujó este frame. */
+    boolean pkShown;
 
     PcModel snapshot;
     final Map<String, Integer> matchCounts = new HashMap<>();
@@ -74,6 +78,8 @@ public final class OrganizerPanel {
         return pcTop + (int) Math.ceil(PCGUI.BASE_HEIGHT / k);
     }
     int tbX, tbY, tbW, tbH, stripY, stripX0, chipW, perRow, stripRows;
+    /** Ancho mínimo de la barra de arriba al cambiar su tamaño. */
+    static final int TOP_MIN_W = 330;
     /** Columnas de botones a la izquierda de la barra de cajas y separación entre cajas. */
     int modeCols = 3, chipGap = 2;
     /** No cabe la barra encima de la PC: se pega arriba del todo (y en una sola fila si se puede). */
@@ -117,11 +123,16 @@ public final class OrganizerPanel {
         searchField.setChangedListener(s -> Search.text = s);
         this.hexBaseField = hexField(tr, true);
         this.hexAccentField = hexField(tr, false);
+        this.pkField = new TextFieldWidget(tr, 0, 0, 90, 10, Text.literal("Pokémon"));
+        pkField.setMaxLength(24);
+        pkField.setDrawsBackground(false);
         refreshSnapshot();
         if (!cfg().tutorialDone && PanelState.tutorialStep < 0) {
             // Primera vez: el tutorial sale directamente (aunque el organizador estuviera oculto).
             PanelState.tutorialStep = 0;
             if (cfg().hidden) cfg().hidden = false;
+            // Quien instala por primera vez ve el tutorial, no las novedades
+            cfg().seenNews = com.diosesmon.organizerpc.update.Updater.currentVersion();
         }
         if (AfkTracker.isAfk()) PanelState.status("Estás AFK. Pulsa el botón AFK para volver.", Ui.GOLD);
         else if (com.diosesmon.organizerpc.update.Updater.state() == com.diosesmon.organizerpc.update.Updater.State.AVAILABLE
@@ -206,8 +217,15 @@ public final class OrganizerPanel {
 
     void refreshSnapshot() {
         try {
+            long t0 = System.nanoTime();
             snapshot = PcReader.read(pc());
+            OrganizerPCClient.lento("leer la PC", t0);
+            t0 = System.nanoTime();
             com.diosesmon.organizerpc.cobblemon.BreederExport.autoSync(pc());
+            OrganizerPCClient.lento("breeders.txt", t0);
+            t0 = System.nanoTime();
+            com.diosesmon.organizerpc.cobblemon.CrianzaMod.onPc(pc());
+            OrganizerPCClient.lento("crianza con la PC", t0);
         } catch (Exception e) {
             snapshot = null;
             PanelState.status(e.getMessage(), Ui.BAD);
@@ -238,7 +256,11 @@ public final class OrganizerPanel {
     void tick() {
         if (PanelState.statusTicks > 0 && --PanelState.statusTicks == 0) PanelState.status = "";
         if (++ticks % 10 != 0) return;
-        if (com.diosesmon.organizerpc.cobblemon.BreederExport.consumeDirty()) com.diosesmon.organizerpc.cobblemon.BreederExport.autoSync(pc());
+        if (com.diosesmon.organizerpc.cobblemon.BreederExport.consumeDirty()) {
+            com.diosesmon.organizerpc.cobblemon.BreederExport.autoSync(pc());
+            com.diosesmon.organizerpc.cobblemon.CrianzaMod.markDirty();
+            com.diosesmon.organizerpc.cobblemon.CrianzaMod.onPc(pc());
+        }
         long sig = computeSignature();
         if (sig == signature) return;
         signature = sig;
@@ -397,14 +419,25 @@ public final class OrganizerPanel {
                 chipGap = 1;
             }
         }
+        // Ancho elegido en Mover paneles: las cajas bajan a más filas si no caben
+        int topW = cfg().topWidth;
+        if (topW > 0) {
+            tbW = Math.max(Math.min(TOP_MIN_W, w - 4), Math.min(w - 4, topW));
+            stripRows = naturalRows();
+            chipGap = 2;
+        }
         tbX = Math.max(2, Math.min(w - tbW - 2, pcLeft + pcW / 2 - tbW / 2));
-        // Botones de la izquierda (bloquear, captura, ocultar, IVs, grupo huevo) en tantas filas como la barra.
-        int btnRows = Math.min(stripRows, MODE_BUTTONS);
-        modeCols = (MODE_BUTTONS + btnRows - 1) / btnRows;
-        perRow = (n + stripRows - 1) / stripRows;
-        stripX0 = tbX + 5 + modeCols * 18 + 4;
-        int stripW = tbX + tbW - 5 - stripX0;
-        chipW = Math.max(8, Math.min(22, (stripW - (perRow - 1) * chipGap) / perRow));
+        while (true) {
+            // Botones de la izquierda (bloquear, captura, ocultar, IVs, grupo huevo) en tantas filas como la barra.
+            int btnRows = Math.min(stripRows, MODE_BUTTONS);
+            modeCols = (MODE_BUTTONS + btnRows - 1) / btnRows;
+            perRow = (n + stripRows - 1) / stripRows;
+            stripX0 = tbX + 5 + modeCols * 18 + 4;
+            int stripW = tbX + tbW - 5 - stripX0;
+            chipW = Math.max(8, Math.min(22, (stripW - (perRow - 1) * chipGap) / perRow));
+            if (topW <= 0 || chipW >= 12 || stripRows >= 6) break;
+            stripRows++;
+        }
         tbH = topBarHeight(stripRows);
         tbY = Math.max(1, pcTop - tbH - 3);
         stripY = tbY + 28;
@@ -435,6 +468,15 @@ public final class OrganizerPanel {
             mvY = h - mvH - 2;
         }
 
+        // Paneles movidos con Mover paneles (siempre dentro de la pantalla)
+        int[] ot = PanelEditor.offset(PanelEditor.TOP);
+        if (ot[0] != 0 || ot[1] != 0) {
+            tbX = Math.max(0, Math.min(w - tbW, tbX + ot[0]));
+            tbY = Math.max(0, Math.min(h - tbH, tbY + ot[1]));
+            stripX0 = tbX + 5 + modeCols * 18 + 4;
+            stripY = tbY + 28;
+        }
+
         if (PanelState.dragging != null) {
             long win = MinecraftClient.getInstance().getWindow().getHandle();
             if (GLFW.glfwGetMouseButton(win, GLFW.GLFW_MOUSE_BUTTON_LEFT) != GLFW.GLFW_PRESS) PanelState.dragging = null;
@@ -462,6 +504,27 @@ public final class OrganizerPanel {
 
     boolean settingsVisible() {
         return PanelState.settingsOpen && !MoveExecutor.isRunning();
+    }
+
+    boolean plannerVisible() {
+        // Se esconde mientras eliges cajas de crianza, ves la vista previa o se mueven Pokémon, y vuelve al terminar
+        return PanelState.plannerOpen && !PanelState.settingsOpen && !MoveExecutor.isRunning() && PanelState.preview == null
+                && PanelState.confirm == null && PanelState.stripMode != PanelState.StripMode.BREED;
+    }
+
+    /** Rueda sobre una lista con scroll dibujada este frame. */
+    boolean scrollList(double mx, double my, double amount) {
+        for (Map.Entry<String, int[]> e : listRegions.entrySet()) {
+            int[] r = e.getValue();
+            if (mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3]) {
+                String key = e.getKey();
+                int max = PanelState.scrollMax.getOrDefault(key, 0);
+                int s = PanelState.scroll.getOrDefault(key, 0) + (int) (-amount * 14);
+                PanelState.scroll.put(key, Math.max(0, Math.min(max, s)));
+                return true;
+            }
+        }
+        return false;
     }
 
     boolean arrangeVisible() {
@@ -522,7 +585,7 @@ public final class OrganizerPanel {
     }
 
     TextFieldWidget[] allFields() {
-        return new TextFieldWidget[]{nameField, speciesField, searchField, hexBaseField, hexAccentField};
+        return new TextFieldWidget[]{nameField, speciesField, searchField, hexBaseField, hexAccentField, pkField};
     }
 
     /** Pierde el foco el campo que ya no se ve (así las teclas vuelven a la PC). */
@@ -532,6 +595,14 @@ public final class OrganizerPanel {
         if (speciesField.isFocused() && (hidden || !nameFieldVisible() || !SidePanel.speciesFieldShown)) unfocusFields();
         if (searchField.isFocused() && (hidden || !searchShown || PanelState.settingsOpen)) unfocusFields();
         if ((hexBaseField.isFocused() || hexAccentField.isFocused()) && !hexFieldsVisible()) unfocusFields();
+        if (pkField.isFocused() && (hidden || !PanelState.plannerOpen || !pkShown)) unfocusFields();
+    }
+
+    /** Da el foco a un campo sin click (por ejemplo al pulsar Cambiar). */
+    void focusField(TextFieldWidget f) {
+        unfocusFields();
+        gui.setFocused(f);
+        f.setFocused(true);
     }
 
     /** Da el foco a un campo de texto si el ratón está encima. */
@@ -582,8 +653,11 @@ public final class OrganizerPanel {
         ctx.getMatrices().push();
         ctx.getMatrices().translate(0, 0, 500);
         pushScale(ctx);
-        boolean modal = settingsVisible();
-        Ui ui = new Ui(Ui.Mode.DRAW, ctx, modal ? -9999 : mx, modal ? -9999 : my);
+        boolean modal = settingsVisible(), planner = plannerVisible(), editor = PanelEditor.active;
+        if (editor) PanelEditor.update(this, mx, my);
+        boolean news = NewsTour.showing();
+        boolean blind = modal || planner || editor || news;
+        Ui ui = new Ui(Ui.Mode.DRAW, ctx, blind ? -9999 : mx, blind ? -9999 : my);
         searchShown = false;
         TopBar.layout(this, ui);
         if (searchShown) {
@@ -629,12 +703,31 @@ public final class OrganizerPanel {
             ui = new Ui(Ui.Mode.DRAW, ctx, mx, my);
             SettingsWindow.layout(this, ui);
             renderHexFields(ctx, mx, my, delta);
+        } else if (planner) {
+            clearDepth();
+            ui = new Ui(Ui.Mode.DRAW, ctx, mx, my);
+            pkShown = false;
+            PlannerWindow.layout(this, ui);
+            if (pkShown) {
+                pkField.setEditableColor(Ui.TEXT & 0xFFFFFF);
+                pkField.render(ctx, mx, my, delta);
+            }
+        }
+        if (editor && !modal) {
+            clearDepth();
+            ui = new Ui(Ui.Mode.DRAW, ctx, mx, my);
+            PanelEditor.layout(this, ui);
+        }
+        if (news) {
+            clearDepth();
+            ui = new Ui(Ui.Mode.DRAW, ctx, mx, my);
+            NewsTour.layout(this, ui);
         }
         dropHiddenFocus();
         // Tooltips con la escala del organizador (en x3/x4 los de Minecraft salen enormes).
         if (ui.tooltip() != null) Ui.drawTooltip(ctx, ui.tooltip(), mx, my, vw, vh);
         else if (PanelState.preview != null) PreviewOverlay.tooltip(this, ctx, rmx, rmy);
-        else if (PanelState.tutorialStep < 0 && !Guide.active() && !settingsVisible()) EggHover.render(this, ctx, rmx, rmy);
+        else if (PanelState.tutorialStep < 0 && !Guide.active() && !settingsVisible() && !planner && !editor) EggHover.render(this, ctx, rmx, rmy);
         popScale(ctx);
         ctx.getMatrices().pop();
     }
@@ -647,11 +740,27 @@ public final class OrganizerPanel {
     boolean mouseClicked(double rmx, double rmy, int button) {
         computeGeometry();
         double mx = rmx / k, my = rmy / k;
+        if (NewsTour.showing()) {
+            if (button == 0) NewsTour.layout(this, new Ui(Ui.Mode.CLICK, null, (int) mx, (int) my));
+            return true;
+        }
         // Ajustes es una ventana aparte: tapa todo lo demás mientras está abierta.
         if (settingsVisible()) {
             if (button == 0 && !(hexFieldsVisible() && focusFieldAt(mx, my, hexBaseField, hexAccentField))) {
                 unfocusFields();
                 SettingsWindow.layout(this, new Ui(Ui.Mode.CLICK, null, (int) mx, (int) my));
+            }
+            return true;
+        }
+        if (PanelEditor.active) {
+            unfocusFields();
+            if (button == 0) PanelEditor.layout(this, new Ui(Ui.Mode.CLICK, null, (int) mx, (int) my));
+            return true;
+        }
+        if (plannerVisible()) {
+            if (button == 0 && !(pkShown && focusFieldAt(mx, my, pkField))) {
+                unfocusFields();
+                PlannerWindow.layout(this, new Ui(Ui.Mode.CLICK, null, (int) mx, (int) my));
             }
             return true;
         }
@@ -714,6 +823,11 @@ public final class OrganizerPanel {
     boolean mouseScrolled(double rmx, double rmy, double amount) {
         computeGeometry();
         double mx = rmx / k, my = rmy / k;
+        if (PanelEditor.active) return true;
+        if (plannerVisible()) {
+            if (!PlannerWindow.zoomAt(mx, my, amount)) scrollList(mx, my, amount);
+            return true;
+        }
         if (settingsVisible() || Search.inPopup(this, mx, my)) return true;
         if (inTopBar(mx, my)) {
             int b = currentBox() + (amount < 0 ? 1 : -1);
@@ -846,7 +960,7 @@ public final class OrganizerPanel {
     java.util.Map<List<Integer>, List<List<UUID>>> breedGroups() {
         String sel = breedSel();
         java.util.Map<List<Integer>, List<List<UUID>>> out = new java.util.LinkedHashMap<>();
-        for (var cr : com.diosesmon.organizerpc.cobblemon.WikiSync.pairs().crianzas()) {
+        for (var cr : com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().crianzas()) {
             if (!sel.isEmpty() && !cr.id().equals(sel)) continue;
             List<Integer> boxes = breedBoxesOf(cr.id());
             if (boxes.isEmpty()) continue;
@@ -859,14 +973,14 @@ public final class OrganizerPanel {
     String breedSel() {
         String sel = cfg().breedSel == null ? "" : cfg().breedSel;
         if (sel.isEmpty()) return "";
-        for (var c : com.diosesmon.organizerpc.cobblemon.WikiSync.pairs().crianzas()) if (c.id().equals(sel)) return sel;
+        for (var c : com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().crianzas()) if (c.id().equals(sel)) return sel;
         return "";
     }
 
     /** «Mover a las cajas de crianza»: vista previa y confirmación, como el resto. */
     void startBreedMove() {
-        if (com.diosesmon.organizerpc.cobblemon.WikiSync.pairs().isEmpty()) {
-            PanelState.status("La wiki todavía no eligió parejas.", Ui.GOLD);
+        if (com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().isEmpty()) {
+            PanelState.status("Todavía no hay parejas: elígelas en Planificar crianza.", Ui.GOLD);
             return;
         }
         var groups = breedGroups();
@@ -948,6 +1062,10 @@ public final class OrganizerPanel {
     void startArrange() {
         if (PanelState.arrangeBoxes.isEmpty()) {
             PanelState.status("Elige primero las cajas que quieres ordenar.", Ui.GOLD);
+            return;
+        }
+        if (PanelState.arrangeBoxes.stream().allMatch(b -> cfg().breedBox(b) || locked(b))) {
+            PanelState.status("Esas cajas son de crianza o están bloqueadas: ordenar no las toca.", Ui.GOLD);
             return;
         }
         Plan plan = computeArrangePlan();
@@ -1207,6 +1325,10 @@ public final class OrganizerPanel {
             case ARRANGE -> {
                 if (locked(box)) {
                     PanelState.status("La caja " + (box + 1) + " está bloqueada.", Ui.GOLD);
+                    return;
+                }
+                if (cfg().breedBox(box) && !PanelState.arrangeBoxes.contains(box)) {
+                    PanelState.status("La caja " + (box + 1) + " es de crianza: ordenar no la toca. Cámbialo en Planificar crianza, Cajas.", Ui.GOLD);
                     return;
                 }
                 if (!PanelState.arrangeBoxes.remove((Integer) box)) PanelState.arrangeBoxes.add(box);

@@ -69,9 +69,19 @@ final class ArrangeWindow {
             p.listEnd(ui, "arrangeCats", lx, r, iw, lh, cy + 13 - top);
             r += lh + 2;
         }
-        List<Integer> boxes = PanelState.arrangeBoxes;
+        // Las cajas de crianza que entraron con un atajo (Esta caja, Capturas, categoría) no se ordenan: se dice cuáles
+        List<Integer> boxes = new java.util.ArrayList<>(), cria = new java.util.ArrayList<>();
+        for (int b : PanelState.arrangeBoxes) (p.cfg().breedBox(b) ? cria : boxes).add(b);
         String list = boxes.isEmpty() ? "Ninguna elegida" : "Cajas: " + String.join(", ", boxes.stream().map(b -> String.valueOf(b + 1)).toList());
         r += ui.wrapped(lx, r, iw, list, boxes.isEmpty() ? Ui.GOLD : Ui.TEXT) + 4;
+        if (!cria.isEmpty()) {
+            String t = (cria.size() == 1 ? "La caja " : "Las cajas ") + String.join(", ", cria.stream().map(b -> String.valueOf(b + 1)).toList())
+                    + (cria.size() == 1 ? " es de crianza y no se ordena." : " son de crianza y no se ordenan.");
+            int h = ui.wrapped(lx, r, iw, t, Ui.GOLD);
+            ui.tooltip(lx, r, iw, h, "§eCajas de crianza", "§7Ahí van las parejas de tus crianzas,", "§7por eso ordenar no las toca.", "",
+                    "§7Para quitarlas: §fPlanificar crianza§7, §fCajas§7.");
+            r += h + 4;
+        }
 
         r += SidePanel.header(ui, lx, r, iw, Icons.IVS, "¿Cómo?");
         SortMode[] sel = {PanelState.arrangeMode, PanelState.arrangeMode2};

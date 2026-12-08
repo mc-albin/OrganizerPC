@@ -26,7 +26,9 @@ public final class PcScreenHook {
     }
 
     public static void attach(PCGUI gui) {
+        long t0 = System.nanoTime();
         OrganizerPanel panel = new OrganizerPanel(gui);
+        OrganizerPCClient.lento("abrir la PC", t0);
         current = panel;
 
         ScreenEvents.afterRender(gui).register((screen, ctx, mx, my, delta) -> {
@@ -108,11 +110,23 @@ public final class PcScreenHook {
                 }
                 return false;
             }
+            if (NewsTour.showing() && key == GLFW.GLFW_KEY_ESCAPE) {
+                NewsTour.finish();
+                return false;
+            }
             if (PanelState.settingsOpen && key == GLFW.GLFW_KEY_ESCAPE) {
                 SettingsWindow.close();
                 return false;
             }
-            if (!PanelState.settingsOpen && Pairs.keyPressed(panel, key, scancode)) return false;
+            if (PanelEditor.active && key == GLFW.GLFW_KEY_ESCAPE) {
+                PanelEditor.close();
+                return false;
+            }
+            if (panel.plannerVisible() && key == GLFW.GLFW_KEY_ESCAPE) {
+                PlannerWindow.close(panel);
+                return false;
+            }
+            if (!PanelState.settingsOpen && !panel.plannerVisible() && Pairs.keyPressed(panel, key, scancode)) return false;
             if (PanelState.pairMode && key == GLFW.GLFW_KEY_ESCAPE) {
                 PanelState.pairMode = false;
                 return false;
@@ -137,6 +151,11 @@ public final class PcScreenHook {
 
         ScreenEvents.remove(gui).register(screen -> {
             if (current == panel) current = null;
+            if (PanelEditor.active) PanelEditor.close();
+            if (PanelState.plannerOpen) {
+                PanelState.plannerOpen = false;
+                com.diosesmon.organizerpc.cobblemon.CrianzaMod.save();
+            }
             if (PanelState.editing != null) panel.finishEditing();
             PanelState.dragging = null;
             OrganizerPCClient.saveConfig();

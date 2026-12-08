@@ -1,0 +1,323 @@
+package com.diosesmon.organizerpc.gui;
+
+import com.cobblemon.mod.common.client.CobblemonClient;
+import com.cobblemon.mod.common.client.gui.pc.PCGUI;
+import com.cobblemon.mod.common.pokemon.Pokemon;
+import com.diosesmon.organizerpc.OrganizerPCClient;
+import com.diosesmon.organizerpc.cobblemon.CrianzaMod;
+import com.diosesmon.organizerpc.crianza.CriaCfg;
+import com.diosesmon.organizerpc.crianza.Crianzas;
+import com.diosesmon.organizerpc.crianza.PlanCria;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.screen.GameMenuScreen;
+import net.minecraft.client.gui.screen.Screen;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Pasos a seguir, mientras juegas: solo las parejas que llevas en el equipo, de cualquier crianza; sin ninguna,
+ * no sale nada. Cada pareja dice qué brazal lleva cada Pokémon, el sexo que debe salir y los IV de la cría.
+ * También sale encima de otras pantallas, como la guardería. No sale dentro de la PC.
+ * Sitio y tamaño: Ajustes, General, Mover paneles.
+ */
+public final class StepsHud {
+    static final int W = 200;
+    private static final int HEAD = 16, CARD = 30, NOTE = 9, GAP = 3;
+
+    private static Datos cache;
+    private static long cacheAt;
+
+    private StepsHud() {
+    }
+
+    /** Lo que se enseña de una pareja. */
+    private record Par(Crianzas.Activa a, List<String> notas) {
+    }
+
+    private record Grupo(PlanCria pl, CriaCfg c, int hechos, int total, List<Par> pares) {
+    }
+
+    private record Datos(Crianzas z, List<Grupo> grupos) {
+    }
+
+    private static Set<String> party() {
+        Set<String> s = new HashSet<>();
+        try {
+            for (Pokemon p : CobblemonClient.INSTANCE.getStorage().getParty().getSlots()) if (p != null) s.add(p.getUuid().toString());
+        } catch (Throwable ignored) {
+        }
+        return s;
+    }
+
+    private static boolean enEquipo(PlanCria pl, PlanCria.Nodo c, Set<String> eq) {
+        for (int h : c.hijos) {
+            String u = pl.asig.get(h);
+            if (u != null && eq.contains(u)) return true;
+        }
+        return false;
+    }
+
+    private static List<String> notas(Crianzas z, PlanCria pl, Crianzas.Activa a) {
+        List<String> notas = new ArrayList<>();
+        if (a.st().equals("shiny")) notas.add("Salió shiny: decide en Planificar crianza");
+        if (a.st().equals("evolucionar")) notas.add("Evoluciona la cría antes de criar");
+        if (pl.malSexo.contains(a.c().id)) notas.add("La que nació no es del sexo pedido: cría otra");
+        if (pl.malCria.containsKey(a.c().id)) notas.add(pl.malCria.get(a.c().id));
+        for (int i = 0; i < 2; i++) {
+            String u = pl.asig.get(a.c().hijos.get(i));
+            if (u != null && pl.cambio.contains(u)) {
+                PlanCria.Info inf = pl.info.get(u);
+                notas.add("Ponle " + (z.generoDe(pl, u, i, a.c()) == 'M' ? "macho" : "hembra") + " a " + (inf == null ? "?" : inf.n));
+            }
+        }
+        return notas;
+    }
+
+    /** todas: para la vista previa de Mover paneles (sin mirar el equipo, como mucho 2). */
+    private static Datos datos(boolean todas) {
+        if (!CrianzaMod.pcKnown()) return null;
+        Crianzas z = CrianzaMod.cz();
+        Set<String> eq = todas ? Set.of() : party();
+        List<Grupo> grupos = new ArrayList<>();
+        int n = 0, max = todas ? 2 : 6;
+        for (PlanCria pl : z.planesVigentes()) {
+            if (pl.fin != null) continue;
+            int h = 0, t = 0;
+            for (PlanCria.Nodo c : z.crucesPlan(pl)) {
+                t++;
+                if (pl.hecho.contains(c.id)) h++;
+            }
+            Map<Integer, Integer> num = z.numerosPlan(pl);
+            List<Crianzas.Activa> act = new ArrayList<>();
+            for (PlanCria.Nodo c : z.crucesPlan(pl)) if (pl.shiny.containsKey(c.id)) act.add(new Crianzas.Activa(c, "shiny", num.getOrDefault(c.id, 0)));
+            act.addAll(z.parejasActivas(pl));
+            List<Par> pares = new ArrayList<>();
+            for (Crianzas.Activa a : act) {
+                // Las que ya están criando no se enseñan
+                if (a.st().equals("criando") || n >= max) continue;
+                if (!todas && !enEquipo(pl, a.c(), eq)) continue;
+                pares.add(new Par(a, notas(z, pl, a)));
+                n++;
+            }
+            if (!pares.isEmpty()) grupos.add(new Grupo(pl, z.cfg(pl.id), h, t, pares));
+        }
+        return grupos.isEmpty() ? null : new Datos(z, grupos);
+    }
+
+    private static int alto(Datos d) {
+        if (d == null) return 0;
+        int h = 2;
+        for (Grupo g : d.grupos()) {
+            h += HEAD + 2;
+            for (Par p : g.pares()) h += CARD + p.notas().size() * NOTE + GAP;
+        }
+        return h + 1;
+    }
+
+    static float scale() {
+        float s = OrganizerPCClient.config().stepsScale;
+        return s < 0.5F || s > 2F ? 1F : s;
+    }
+
+    /** Dónde va en una pantalla de vw x vh, con ancho w y alto h ya escalados. */
+    private static int[] rect(int vw, int vh, int w, int h) {
+        var cfg = OrganizerPCClient.config();
+        int x = cfg.stepsX >= 0 ? Math.round(cfg.stepsX * vw) : vw - w - 4;
+        int y = cfg.stepsY >= 0 ? Math.round(cfg.stepsY * vh) : vh / 4;
+        x = Math.max(0, Math.min(vw - w, x));
+        y = Math.max(0, Math.min(vh - Math.max(h, 12), y));
+        return new int[]{x, y, w, h};
+    }
+
+    // ------------------------------------------------------------------ Mover paneles
+
+    /** Rectángulo en la PC (coordenadas virtuales del organizador) con el mismo tamaño que tendrá en el juego. */
+    static int[] editorRect(OrganizerPanel p) {
+        float f = scale() / p.k;
+        Datos d = datos(true);
+        int h = d == null ? 60 : alto(d);
+        return rect(p.vw, p.vh, Math.round(W * f), Math.round(h * f));
+    }
+
+    /** Vista previa en Mover paneles: tus parejas de verdad o una ficha de ejemplo. */
+    static void drawEditor(Ui ui, OrganizerPanel p) {
+        Datos d = datos(true);
+        int[] r = editorRect(p);
+        float f = scale() / p.k;
+        var m = ui.ctx.getMatrices();
+        m.push();
+        m.translate(r[0], r[1], 0);
+        m.scale(f, f, 1F);
+        try {
+            if (d != null) drawAt(ui, d, 0, 0);
+            else {
+                ui.panel(0, 0, W, 60);
+                ui.text(6, 6, "Pasos a seguir", Ui.TEXT);
+                ui.wrapped(6, 20, W - 12, "Aquí salen las parejas que llevas en el equipo mientras juegas.", Ui.TEXT_DIM);
+            }
+        } finally {
+            m.pop();
+        }
+    }
+
+    // ------------------------------------------------------------------ dibujo
+
+    private static void drawAt(Ui ui, Datos d, int x, int y) {
+        int h = alto(d);
+        Crianzas z = d.z();
+        ui.panel(x, y, W, h);
+        int ry = y + 2;
+        for (Grupo g : d.grupos()) {
+            PlanCria pl = g.pl();
+            int col = PlannerWindow.parse(pl.color);
+            ui.round(x + 2, ry, W - 4, HEAD, Ui.mix(Ui.SECTION, col, 0.18F));
+            ui.rect(x + 2, ry + 2, 2, HEAD - 4, col);
+            Sprites.pokemon(ui, g.c() == null ? pl.dex : g.c().spId, x + 6, ry + 1, 14);
+            ui.fit(x + 22, ry + 4, W - 90, pl.nombre, Ui.TEXT, false);
+            ui.textRight(x + W - 6, ry + 4, g.hechos() + " de " + g.total() + " pasos", Ui.TEXT_DIM);
+            ry += HEAD + 2;
+            Map<Integer, Integer> num = z.numerosPlan(pl);
+            String ini = PlannerWindow.initial(pl);
+            for (Par p : g.pares()) ry = tarjeta(ui, z, pl, p, num, ini, x + 3, ry, W - 6, col);
+        }
+    }
+
+    /** Una pareja: brazal Pokémon 1 + Pokémon 2 brazal; debajo el sexo que debe salir y los IV de la cría. */
+    private static int tarjeta(Ui ui, Crianzas z, PlanCria pl, Par p, Map<Integer, Integer> num, String ini, int x, int y, int w, int col) {
+        Crianzas.Activa a = p.a();
+        int h = CARD + p.notas().size() * NOTE;
+        ui.box(x, y, w, h, Ui.SECTION, Ui.LINE);
+        ui.rect(x + 1, y + 2, 2, h - 4, PlannerWindow.estadoCol(a.st()));
+        int bw = PlannerWindow.badge(ui, x + 5, y + 3, pl, ini + a.n());
+        // Fila 1: los dos padres
+        int ax = x + 8 + bw, area = x + w - 3 - ax, mid = ax + area / 2;
+        ui.textCenter(mid + 1, y + 4, "+", Ui.TEXT_DIM);
+        padre(ui, z, pl, a.c(), 0, num, ax, mid - 5, y + 2, false);
+        padre(ui, z, pl, a.c(), 1, num, mid + 6, x + w - 3, y + 2, true);
+        // Fila 2: el sexo que debe salir y los IV de la cría
+        int ry = y + 17;
+        PlanCria.Nodo pd = pl.nodo(a.c().padre);
+        int cx = x + 8;
+        if (pd == null) {
+            ui.small(cx, ry + 2, "Sale tu Pokémon final", Ui.GOLD);
+            cx += ui.smallWidth("Sale tu Pokémon final") + 4;
+        } else if (z.criaSinSexo(pl, a.c())) {
+            ui.small(cx, ry + 2, "Sale sin sexo", Ui.TEXT_DIM);
+            cx += ui.smallWidth("Sale sin sexo") + 4;
+        } else {
+            boolean m = z.sexoLugarDe(pl, a.c()) == 'M';
+            String t = m ? "♂ Sale macho" : "♀ Sale hembra";
+            ui.text(cx, ry + 1, t, m ? PlannerWindow.MALE : PlannerWindow.FEMALE);
+            cx += ui.width(t) + 5;
+        }
+        PlannerWindow.chips(ui, cx, ry, a.c().set, pl, null);
+        ry += 12;
+        for (String n : p.notas()) {
+            ui.smallFit(x + 8, ry, w - 12, n, Ui.GOLD);
+            ry += NOTE;
+        }
+        return y + h + GAP;
+    }
+
+    /** Un padre en [x1, x2]: a la izquierda brazal, dibujo y nombre; a la derecha al revés. */
+    private static void padre(Ui ui, Crianzas z, PlanCria pl, PlanCria.Nodo c, int idx, Map<Integer, Integer> num, int x1, int x2, int y, boolean der) {
+        String u = pl.asig.get(c.hijos.get(idx));
+        PlanCria.Nodo hijo = pl.nodo(c.hijos.get(idx));
+        char g = u != null ? z.generoDe(pl, u, idx, c) : z.sexoLugarDe(pl, hijo);
+        int br = z.brazalDe(pl, c, idx);
+        PlanCria.Info inf = u == null ? null : pl.info.get(u);
+        String n;
+        int col = Ui.TEXT;
+        if (inf != null) n = inf.n;
+        else if (hijo != null && !hijo.hijos.isEmpty()) {
+            n = "Cría " + PlannerWindow.initial(pl) + num.getOrDefault(hijo.id, 0);
+            col = Ui.TEXT_DIM;
+        } else {
+            n = "Falta";
+            col = Ui.GOLD;
+        }
+        int sexCol = g == 'M' ? PlannerWindow.MALE : g == 'F' ? PlannerWindow.FEMALE : Ui.TEXT_DIM;
+        String sx = g == 'M' ? "♂" : g == 'F' ? "♀" : "○";
+        int fixed = (br >= 0 ? 12 : 0) + (inf != null ? 13 : 0) + 8;
+        int nw = Math.min(ui.width(n), Math.max(10, x2 - x1 - fixed));
+        if (!der) {
+            int px = x1;
+            if (br >= 0) {
+                Sprites.brazal(ui, br, px, y, 11);
+                px += 12;
+            }
+            if (inf != null) {
+                Sprites.pokemon(ui, inf.dex, px, y - 1, 12);
+                px += 13;
+            }
+            ui.fit(px, y + 2, nw, n, col, false);
+            ui.text(px + nw + 1, y + 2, sx, sexCol);
+        } else {
+            int px = x2;
+            if (br >= 0) {
+                px -= 11;
+                Sprites.brazal(ui, br, px, y, 11);
+                px -= 1;
+            }
+            if (inf != null) {
+                px -= 12;
+                Sprites.pokemon(ui, inf.dex, px, y - 1, 12);
+                px -= 1;
+            }
+            ui.fit(px - nw, y + 2, nw, n, col, false);
+            ui.text(px - nw - 8, y + 2, sx, sexCol);
+        }
+    }
+
+    // ------------------------------------------------------------------ en el juego
+
+    private static boolean outsideOn() {
+        var cfg = OrganizerPCClient.config();
+        return cfg.stepsHud && cfg.stepsHudOutside;
+    }
+
+    private static void drawOutside(DrawContext ctx) {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (!outsideOn() || mc.options.hudHidden || mc.player == null) return;
+        try {
+            // Se recalcula 4 veces por segundo, no en cada frame
+            long now = System.currentTimeMillis();
+            if (now - cacheAt > 250) {
+                long t0 = System.nanoTime();
+                cache = datos(false);
+                cacheAt = now;
+                OrganizerPCClient.lento("pasos a seguir", t0);
+            }
+            Datos d = cache;
+            if (d == null) return;
+            Ui.syncTheme();
+            float s = scale();
+            int[] r = rect(ctx.getScaledWindowWidth(), ctx.getScaledWindowHeight(), Math.round(W * s), Math.round(alto(d) * s));
+            var m = ctx.getMatrices();
+            m.push();
+            m.translate(r[0], r[1], 400);
+            m.scale(s, s, 1F);
+            drawAt(new Ui(Ui.Mode.DRAW, ctx, -9999, -9999), d, 0, 0);
+            m.pop();
+        } catch (Exception e) {
+            // Nunca romper el HUD por la crianza
+        }
+    }
+
+    /** En el HUD del juego, sin ninguna pantalla abierta. */
+    public static void renderHud(DrawContext ctx) {
+        if (MinecraftClient.getInstance().currentScreen != null) return;
+        drawOutside(ctx);
+    }
+
+    /** Encima de otras pantallas (la guardería, el chat, el inventario…), menos la PC y el menú de pausa. */
+    public static void renderScreen(Screen s, DrawContext ctx) {
+        if (s instanceof PCGUI || s instanceof GameMenuScreen) return;
+        drawOutside(ctx);
+    }
+}

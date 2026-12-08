@@ -43,6 +43,8 @@ final class PanelState {
     // Ventanas flotantes.
     static boolean moveOpen;
     static boolean settingsOpen;
+    /** Planificar crianza: ventana fija en el centro. */
+    static boolean plannerOpen;
     static boolean arrangeOpen;
     static final Map<Win, int[]> winPos = new HashMap<>();
     static Win dragging;

@@ -30,7 +30,7 @@ final class EggHover {
         if (slot == null) return;
         Pokemon mon = slot.getPokemon();
         if (mon == null) return;
-        var wm = com.diosesmon.organizerpc.cobblemon.WikiSync.pairs().markOf(mon.getUuid());
+        var wm = com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().markOf(mon.getUuid());
         boolean eggs = OrganizerPCClient.config().eggGroupHover;
         if (!eggs && wm == null) return;
         if (!mon.getUuid().equals(cachedUuid)) {
@@ -98,7 +98,7 @@ final class EggHover {
             if (wm.option()) {
                 wiki.add(wm.crianza() + " · opción");
                 if (!wm.brazal().isBlank()) wiki.add("Puede reemplazar el paso " + wm.brazal());
-                wiki.add("Úsalo en la wiki: Parejas → Opciones");
+                wiki.add("Úsalo en Planificar crianza, Parejas");
             } else {
             wiki.add(wm.crianza() + " · " + (wm.pair() > 0 ? wm.label() : "espera una cría"));
             if (wm.partner() != null) wiki.add("Cría con: " + Pairs.name(p, wm.partner()));

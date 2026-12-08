@@ -18,6 +18,8 @@ public final class OrganizerConfig {
     public boolean showIvBadges = true;
     public boolean highlightCategory = true;
     public boolean tutorialDone = false;
+    /** Versión cuyas novedades ya viste (o saltaste). */
+    public String seenNews = "";
     /** Comando que envía el botón AFK (sin la barra). */
     public String afkCommand = "afk";
     /** Organizador oculto (solo queda un botón pequeño en la PC). */
@@ -66,6 +68,20 @@ public final class OrganizerConfig {
     public final java.util.Map<String, List<Integer>> breedBoxesBy = new java.util.LinkedHashMap<>();
     /** Crianza elegida para mover a las cajas («» = todas, a las cajas de crianza generales). */
     public String breedSel = "";
+    /** Seguir con shiny: en eventos shiny, los shinys (y las crías que nacen shiny) sirven para criar. */
+    public boolean breedShiny = false;
+    /** Ventanita «Pasos a seguir» con la pareja que toca. */
+    public boolean stepsHud = true;
+    /** «Pasos a seguir» también fuera de la PC. */
+    public boolean stepsHudOutside = true;
+    /** Paneles movidos a mano (Mover paneles): nombre → {dx, dy} desde su sitio de siempre, en unidades del organizador. */
+    public final java.util.Map<String, int[]> panelOffsets = new java.util.LinkedHashMap<>();
+    /** «Pasos a seguir» fuera de la PC: posición en fracción de la pantalla (x, y); negativo = esquina de siempre. */
+    public float stepsX = -1F, stepsY = -1F;
+    /** Tamaño de Pasos a seguir (1 = normal). */
+    public float stepsScale = 1F;
+    /** Ancho de la barra de arriba elegido en Mover paneles (0 = el de siempre). */
+    public int topWidth = 0;
 
     /** Cajas de una crianza («» = las generales). Se crea vacía la primera vez. */
     public List<Integer> boxesFor(String crianzaId) {
@@ -73,12 +89,20 @@ public final class OrganizerConfig {
         return breedBoxesBy.computeIfAbsent(crianzaId, k -> new ArrayList<>());
     }
 
+    /** ¿Sigue existiendo esa crianza? Las cajas de crianzas borradas ya no se apartan. La pone el cliente. */
+    public static java.util.function.Predicate<String> crianzaViva = id -> true;
+
     /** Bloqueadas más las de crianza: lo que organizar y ordenar no deben tocar. */
     public java.util.Set<Integer> lockedOrBreed() {
         java.util.Set<Integer> s = new TreeSet<>(lockedBoxes);
         s.addAll(breedBoxes);
-        for (List<Integer> l : breedBoxesBy.values()) s.addAll(l);
+        for (var e : breedBoxesBy.entrySet()) if (crianzaViva.test(e.getKey())) s.addAll(e.getValue());
         return s;
+    }
+
+    /** Caja de crianza (no bloqueada): organizar y ordenar no la tocan. */
+    public boolean breedBox(int box) {
+        return !lockedBoxes.contains(box) && lockedOrBreed().contains(box);
     }
 
     /** Pareja a la que pertenece un Pokémon, o null. */

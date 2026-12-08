@@ -143,6 +143,14 @@ public final class Ui {
         return (color & 0x00FFFFFF) | (a << 24);
     }
 
+    public int mx() {
+        return mx;
+    }
+
+    public int my() {
+        return my;
+    }
+
     public boolean drawing() {
         return mode == Mode.DRAW;
     }
@@ -178,6 +186,14 @@ public final class Ui {
             ctx.enableScissor((int) Math.floor(x * s), (int) Math.floor(y * s),
                     (int) Math.ceil((x + w) * s), (int) Math.ceil((y + h) * s));
         }
+    }
+
+    /** Zona visible sin recorte de pantalla (para dibujar dentro de otra escala). */
+    public void limit(int x, int y, int w, int h) {
+        clipX1 = x;
+        clipY1 = y;
+        clipX2 = x + w;
+        clipY2 = y + h;
     }
 
     public void endClip() {

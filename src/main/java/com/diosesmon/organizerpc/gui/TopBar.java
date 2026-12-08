@@ -61,17 +61,19 @@ final class TopBar {
         String id = PanelState.breedPick;
         String name = null;
         int col = Ui.THEME;
-        for (var cr : com.diosesmon.organizerpc.cobblemon.WikiSync.pairs().crianzas()) if (cr.id().equals(id)) { name = cr.name(); col = cr.color(); }
+        for (var cr : com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().crianzas()) if (cr.id().equals(id)) { name = cr.name(); col = cr.color(); }
         ui.round(x, y + 5, 8, 8, col);
         int n = p.cfg().boxesFor(id).size();
         String t = (name == null ? "Toca las cajas generales de crianza" : "Toca las cajas de " + name + "") + " · " + n + (n == 1 ? " caja" : " cajas");
         ui.textTrim(x + 13, y + 5, w - 80, t, Ui.TEXT);
         if (ui.button(x + w - 60, y, 60, H, "Listo", Ui.Style.PRIMARY)) {
             PanelState.stripMode = PanelState.StripMode.NAVIGATE;
-            PanelState.settingsOpen = true;
-            PanelState.breedOnly = true;
+            if (!PanelState.plannerOpen) {
+                PanelState.settingsOpen = true;
+                PanelState.breedOnly = true;
+            }
         }
-        ui.tooltip(x + w - 60, y, 60, H, "Guardar y volver a la ventana Crianza.");
+        ui.tooltip(x + w - 60, y, 60, H, "Guardar y volver a Planificar crianza.");
     }
 
     /** «Rojo: Sí/No»: el borde y el tono rojo de las cajas bloqueadas (No = solo el candado). */
@@ -150,13 +152,13 @@ final class TopBar {
         // Crianza (junto a AFK): qué crianza mover, sus cajas, Ditto, muy raros y el .txt de breeders
         int cbx = x + w - afkW - 3 - breedW;
         p.rBreed = new int[]{cbx, y, breedW, H};
-        boolean bOn = PanelState.settingsOpen && PanelState.breedOnly;
+        boolean bOn = PanelState.plannerOpen || (PanelState.settingsOpen && PanelState.breedOnly);
         if (ui.button(cbx, y, breedW, H, "", Icons.PAIR, bOn ? Ui.Style.SELECTED : Ui.Style.NORMAL)) {
-            PanelState.settingsOpen = true;
-            PanelState.breedOnly = true;
+            if (PanelState.plannerOpen) PlannerWindow.close(p);
+            else PlannerWindow.open();
         }
-        if (!com.diosesmon.organizerpc.cobblemon.WikiSync.pairs().isEmpty()) ui.round(cbx + breedW - 6, y + 2, 4, 4, Ui.PINK);
-        ui.tooltip(cbx, y, breedW, H, "Crianza", "Mover cada crianza a sus cajas, Ditto, muy raros", "y los breeders para la wiki.");
+        if (!com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().isEmpty()) ui.round(cbx + breedW - 6, y + 2, 4, 4, Ui.PINK);
+        ui.tooltip(cbx, y, breedW, H, "Planificar crianza", "Elige tu Pokémon y tus IV y el mod", "arma las parejas con tu PC.");
 
         // AFK: siempre dice «AFK»; amarillo = estás AFK, apagado = no lo estás.
         int ax = x + w - afkW;
@@ -376,7 +378,7 @@ final class TopBar {
             boolean breedMine = false;
             if (PanelState.stripMode == PanelState.StripMode.BREED) {
                 int bc = Ui.THEME;
-                for (var cr : com.diosesmon.organizerpc.cobblemon.WikiSync.pairs().crianzas()) if (cr.id().equals(PanelState.breedPick)) bc = cr.color();
+                for (var cr : com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().crianzas()) if (cr.id().equals(PanelState.breedPick)) bc = cr.color();
                 breedMine = p.cfg().boxesFor(PanelState.breedPick).contains(b);
                 if (breedMine) {
                     fill = Ui.alpha(bc, 0xB0);
@@ -385,6 +387,8 @@ final class TopBar {
                     fill = Ui.alpha(Ui.PINK, 0x20);   // de otra crianza
                 }
             }
+            boolean breedHere = arranging && !locked && p.cfg().breedBox(b);
+            if (breedHere) fill = Ui.alpha(Ui.PINK, 0x30);   // de crianza: ordenar no la toca
             if (locked && p.cfg().lockTint) {
                 fill = 0xFF3A181D;
                 stripe = 0;
@@ -446,7 +450,7 @@ final class TopBar {
                 case NAVIGATE -> "Click: ver esta caja";
                 case LOCK -> "Click: " + (locked ? "desbloquear" : "bloquear");
                 case CAPTURE -> "Click: " + (capture ? "quitar de captura" : "marcar como captura");
-                case ARRANGE -> "Click: " + (arrangeIdx >= 0 ? "quitar de" : "añadir a") + " las cajas a ordenar";
+                case ARRANGE -> breedHere ? "Caja de crianza: ordenar no la toca" : "Click: " + (arrangeIdx >= 0 ? "quitar de" : "añadir a") + " las cajas a ordenar";
                 case ASSIGN -> editing == null ? "" : "Click: " + (mine ? "quitar de" : "añadir a") + " " + editing.name + "";
                 case BREED -> "Click: " + (breedMine ? "quitar de" : "añadir a") + " las cajas de esta crianza";
             });

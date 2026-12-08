@@ -51,7 +51,7 @@ final class Tutorial {
                     "Resalta en la PC los legendarios (borde dorado con estrella), los shinys (borde arcoíris) y los muy raros (borde morado).",
                     p -> p.rPairs),
             new Step(Icons.PAIR, "Crianza",
-                    "Junto a AFK: elige qué crianza de la wiki mover y a qué cajas (cada una en las suyas), Ditto, muy raros y el .txt de breeders.",
+                    "Junto a AFK: Planificar crianza. Eliges tu Pokémon y tus IV y el mod arma las parejas con tu PC y te dice los pasos.",
                     p -> p.rBreed),
             new Step(Icons.SETTINGS, "Ajustes",
                     "Marcas de IVs, tamaños de la interfaz, tema de colores y cómo se organiza la PC.",

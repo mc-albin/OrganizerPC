@@ -73,10 +73,10 @@ public final class Pairs {
     static void toggle(UUID u, String name) {
         if (PanelState.selectedPair == NO_WIKI) {
             if (cfg().noWiki.remove(u)) {
-                PanelState.status(name + ": la wiki ya puede usarlo.", Ui.TEXT_DIM);
+                PanelState.status(name + ": ya se puede usar para criar.", Ui.TEXT_DIM);
             } else {
                 cfg().noWiki.add(u);
-                PanelState.status(name + ": no se usará en la wiki.", NO_WIKI_COLOR);
+                PanelState.status(name + ": no se usará para criar.", NO_WIKI_COLOR);
             }
             Ui.click();
             OrganizerPCClient.saveConfig();
@@ -133,9 +133,9 @@ public final class Pairs {
                 if (pos != null && pos.box() == box) return bp.color;
             }
         }
-        for (UUID u : com.diosesmon.organizerpc.cobblemon.WikiSync.pairs().orderedMembers()) {
+        for (UUID u : com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().orderedMembers()) {
             Pos pos = p.snapshot.positionOf(u);
-            if (pos != null && pos.box() == box) return com.diosesmon.organizerpc.cobblemon.WikiSync.pairs().markOf(u).color();
+            if (pos != null && pos.box() == box) return com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().markOf(u).color();
         }
         return 0;
     }
@@ -149,7 +149,7 @@ public final class Pairs {
                 if (pos != null && pos.box() == box) out.add("Pareja " + bp.label() + ": " + name(p, u));
             }
         }
-        var wp = com.diosesmon.organizerpc.cobblemon.WikiSync.pairs();
+        var wp = com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs();
         for (UUID u : wp.orderedMembers()) {
             Pos pos = p.snapshot.positionOf(u);
             if (pos == null || pos.box() != box) continue;
@@ -226,7 +226,7 @@ public final class Pairs {
         if (bp != null) {
             badge(ctx, slot.getX(), slot.getY(), bp);
         } else {
-            var wm = com.diosesmon.organizerpc.cobblemon.WikiSync.pairs().markOf(mon.getUuid());
+            var wm = com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().markOf(mon.getUuid());
             // «C1»: crianza y número de pareja (el sexo que hay que ponerle está en el tooltip)
             if (wm != null) badge(ctx, slot.getX(), slot.getY(), wm.label(), wm.color());
             if (wm != null && wm.waiting()) waitBadge(ctx, slot.getX(), slot.getY(), "falta".equals(wm.state()) ? "FALTA" : "ESPERA", wm.color());
@@ -236,7 +236,7 @@ public final class Pairs {
 
     /** Insignias sobre los Pokémon de la caja abierta y del equipo de la PC (coordenadas reales). */
     static void renderSlots(OrganizerPanel p, DrawContext ctx) {
-        if (cfg().pairs.isEmpty() && cfg().noWiki.isEmpty() && com.diosesmon.organizerpc.cobblemon.WikiSync.pairs().isEmpty()) return;
+        if (cfg().pairs.isEmpty() && cfg().noWiki.isEmpty() && com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().isEmpty()) return;
         ctx.getMatrices().push();
         ctx.getMatrices().translate(0, 0, 420);
         for (var slot : p.boxSlots()) marks(ctx, slot);
@@ -282,7 +282,7 @@ public final class Pairs {
             ui.box(cx, y, cw, H, noMode ? Ui.mix(Ui.BTN, NO_WIKI_COLOR, 0.45F) : hov ? Ui.BTN_HOVER : Ui.BTN,
                     noMode ? NO_WIKI_COLOR : hov ? Ui.BORDER_HOVER : Ui.BORDER);
             ui.text(cx + 4, y + 5, nl, noMode ? Ui.TEXT_ON : NO_WIKI_COLOR);
-            ui.tooltip(cx, y, cw, H, "No usar en la wiki", "Click aquí y luego en un Pokémon: la wiki", "de crianza no lo usará como breeder.",
+            ui.tooltip(cx, y, cw, H, "No usar para criar", "Click aquí y luego en un Pokémon:", "el planificador no lo usará como breeder.",
                     "Llevan " + cfg().noWiki.size() + " marcados.");
             if (ui.area(cx, y, cw, H)) PanelState.selectedPair = noMode ? (cfg().pairs.isEmpty() ? 0 : cfg().pairs.get(0).number) : NO_WIKI;
             cx += cw + 6;
