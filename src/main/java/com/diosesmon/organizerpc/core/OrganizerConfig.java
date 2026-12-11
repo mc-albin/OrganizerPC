@@ -34,6 +34,12 @@ public final class OrganizerConfig {
     public boolean compact = true;
     /** Tamaño de los puntos de IVs en cada Pokémon: 0 pequeño, 1 mediano, 2 grande. */
     public int ivMarkSize = 0;
+    /** Tamaño de letra del organizador: 0 Normal, 1 Grande, 2 Muy grande. */
+    public int textSize = 0;
+    /** Tamaño de letra elegido con la barra de Ajustes, Tamaños (1 = normal). 0 = usar textSize de antes. */
+    public float textScale = 0F;
+    /** Número al azar de esta instalación para el contador (no es tu nick ni tu UUID). */
+    public String installId = "";
     /** Orden de las cajas de captura (se aplica con «Capturas» y al mover hacia ellas). */
     public SortMode captureSort = SortMode.NONE;
     public SortMode captureSort2 = SortMode.NONE;
@@ -64,6 +70,8 @@ public final class OrganizerConfig {
     public boolean borderLegend = false, borderShiny = false, borderUltra = false;
     /** Cajas de crianza (hasta 2): ahí van las parejas de la wiki; organizar y ordenar no las tocan. */
     public final List<Integer> breedBoxes = new ArrayList<>();
+    /** Bordes propios con nombre (Equipo 1, Equipo 2…): los Pokémon marcados llevan un borde de su color. */
+    public final List<MarkBorder> markBorders = new ArrayList<>();
     /** Cajas de cada crianza de la wiki (por su id): cada crianza puede ir a sus propias cajas. */
     public final java.util.Map<String, List<Integer>> breedBoxesBy = new java.util.LinkedHashMap<>();
     /** Crianza elegida para mover a las cajas («» = todas, a las cajas de crianza generales). */
@@ -82,6 +90,8 @@ public final class OrganizerConfig {
     public float stepsScale = 1F;
     /** Ancho de la barra de arriba elegido en Mover paneles (0 = el de siempre). */
     public int topWidth = 0;
+    /** Escala propia de la barra de arriba elegida en Mover paneles con el tirador de la esquina (1 = normal). */
+    public float topScale = 1F;
 
     /** Cajas de una crianza («» = las generales). Se crea vacía la primera vez. */
     public List<Integer> boxesFor(String crianzaId) {
@@ -95,9 +105,26 @@ public final class OrganizerConfig {
     /** Bloqueadas más las de crianza: lo que organizar y ordenar no deben tocar. */
     public java.util.Set<Integer> lockedOrBreed() {
         java.util.Set<Integer> s = new TreeSet<>(lockedBoxes);
-        s.addAll(breedBoxes);
+        s.addAll(breedSet());
+        return s;
+    }
+
+    /** Cajas de crianza de las crianzas que siguen vivas. Sin cajas generales: cada crianza elige las suyas. */
+    public java.util.Set<Integer> breedSet() {
+        java.util.Set<Integer> s = new TreeSet<>();
         for (var e : breedBoxesBy.entrySet()) if (crianzaViva.test(e.getKey())) s.addAll(e.getValue());
         return s;
+    }
+
+    /** Crianza dueña de una caja, o null. */
+    public String breedOwner(int box) {
+        for (var e : breedBoxesBy.entrySet()) if (crianzaViva.test(e.getKey()) && e.getValue().contains(box)) return e.getKey();
+        return null;
+    }
+
+    /** Una caja de captura nunca es de crianza: se quita la marca de captura de las cajas de crianza. */
+    public boolean fixCaptureOverlap() {
+        return captureBoxes.removeAll(breedSet());
     }
 
     /** Caja de crianza (no bloqueada): organizar y ordenar no la tocan. */

@@ -22,7 +22,8 @@ import java.util.Set;
 /**
  * Pasos a seguir, mientras juegas: solo las parejas que llevas en el equipo, de cualquier crianza; sin ninguna,
  * no sale nada. Cada pareja dice qué brazal lleva cada Pokémon, el sexo que debe salir y los IV de la cría.
- * También sale encima de otras pantallas, como la guardería. No sale dentro de la PC.
+ * También sale encima de otras pantallas, como la guardería, y dentro de la PC (ahí con todas las parejas que tocan).
+ * Su X la oculta (Ajustes, Tamaños, Pasos a seguir la vuelve a encender).
  * Sitio y tamaño: Ajustes, General, Mover paneles.
  */
 public final class StepsHud {
@@ -31,6 +32,9 @@ public final class StepsHud {
 
     private static Datos cache;
     private static long cacheAt;
+    private static boolean cacheEnPc;
+    /** Dónde se dibujó por última vez (pantalla escalada): x, y, ancho, alto, y la escala. */
+    private static float[] last;
 
     private StepsHud() {
     }
@@ -80,11 +84,17 @@ public final class StepsHud {
 
     /** todas: para la vista previa de Mover paneles (sin mirar el equipo, como mucho 2). */
     private static Datos datos(boolean todas) {
+        return datos(todas, false);
+    }
+
+    /** enPc: dentro de la PC salen todas las parejas que tocan, no solo las del equipo. */
+    private static Datos datos(boolean todas, boolean enPc) {
         if (!CrianzaMod.pcKnown()) return null;
         Crianzas z = CrianzaMod.cz();
         Set<String> eq = todas ? Set.of() : party();
         List<Grupo> grupos = new ArrayList<>();
         int n = 0, max = todas ? 2 : 6;
+        if (enPc) todas = true;
         for (PlanCria pl : z.planesVigentes()) {
             if (pl.fin != null) continue;
             int h = 0, t = 0;
@@ -119,9 +129,24 @@ public final class StepsHud {
         return h + 1;
     }
 
-    static float scale() {
+    /** Con la GUI en x3 o x4 la ficha sale proporcionalmente más pequeña (en x4 ocupaba media pantalla). */
+    static float guiFactor() {
+        try {
+            double g = MinecraftClient.getInstance().getWindow().getScaleFactor();
+            return g <= 2.5 ? 1F : (float) (2.5 / g);
+        } catch (Exception e) {
+            return 1F;
+        }
+    }
+
+    /** Tamaño elegido en Mover paneles (30 % a 160 %). */
+    static float userScale() {
         float s = OrganizerPCClient.config().stepsScale;
-        return s < 0.5F || s > 2F ? 1F : s;
+        return s < 0.3F || s > 2F ? 1F : s;
+    }
+
+    static float scale() {
+        return userScale() * guiFactor();
     }
 
     /** Dónde va en una pantalla de vw x vh, con ancho w y alto h ya escalados. */
@@ -179,7 +204,9 @@ public final class StepsHud {
             ui.rect(x + 2, ry + 2, 2, HEAD - 4, col);
             Sprites.pokemon(ui, g.c() == null ? pl.dex : g.c().spId, x + 6, ry + 1, 14);
             ui.fit(x + 22, ry + 4, W - 90, pl.nombre, Ui.TEXT, false);
-            ui.textRight(x + W - 6, ry + 4, g.hechos() + " de " + g.total() + " pasos", Ui.TEXT_DIM);
+            boolean primero = g == d.grupos().get(0);
+            ui.textRight(x + W - (primero ? 17 : 6), ry + 4, g.hechos() + " de " + g.total() + " pasos", Ui.TEXT_DIM);
+            if (primero) ui.cross(x + W - 12, ry + 5, 6, Ui.TEXT_DIM);
             ry += HEAD + 2;
             Map<Integer, Integer> num = z.numerosPlan(pl);
             String ini = PlannerWindow.initial(pl);
@@ -281,16 +308,18 @@ public final class StepsHud {
         return cfg.stepsHud && cfg.stepsHudOutside;
     }
 
-    private static void drawOutside(DrawContext ctx) {
+    private static void drawOutside(DrawContext ctx, boolean enPc) {
         MinecraftClient mc = MinecraftClient.getInstance();
+        last = null;
         if (!outsideOn() || mc.options.hudHidden || mc.player == null) return;
         try {
             // Se recalcula 4 veces por segundo, no en cada frame
             long now = System.currentTimeMillis();
-            if (now - cacheAt > 250) {
+            if (now - cacheAt > 250 || cacheEnPc != enPc) {
                 long t0 = System.nanoTime();
-                cache = datos(false);
+                cache = datos(false, enPc);
                 cacheAt = now;
+                cacheEnPc = enPc;
                 OrganizerPCClient.lento("pasos a seguir", t0);
             }
             Datos d = cache;
@@ -304,6 +333,7 @@ public final class StepsHud {
             m.scale(s, s, 1F);
             drawAt(new Ui(Ui.Mode.DRAW, ctx, -9999, -9999), d, 0, 0);
             m.pop();
+            last = new float[]{r[0], r[1], r[2], r[3], s};
         } catch (Exception e) {
             // Nunca romper el HUD por la crianza
         }
@@ -312,12 +342,31 @@ public final class StepsHud {
     /** En el HUD del juego, sin ninguna pantalla abierta. */
     public static void renderHud(DrawContext ctx) {
         if (MinecraftClient.getInstance().currentScreen != null) return;
-        drawOutside(ctx);
+        drawOutside(ctx, false);
     }
 
-    /** Encima de otras pantallas (la guardería, el chat, el inventario…), menos la PC y el menú de pausa. */
+    /** Encima de otras pantallas (la guardería, el chat, el inventario, la PC…), menos el menú de pausa. */
     public static void renderScreen(Screen s, DrawContext ctx) {
-        if (s instanceof PCGUI || s instanceof GameMenuScreen) return;
-        drawOutside(ctx);
+        if (s instanceof GameMenuScreen) return;
+        // En la PC, no encima de Mover paneles (ahí ya sale su vista previa)
+        if (s instanceof PCGUI && PanelEditor.active) return;
+        drawOutside(ctx, s instanceof PCGUI);
+    }
+
+    /** Click en una pantalla: la X de la ficha la oculta. Devuelve false si se usó el click. */
+    public static boolean click(double mx, double my) {
+        float[] l = last;
+        if (l == null) return true;
+        float s = l[4];
+        // X arriba a la derecha (en coordenadas de la ficha: W-14..W-3, 2..14)
+        float x1 = l[0] + (W - 14) * s, x2 = l[0] + (W - 3) * s, y1 = l[1] + 2 * s, y2 = l[1] + 15 * s;
+        if (mx < x1 || mx > x2 || my < y1 || my > y2) return true;
+        var cfg = OrganizerPCClient.config();
+        cfg.stepsHud = false;
+        cfg.stepsHudOutside = false;
+        OrganizerPCClient.saveConfig();
+        last = null;
+        Ui.click();
+        return false;
     }
 }

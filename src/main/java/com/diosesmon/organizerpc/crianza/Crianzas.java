@@ -46,6 +46,20 @@ public final class Crianzas {
     /** Todos los Pokémon que existen: equipo y TODAS las cajas, también las bloqueadas. */
     private Set<String> presentes = new HashSet<>();
     private int stockVer;
+    /**
+     * Desde cuándo está cada Pokémon (8 primeros caracteres del UUID → milisegundos), en tu PC o tu equipo.
+     * Una cría solo cuenta si apareció después de que sus padres se fueron a la guardería.
+     */
+    public final Map<String, Long> desde = new HashMap<>();
+    /** false hasta la primera lectura: los que ya tenías cuentan como de siempre (0). */
+    public boolean desdeIniciado;
+    /**
+     * Huevos de la guardería vistos (8 primeros caracteres del UUID del huevo → lo que trae). Solo para confirmar
+     * que una cría es la buena: especie, IVs y sexo forzado. Nunca se muestra.
+     */
+    public final Map<String, Huevo> huevos = new HashMap<>();
+    /** Un huevo visto hace más de esto ya no se usa para confirmar. */
+    static final long HUEVO_MS = 3L * 24 * 3600 * 1000;
     /** Avisa cuando termina una crianza (nombre). */
     public Consumer<String> onTerminada = n -> {
     };
@@ -78,7 +92,45 @@ public final class Crianzas {
         for (Breeder b : stock) porId.put(b.id(), b);
         presentes = new HashSet<>(todos);
         for (Breeder b : stock) presentes.add(b.id());
+        long ahora = desdeIniciado ? System.currentTimeMillis() : 0L;
+        for (String id : presentes) desde.putIfAbsent(corto(id), ahora);
+        desdeIniciado = true;
         stockVer++;
+    }
+
+    /** Huevos que hay ahora en tu equipo o tu PC. Los que nacieron se guardan hasta que su cría se use. */
+    public void verHuevos(Map<String, Huevo> ahora) {
+        long t = System.currentTimeMillis();
+        for (var e : ahora.entrySet()) {
+            Huevo h = e.getValue();
+            if (h == null || h.iv == null || h.iv.length != 6) continue;
+            if (!huevos.containsKey(corto(e.getKey()))) {
+                h.visto = t;
+                huevos.put(corto(e.getKey()), h);
+            }
+        }
+        huevos.values().removeIf(h -> t - h.visto > HUEVO_MS);
+    }
+
+    /**
+     * ¿Cuadra la cría con un huevo de esa familia visto desde que los padres se fueron a la guardería?
+     * Sin huevos vistos de esa familia no se puede confirmar y vale. Con huevos vistos, tiene que salir de uno.
+     */
+    private String huevoDe(PlanCria p, Nodo c, Set<Integer> fam, Breeder x) {
+        long desdeCria;
+        try {
+            desdeCria = Instant.parse(p.criando.get(c.id)).toEpochMilli() - 10L * 60 * 1000;
+        } catch (Exception e) {
+            return "";
+        }
+        boolean hay = false;
+        for (var e : huevos.entrySet()) {
+            Huevo h = e.getValue();
+            if (h.visto < desdeCria || !fam.contains(h.dex)) continue;
+            hay = true;
+            if (h.encaja(x)) return e.getKey();
+        }
+        return hay ? null : "";
     }
 
     public boolean pcActivo() {
@@ -1492,6 +1544,21 @@ public final class Crianzas {
 
     // ------------------------------------------------------------------ parejas del plan
 
+    /** ¿Llegó este Pokémon después de que los padres de ese cruce se fueran a la guardería? */
+    private boolean llegoDespues(PlanCria p, Nodo c, String id) {
+        String t = p.criando.get(c.id);
+        if (t == null) return false;
+        long desdeCria;
+        try {
+            desdeCria = Instant.parse(t).toEpochMilli();
+        } catch (Exception e) {
+            return true;
+        }
+        Long d = desde.get(corto(id));
+        // Misma lectura en que se fueron los padres (el huevo nació con la PC cerrada): cuenta
+        return d != null && d >= desdeCria - 2000;
+    }
+
     public static String corto(String id) {
         return id.length() > 8 ? id.substring(0, 8) : id;
     }
@@ -1727,6 +1794,21 @@ public final class Crianzas {
                 if (c.padre == null) p.fin = null;
                 cambio = true;
             }
+            // Reparación: paso marcado hecho mientras los dos padres siguen en tu PC (tomó un Pokémon que ya tenías)
+            for (Nodo c : cruces) {
+                if (!p.hecho.contains(c.id) || c.hijos.size() < 2) continue;
+                String u = p.asig.get(c.id);
+                String a = p.asig.get(c.hijos.get(0)), b = p.asig.get(c.hijos.get(1));
+                if (u == null || a == null || b == null || !porId.containsKey(a) || !porId.containsKey(b)) continue;
+                Nodo pd = p.nodo(c.padre);
+                if (pd != null && (p.hecho.contains(pd.id) || p.criando.containsKey(pd.id))) continue;
+                todos.remove(u);
+                p.asig.remove(c.id);
+                p.hecho.remove(c.id);
+                p.evo.remove(c.id);
+                if (c.padre == null) p.fin = null;
+                cambio = true;
+            }
             // Reparación: cría tomada con el sexo equivocado
             for (Nodo c : cruces) {
                 if (!p.hecho.contains(c.id)) continue;
@@ -1829,8 +1911,13 @@ public final class Crianzas {
                     if (pasada == 2 && !p.criando.containsKey(c.id)) break;
                     // Una cría sin IV se parece a cualquiera: solo cuenta con los padres ya en la guardería
                     if (c.set.isEmpty() && !p.criando.containsKey(c.id)) break;
+                    // Solo los que llegaron después de que los padres se fueron: nunca uno que ya tenías
+                    if (!p.criando.containsKey(c.id)) break;
                     for (Breeder x : stock()) {
                         if (todos.contains(x.id()) || !fam.contains(x.dex()) || !(hg == 0 || x.g() == hg || x.g() == 'X') || !ivDelPaso(p, c, x)) continue;
+                        if (!llegoDespues(p, c, x.id())) continue;
+                        // Con los datos del huevo: la cría tiene que salir de un huevo de esta familia (especie, IVs, sexo)
+                        if (huevoDe(p, c, fam, x) == null) continue;
                         boolean nuevo = !p.vistos.contains(corto(x.id()));
                         boolean es = (pasada == 0 && nuevo && ivExactos(p, c, x)) || (pasada == 1 && ivExactos(p, c, x)) || (pasada == 2 && nuevo);
                         if (!es) continue;
@@ -1868,7 +1955,7 @@ public final class Crianzas {
                     // Nació con los IV del paso pero del otro sexo: hay que criar otra
                     if (hg != 0 && !p.malSexo.contains(c.id)) {
                         for (Breeder x : stock()) {
-                            if (p.vistos.contains(corto(x.id())) || todos.contains(x.id())) continue;
+                            if (p.vistos.contains(corto(x.id())) || todos.contains(x.id()) || !llegoDespues(p, c, x.id())) continue;
                             if (fam.contains(x.dex()) && !(x.g() == hg || x.g() == 'X') && ivDelPaso(p, c, x)) {
                                 p.malSexo.add(c.id);
                                 cambio = true;
@@ -1880,6 +1967,8 @@ public final class Crianzas {
                 }
                 p.malSexo.remove(c.id);
                 p.malCria.remove(c.id);
+                String usado = huevoDe(p, c, fam, cria);
+                if (usado != null && !usado.isEmpty()) huevos.remove(usado);
                 p.asig.put(c.id, cria.id());
                 p.hecho.add(c.id);
                 p.criando.remove(c.id);
@@ -2206,6 +2295,9 @@ public final class Crianzas {
         c.stock = stock;
         c.porId.putAll(porId);
         c.presentes = new HashSet<>(presentes);
+        c.desde.putAll(desde);
+        c.desdeIniciado = desdeIniciado;
+        c.huevos.putAll(huevos);
         c.stockVer = stockVer;
         return c;
     }

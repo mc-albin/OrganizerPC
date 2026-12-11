@@ -170,19 +170,19 @@ final class MoveWindow {
                     boolean hov = ui.hover(tbx, tby, tw, tht);
                     int free = p.snapshot == null || b >= p.snapshot.boxCount() ? 0 : p.snapshot.freeSlots(b);
                     Category owner = p.ownerOf(b);
-                    int fill = locked ? 0xFF3A181D : sel ? Ui.alpha(Ui.GOLD, 0xA0) : p.capture(b) ? Ui.alpha(Ui.CYAN, 0x40)
+                    int fill = sel ? Ui.alpha(Ui.GOLD, 0xA0) : locked ? 0xFF3A181D : p.capture(b) ? Ui.alpha(Ui.CYAN, 0x40)
                             : owner != null ? Ui.alpha(owner.color, 0x40) : Ui.ITEM;
                     ui.box(tbx, tby, tw, tht, fill, sel ? Ui.GOLD : hov ? Ui.BORDER_HOVER : Ui.LINE);
                     if (locked) {
-                        ui.lock(tbx + (tw - 7) / 2, tby + 2, 0xFFFF7A7A);
+                        ui.lock(tbx + (tw - 7) / 2, tby + 2, sel ? 0xFF14110A : 0xFFFF7A7A);
                     } else {
                         String num = String.valueOf(b + 1);
                         ui.small(tbx + (tw - ui.smallWidth(num)) / 2 + 1, tby + 3, num, sel ? 0xFF14110A : Ui.TEXT);
                     }
                     ui.tooltip(tbx, tby, tw, tht, "Caja " + (b + 1) + (owner != null ? " · " + owner.name : ""),
-                            locked ? "Bloqueada" : free + " huecos libres",
-                            locked ? "" : sel ? "Destino nº " + (idx + 1) + " · click: quitar" : "Click: añadir como destino");
-                    if (ui.area(tbx, tby, tw, tht) && !locked) {
+                            (locked ? "Bloqueada · " : "") + free + " huecos libres",
+                            sel ? "Destino nº " + (idx + 1) + " · click: quitar" : "Click: añadir como destino");
+                    if (ui.area(tbx, tby, tw, tht)) {
                         if (!PanelState.moveBoxes.remove((Integer) b)) PanelState.moveBoxes.add(b);
                     }
                 }

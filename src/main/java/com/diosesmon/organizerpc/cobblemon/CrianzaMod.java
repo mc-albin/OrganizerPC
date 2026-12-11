@@ -63,6 +63,10 @@ public final class CrianzaMod {
         List<CriaCfg> slots = new ArrayList<>();
         String slot = "a";
         Map<String, PlanCria> planes = new LinkedHashMap<>();
+        /** Desde cuándo está cada Pokémon (null en guardados viejos). */
+        Map<String, Long> desde;
+        /** Huevos vistos, solo para confirmar crías (null en guardados viejos). */
+        Map<String, com.diosesmon.organizerpc.crianza.Huevo> huevos;
     }
 
     private static void load() {
@@ -84,6 +88,13 @@ public final class CrianzaMod {
                 cz.slots.add(c);
             }
             cz.slot = s.slot == null ? "a" : s.slot;
+            if (s.desde != null) {
+                cz.desde.putAll(s.desde);
+                cz.desdeIniciado = true;
+            }
+            if (s.huevos != null) s.huevos.forEach((k, v) -> {
+                if (k != null && v != null && v.iv != null && v.iv.length == 6) cz.huevos.put(k, v);
+            });
             if (s.planes != null) for (var e : s.planes.entrySet()) if (e.getValue() != null) {
                 e.getValue().normalize();
                 cz.planes.put(e.getKey(), e.getValue());
@@ -99,6 +110,8 @@ public final class CrianzaMod {
         s.slots = cz.slots;
         s.slot = cz.slot;
         s.planes = cz.planes;
+        s.desde = cz.desde;
+        s.huevos = cz.huevos;
         try {
             Path f = file();
             Files.createDirectories(f.getParent());
@@ -147,6 +160,7 @@ public final class CrianzaMod {
     }
 
     public static synchronized void refresh() {
+        EggLog.check(lastPc);
         Crianzas c = cz();
         List<Breeder> lista = new ArrayList<>();
         Set<String> todos = new HashSet<>();
@@ -167,6 +181,9 @@ public final class CrianzaMod {
         // Sin haber abierto la PC en esta sesión solo se conoce el equipo: no se sigue nada (los padres «desaparecerían»)
         if (lastPc == null) return;
         long t0 = System.nanoTime();
+        int antes = c.huevos.size();
+        c.verHuevos(EggLog.eggs(lastPc));
+        if (c.huevos.size() != antes) dirty = true;
         c.setStock(lista, todos);
         boolean cambio = c.seguirPlanes(OrganizerPCClient.config().breedShiny);
         OrganizerPCClient.lento("seguir las crianzas", t0);

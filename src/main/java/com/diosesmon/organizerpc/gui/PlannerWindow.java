@@ -21,6 +21,7 @@ import java.util.Map;
  * Poco texto: lo explicado va en los tooltips.
  */
 final class PlannerWindow {
+    /** El paso 1 (tipo de crianza) va dentro de Estadísticas: no sale en la lista. */
     static final String[] STEPS = {"Tu Pokémon", "Tipo de crianza", "Estadísticas", "Tu hembra", "Resultado"};
     private static final int ROW = 16;
     /** Pestaña del resultado: 0 Resumen, 1 Parejas, 2 Cadena. */
@@ -29,6 +30,8 @@ final class PlannerWindow {
     static boolean picking;
     /** «Quitar parejas» / «Quitar crianza» pulsado una vez: pide confirmar. */
     private static long armedDel, armedSlot;
+    /** Crianza que pediste borrar con su X: sale «¿Borrar esta crianza?». */
+    private static String borrar;
 
     private PlannerWindow() {
     }
@@ -95,7 +98,7 @@ final class PlannerWindow {
     static boolean stepOK(CriaCfg c, int i) {
         return switch (i) {
             case 0 -> !blocked(c);
-            case 2 -> c.picked().size() == c.n;
+            case 2 -> c.picked().size() >= 2;
             case 3 -> c.spStat >= 0;
             default -> true;
         };
@@ -109,6 +112,8 @@ final class PlannerWindow {
     }
 
     static void goStep(CriaCfg c, int i) {
+        // El tipo de crianza ya va con las estadísticas: adelante salta a Estadísticas, atrás a Tu Pokémon
+        if (i == 1) i = c.step >= 2 ? 0 : 2;
         c.step = Math.max(0, Math.min(STEPS.length - 1, i));
         c.reach = Math.max(c.reach, c.step);
         if (c.step == 4) CrianzaMod.refresh();
@@ -121,7 +126,7 @@ final class PlannerWindow {
             case 2 -> {
                 List<String> l = new ArrayList<>();
                 for (int s : c.picked()) l.add(c.val[s] + " " + Stats.ABR[s]);
-                yield l.isEmpty() ? "Sin elegir" : String.join(" · ", l);
+                yield l.isEmpty() ? "Sin elegir" : (c.rare ? "Raro · " : "") + String.join(" · ", l);
             }
             case 3 -> {
                 if (c.spStat < 0) yield "Elige el IV de tu hembra";
@@ -156,9 +161,53 @@ final class PlannerWindow {
     // ------------------------------------------------------------------ dibujo
 
     static void layout(OrganizerPanel p, Ui ui) {
+        if (borrar != null && cz().cfg(borrar) == null) borrar = null;
+        if (borrar == null) {
+            layoutBody(p, ui);
+            return;
+        }
+        // Con la pregunta abierta, solo ella responde a los clics
+        if (!ui.drawing()) {
+            confirmarBorrar(p, ui);
+            ui.consume();
+            layoutBody(p, ui);
+            return;
+        }
+        layoutBody(p, ui);
+        confirmarBorrar(p, ui);
+    }
+
+    private static void confirmarBorrar(OrganizerPanel p, Ui ui) {
+        Crianzas z = cz();
+        CriaCfg c = z.cfg(borrar);
+        if (c == null) return;
+        int[] r = rect(p);
+        int w = 190, h = 62, x = r[0] + (r[2] - w) / 2, y = r[1] + (r[3] - h) / 2;
+        if (ui.drawing()) ui.rect(r[0], r[1], r[2], r[3], 0x88000000);
+        ui.panel(x, y, w, h);
+        String n = c.spName.isBlank() ? "Nueva" : c.sn();
+        ui.fit(x + 8, y + 7, w - 16, "¿Borrar la crianza de " + n + "?", Ui.TEXT, false);
+        ui.smallFit(x + 8, y + 20, w - 16, "Se van sus parejas, marcas y avance. Tus Pokémon no se tocan.", Ui.TEXT_DIM);
+        int bw = (w - 20) / 2, by = y + h - ROW - 7;
+        if (ui.button(x + 8, by, bw, ROW, "Cancelar", Ui.Style.NORMAL)) borrar = null;
+        if (ui.button(x + w - 8 - bw, by, bw, ROW, "Borrar", Ui.Style.DANGER)) {
+            borrar = null;
+            z.terminar(c);
+            picking = z.cfg().spName.isBlank();
+            CrianzaMod.save();
+            CrianzaMod.refresh();
+        }
+    }
+
+    private static void layoutBody(OrganizerPanel p, Ui ui) {
         Crianzas z = cz();
         CriaCfg c = z.cfg();
         c.normalize();
+        // Guardados de antes: el paso 1 (tipo de crianza) ahora es parte de Estadísticas
+        if (c.step == 1) {
+            c.step = 2;
+            c.reach = Math.max(c.reach, 2);
+        }
         if (ui.drawing()) {
             z.hembraAuto();
             if (z.sincronizarPlan()) CrianzaMod.save();
@@ -188,12 +237,13 @@ final class PlannerWindow {
         // Pasos a la izquierda
         int lx = x + 6, ly = y + 25, lw = 104;
         for (int i = 0; i < STEPS.length; i++) {
-            int ry = ly + i * 30;
+            if (i == 1) continue;
+            int num = i == 0 ? 0 : i - 1, ry = ly + num * 30;
             boolean on = c.step == i, go = canGo(c, i), ok = i < 4 && stepOK(c, i) && i < c.reach;
             if (on) ui.box(lx, ry, lw, 27, Ui.SEL_BG, Ui.SEL_BORDER);
             else if (go && ui.hover(lx, ry, lw, 27)) ui.box(lx, ry, lw, 27, Ui.BTN_HOVER, Ui.BORDER_HOVER);
             ui.round(lx + 3, ry + 4, 12, 12, ok ? Ui.GREEN : on ? Ui.THEME : Ui.LINE);
-            ui.textCenter(lx + 9 + 1, ry + 6, ok ? "✓" : String.valueOf(i + 1), ok || on ? Ui.TEXT_ON : Ui.TEXT_DIM);
+            ui.textCenter(lx + 9 + 1, ry + 6, ok ? "✓" : String.valueOf(num + 1), ok || on ? Ui.TEXT_ON : Ui.TEXT_DIM);
             ui.fit(lx + 19, ry + 3, lw - 22, STEPS[i], go ? Ui.TEXT : Ui.TEXT_DIM, false);
             ui.smallFit(lx + 19, ry + 15, lw - 22, summary(c, i), Ui.TEXT_DIM);
             if (go && !on && ui.area(lx, ry, lw, 27)) {
@@ -207,8 +257,7 @@ final class PlannerWindow {
         if (c.step == 4 && !canGo(c, 4)) c.step = 0;
         switch (c.step) {
             case 0 -> stepPokemon(p, ui, c, cx, cy, cw, ch);
-            case 1 -> stepTipo(ui, c, cx, cy, cw, ch);
-            case 2 -> stepStats(ui, c, cx, cy, cw, ch);
+            case 1, 2 -> stepStats(ui, c, cx, cy, cw, ch);
             case 3 -> stepHembra(ui, c, cx, cy, cw, ch);
             default -> stepResultado(p, ui, c, cx, cy, cw, ch);
         }
@@ -222,16 +271,23 @@ final class PlannerWindow {
         for (int i = 0; i < z.slots.size(); i++) {
             CriaCfg s = z.slots.get(i);
             String n = s.spName.isBlank() ? "Nueva" : s.sn();
-            int cw = Math.min(70, ui.width(n) + 16);
+            int cw = Math.min(79, ui.width(n) + 25);
             if (bx + cw > x + w - 18) break;
             int col = parse(z.colorDe(s));
             boolean on = s.id.equals(z.slot);
             ui.box(bx, y, cw, 13, on ? Ui.mix(Ui.BTN, col, 0.35F) : ui.hover(bx, y, cw, 13) ? Ui.BTN_HOVER : Ui.BTN, on ? col : Ui.BORDER);
             ui.round(bx + 3, y + 4, 5, 5, col);
-            ui.smallFit(bx + 10, y + 3, cw - 12, n, on ? Ui.TEXT_ON : Ui.TEXT_DIM);
+            ui.smallFit(bx + 10, y + 3, cw - 21, n, on ? Ui.TEXT_ON : Ui.TEXT_DIM);
+            // X: borrar esta crianza (pregunta antes)
+            int xx = bx + cw - 10;
+            boolean xh = ui.hover(xx, y + 1, 9, 11);
+            if (xh && ui.drawing()) ui.rect(xx, y + 1, 9, 11, 0x40FF5C5C);
+            ui.cross(xx + 2, y + 3, 5, xh ? Ui.BAD : Ui.TEXT_DIM);
+            if (ui.area(xx, y + 1, 9, 11)) borrar = s.id;
             PlanCria pl = z.planes.get(s.id);
             tip(ui, bx, y, cw, 13, n, pl == null ? "Sin parejas de tu PC." : pl.fin != null ? "§aTerminada." : "Con parejas de tu PC.",
                     "", "Las de más a la izquierda tienen prioridad", "al repartir tus breeders.");
+            tip(ui, xx, y + 1, 9, 11, "Borrar crianza", "Te pregunta antes.");
             if (!on && ui.area(bx, y, cw, 13)) {
                 z.slot = s.id;
                 picking = s.spName.isBlank();
@@ -419,8 +475,12 @@ final class PlannerWindow {
                 picking = false;
                 p.unfocusFields();
                 if (!blocked(c)) {
-                    c.reach = Math.max(c.reach, 1);
-                    goStep(c, 1);
+                    if (c.picked().isEmpty() && !c.rare) {
+                        c.n = Math.max(2, Math.min(6, c.n));
+                        for (int s : statsSugeridas(c.spId, c.n)) c.val[s] = 31;
+                    }
+                    c.reach = Math.max(c.reach, 2);
+                    goStep(c, 2);
                 }
                 CrianzaMod.save();
             }
@@ -452,22 +512,27 @@ final class PlannerWindow {
         return out;
     }
 
-    // ------------------------------------------------------------------ 2. Tipo de crianza
+    // ------------------------------------------------------------------ 2. Tipo de crianza y estadísticas
 
-    private static void stepTipo(Ui ui, CriaCfg c, int x, int y, int w, int h) {
-        ui.text(x, y + 1, "Tipo de crianza", Ui.TEXT);
-        int hw = (w - 4) / 2, ry = y + 13;
+    /** Atajos: nombre, explicación y qué estadísticas pone en 31. */
+    private static final String[][] ATAJOS = {{"f", "Atacante físico", "Todo en 31 menos el Ataque Especial, que no usa."},
+            {"s", "Atacante especial", "Todo en 31 menos el Ataque, que no usa."}, {"a", "Perfecto", "Las seis estadísticas en 31."}};
+
+    /** Tipo de crianza arriba (Normal o Espacio Raro) y las seis estadísticas: el número de IV sale de las que marcas. */
+    private static void stepStats(Ui ui, CriaCfg c, int x, int y, int w, int h) {
+        List<Integer> pk = c.picked();
+        if (pk.size() >= 2) c.n = pk.size();
+        int hw = (w - 4) / 2, ry = y;
         if (ui.button(x, ry, hw, ROW, "Normal", c.rare ? Ui.Style.NORMAL : Ui.Style.SELECTED)) c.rare = false;
         tip(ui, x, ry, hw, ROW, "Normal", "En cada estadística eliges §a31§7, perfecto,", "o §c0§7, el mínimo. El 0 se cría igual que el 31.");
         if (ui.button(x + hw + 4, ry, w - hw - 4, ROW, "Espacio Raro", c.rare ? Ui.Style.SELECTED : Ui.Style.NORMAL)) {
             c.rare = true;
             c.val[Stats.VEL] = 0;
             if (c.atkUsed >= 0) c.val[c.atkUsed == Stats.ATQ ? Stats.ATQE : Stats.ATQ] = 0;
-            c.n = Math.max(c.n, c.picked().size());
         }
-        tip(ui, x + hw + 4, ry, w - hw - 4, ROW, "Espacio Raro", "§bVelocidad§7 y el ataque que no usas van en §c0§7.", "", "Los Pokémon de los mundos de exploración", "suelen salir con IV muy bajos: uno con 0",
+        tip(ui, x + hw + 4, ry, w - hw - 4, ROW, "Espacio Raro", sc(Stats.VEL) + "Velocidad§7 y el ataque que no usas van en §c0§7.", "", "Los Pokémon de los mundos de exploración", "suelen salir con IV muy bajos: uno con 0",
                 "en Velocidad sirve directo como breeder.");
-        ry += 22;
+        ry += ROW + 4;
         if (c.rare) {
             ui.small(x, ry + 5, "Ataque que usas", Ui.TEXT_DIM);
             int bx = x + 80, bw2 = (w - 84) / 2;
@@ -487,48 +552,14 @@ final class PlannerWindow {
                     c.val[Stats.DEF] = 31;
                     c.val[Stats.DEFE] = 31;
                     c.atkUsed = a;
-                    c.n = Math.max(c.n, c.picked().size());
                 }
             }
-            ry += 22;
+            ry += ROW + 4;
         }
-        ui.text(x, ry + 1, "¿Cuántos IV?", Ui.TEXT);
-        ry += 13;
-        int bw = (w - 16) / 5;
-        for (int n = 2; n <= 6; n++) {
-            int bx = x + (n - 2) * (bw + 4);
-            if (ui.button(bx, ry, bw, ROW, n + " IV", c.n == n ? Ui.Style.SELECTED : Ui.Style.NORMAL)) {
-                boolean same = n == c.n && c.picked().size() == c.n;
-                c.n = n;
-                if (!same && !c.rare) {
-                    c.val = new Integer[6];
-                    c.atkUsed = -1;
-                    for (int s : statsSugeridas(c.spId, n)) c.val[s] = 31;
-                }
-                c.reach = Math.max(c.reach, 2);
-                goStep(c, 2);
-            }
-        }
-        ry += 24;
-        ui.wrapped(x, ry, w, c.rare ? "Consejo: busca uno con 0 en Velocidad o en el ataque que no usas y úsalo directo como breeder."
-                : "En cada estadística eliges 31 o 0. Después ajustas cuáles en el paso siguiente.", Ui.TEXT_DIM);
-        nav(ui, c, x, y + h - ROW, w, true);
-    }
-
-    // ------------------------------------------------------------------ 3. Estadísticas
-
-    /** Atajos: nombre, explicación y qué estadísticas pone en 31. */
-    private static final String[][] ATAJOS = {{"f", "Atacante físico", "Todo en 31 menos el Ataque Especial, que no usa."},
-            {"s", "Atacante especial", "Todo en 31 menos el Ataque, que no usa."}, {"a", "Perfecto", "Las seis estadísticas en 31."}};
-
-    private static void stepStats(Ui ui, CriaCfg c, int x, int y, int w, int h) {
-        List<Integer> pk = c.picked();
-        boolean full = pk.size() >= c.n;
-        ui.text(x, y + 1, "Estadísticas", Ui.TEXT);
-        int left = c.n - pk.size();
-        ui.textRight(x + w, y + 1, left > 0 ? "Elige " + left + " más" : left < 0 ? "Sobran " + (-left) : "Listo", left == 0 ? Ui.GREEN : Ui.GOLD);
-        ui.smallFit(x, y + 12, w, "En cada una: Libre si no importa, 31 si la quieres perfecta, 0 si la quieres al mínimo.", Ui.TEXT_DIM);
-        int ry = y + 22;
+        pk = c.picked();
+        ui.smallFit(x, ry + 1, w - 60, "Libre si no importa, 31 perfecta, 0 al mínimo.", Ui.TEXT_DIM);
+        ui.textRight(x + w, ry, pk.size() < 2 ? "Elige al menos 2" : pk.size() + " IV", pk.size() >= 2 ? Ui.GREEN : Ui.GOLD);
+        ry += 11;
         for (int s = 0; s < 6; s++) {
             Integer v = c.val[s];
             int col = statColor(s);
@@ -540,40 +571,41 @@ final class PlannerWindow {
             String[] lab = {"Libre", "31", "0"};
             Integer[] vs = {null, 31, 0};
             for (int k = 0; k < 3; k++) {
-                boolean dis = k > 0 && ((full && v == null) || (k == 1 && solo0));
+                boolean dis = k == 1 && solo0;
                 boolean on = (v == null && vs[k] == null) || (v != null && v.equals(vs[k]));
                 if (ui.button(bx + k * (bw + 2), ry + 1, bw, 14, lab[k], on ? Ui.Style.SELECTED : dis ? Ui.Style.GHOST : Ui.Style.NORMAL) && !dis) c.val[s] = vs[k];
-                if (dis && k > 0) tip(ui, bx + k * (bw + 2), ry + 1, bw, 14, full ? "Ya elegiste " + c.n + " IV" : "En Espacio Raro va en 0",
-                        full ? "Pon otra en §fLibre§7 o sube los IV en el paso anterior." : "Velocidad y el ataque que no usas van en 0.");
+                if (dis) tip(ui, bx + k * (bw + 2), ry + 1, bw, 14, "En Espacio Raro va en 0", "Velocidad y el ataque que no usas van en 0.");
             }
-            ry += 18;
+            ry += 17;
         }
         if (!c.rare) {
-            ry += 4;
+            ry += 3;
             ui.small(x, ry, "Atajos: ponen todo de una vez", Ui.TEXT_DIM);
             ry += 9;
-            int bw = (w - 8) / 3;
-            for (int k = 0; k < 3; k++) {
+            int bw = (w - 8) / 3, bh = Math.min(30, y + h - ROW - 4 - ry);
+            for (int k = 0; k < 3 && bh >= 14; k++) {
                 int[] qs = Especies.QUICK.get(ATAJOS[k][0].charAt(0));
                 if (qs == null) continue;
                 int bx = x + k * (bw + 4);
-                boolean hov = ui.hover(bx, ry, bw, 30);
-                ui.box(bx, ry, bw, 30, hov ? Ui.BTN_HOVER : Ui.BTN, hov ? Ui.BORDER_HOVER : Ui.BORDER);
+                boolean hov = ui.hover(bx, ry, bw, bh);
+                ui.box(bx, ry, bw, bh, hov ? Ui.BTN_HOVER : Ui.BTN, hov ? Ui.BORDER_HOVER : Ui.BORDER);
                 ui.fit(bx + 5, ry + 4, bw - 10, ATAJOS[k][1] + " · " + qs.length + " IV", Ui.TEXT, false);
-                int dx = bx + 5;
-                for (int s = 0; s < 6; s++) {
-                    boolean on = false;
-                    for (int q : qs) if (q == s) on = true;
-                    ui.round(dx, ry + 17, 9, 9, on ? statColor(s) : Ui.alpha(statColor(s), 0x40));
-                    dx += 11;
+                if (bh >= 28) {
+                    int dx = bx + 5;
+                    for (int s = 0; s < 6; s++) {
+                        boolean on = false;
+                        for (int q : qs) if (q == s) on = true;
+                        ui.round(dx, ry + 17, 9, 9, on ? statColor(s) : Ui.alpha(statColor(s), 0x40));
+                        dx += 11;
+                    }
                 }
                 List<String> t = new ArrayList<>();
                 t.add("§e" + ATAJOS[k][1]);
                 t.add("§7" + ATAJOS[k][2]);
                 t.add("");
-                for (int q : qs) t.add(SC[q] + "31 " + Stats.NAME[q]);
-                ui.tooltipLines(bx, ry, bw, 30, t);
-                if (ui.area(bx, ry, bw, 30)) {
+                for (int q : qs) t.add(sc(q) + "31 " + Stats.NAME[q]);
+                ui.tooltipLines(bx, ry, bw, bh, t);
+                if (ui.area(bx, ry, bw, bh)) {
                     c.val = new Integer[6];
                     for (int s : qs) c.val[s] = 31;
                     c.n = qs.length;
@@ -694,7 +726,10 @@ final class PlannerWindow {
     // ------------------------------------------------------------------ 5. Resultado
 
     /** Colores de cada estadística en los tooltips (códigos de Minecraft). */
-    static final String[] SC = {"§a", "§c", "§6", "§d", "§e", "§b"};
+    /** Código de color exacto de cada estadística (el de su chip y su brazal), para tooltips. */
+    static String sc(int s) {
+        return Ui.hex(statColor(s));
+    }
     static final int MALE = 0xFF5AA9FF, FEMALE = 0xFFF783AC;
 
     /** Tooltip con título amarillo y colores con códigos §. */
@@ -707,7 +742,7 @@ final class PlannerWindow {
 
     static String ivTip(PlanCria pl, CriaCfg c, int s) {
         int v = pl != null ? pl.val(s) : c == null || c.val[s] == null ? 31 : c.val[s];
-        return SC[s] + v + " " + Stats.ABR[s] + "§7";
+        return sc(s) + v + " " + Stats.ABR[s] + "§7";
     }
 
     /** Fichas de IV de colores; devuelve el x donde terminan. */
@@ -758,7 +793,7 @@ final class PlannerWindow {
     /** Mover las parejas a sus cajas: el planificador se esconde mientras eliges cajas o ves la vista previa. */
     private static void cajas(OrganizerPanel p, Ui ui, int x, int y, int w) {
         int hh = ui.wrapped(x, y, w, "Lleva las parejas a sus cajas de crianza, una pareja por fila. Mientras eliges cajas o ves la vista previa esta ventana se esconde, y vuelve al terminar.", Ui.TEXT_DIM);
-        SettingsWindow.breedBoxes(p, ui, x, y + hh + 6, w);
+        SettingsWindow.breedBoxes(p, ui, x, y + hh + 6, w, false);
     }
 
     private static void resumen(Ui ui, CriaCfg c, PlanCria pl, int x, int y, int w, int h) {

@@ -39,10 +39,11 @@ final class CreatorBox {
     private static float[] real(OrganizerPanel p) {
         float side = (float) (PX / gs()), gap = (float) (3 / gs());
         float x = (p.rAfk[0] + p.rAfk[2]) * p.k - side;
-        float y = p.tbY * p.k - side - gap;
+        int[] tb = p.topRect();
+        float y = tb[1] * p.k - side - gap;
         if (y < 1) {
-            x = (p.tbX + p.tbW) * p.k + gap;
-            y = p.tbY * p.k;
+            x = (tb[0] + tb[2]) * p.k + gap;
+            y = tb[1] * p.k;
         }
         return new float[]{x, y, side};
     }

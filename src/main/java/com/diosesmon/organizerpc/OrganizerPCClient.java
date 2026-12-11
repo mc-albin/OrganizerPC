@@ -54,12 +54,20 @@ public final class OrganizerPCClient implements ClientModInitializer {
             // Pasos a seguir también encima de otras pantallas (la guardería, el chat…). Fabric borra los eventos de la
             // pantalla cada vez que se reinicia (al volver de la PC a la guardería), así que se registra en cada init.
             ScreenEvents.afterRender(screen).register((s, ctx, mx, my, d) -> com.diosesmon.organizerpc.gui.StepsHud.renderScreen(s, ctx));
+            // La X de Pasos a seguir la oculta
+            net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents.allowMouseClick(screen).register(
+                    (s, mx, my, b) -> b != 0 || com.diosesmon.organizerpc.gui.StepsHud.click(mx, my));
         });
         ClientTickEvents.END_CLIENT_TICK.register(MoveExecutor::tick);
         // Busca actualizaciones otra vez cada 30 minutos mientras juegas
         ClientTickEvents.END_CLIENT_TICK.register(c -> com.diosesmon.organizerpc.update.Updater.tick());
         // Crianza del mod: vigila el equipo (crías que nacen) aunque la PC esté cerrada.
         ClientTickEvents.END_CLIENT_TICK.register(com.diosesmon.organizerpc.cobblemon.CrianzaMod::tick);
+        // Huevos: /hatch N por cada huevo del equipo (solo con permiso de /hatch en el servidor)
+        ClientTickEvents.END_CLIENT_TICK.register(com.diosesmon.organizerpc.cobblemon.Hatch::tick);
+        // Contador anónimo (un número al azar y la versión, una vez por sesión; se apaga en Ajustes)
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.JOIN.register(
+                (h, sender, c) -> com.diosesmon.organizerpc.update.Counter.onJoin());
         com.diosesmon.organizerpc.core.OrganizerConfig.crianzaViva = id -> com.diosesmon.organizerpc.cobblemon.CrianzaMod.cz().cfg(id) != null;
         net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register((ctx, tick) -> com.diosesmon.organizerpc.gui.StepsHud.renderHud(ctx));
         AfkTracker.register();

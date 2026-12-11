@@ -46,6 +46,14 @@ public record PokemonInfo(UUID uuid, String name, String speciesId, int dex, int
                 : Collections.unmodifiableSet(EnumSet.copyOf(eggGroups));
     }
 
+    /** Especie del huevo de la guardería del servidor: no es un Pokémon todavía. */
+    public static final String EGG_SPECIES = "cobblemon:daycare_egg";
+
+    /** Huevo de la guardería (aún no nació). */
+    public boolean isEgg() {
+        return speciesId.contains("daycare_egg");
+    }
+
     public int iv(StatKey stat) {
         return ivs[stat.ordinal()];
     }

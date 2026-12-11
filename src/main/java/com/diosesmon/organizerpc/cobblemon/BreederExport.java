@@ -79,6 +79,8 @@ public final class BreederExport {
         if (p == null) return;
         if (cfg.noWiki.contains(p.getUuid()) || cfg.pairOf(p.getUuid()) != null) return;
         PokemonInfo info = PcReader.info(p);
+        // Un huevo todavía no es un Pokémon: ni breeder ni cría
+        if (info.isEgg()) return;
         // Muy raros (iniciales, fósiles…): con el filtro puesto no son breeders (siguen en la lista para ver crías)
         // Shinys, castrados y tamaños distintos del normal nunca son breeders (van con «S»)
         boolean avg = com.diosesmon.organizerpc.gui.SizeVariation.isAverage(info.scale());

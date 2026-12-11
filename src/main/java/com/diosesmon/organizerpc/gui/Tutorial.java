@@ -16,7 +16,7 @@ final class Tutorial {
                     p -> new int[]{p.sx, p.sy, p.sw, p.sh}),
             new Step(Icons.BOX, "Barra de cajas",
                     "Cada cuadro es una caja de tu PC. Click para ir a ella; la rueda del ratón también sirve. El color es su categoría.",
-                    p -> new int[]{p.tbX + 2, p.stripY - 2, p.tbW - 4, p.stripRows * 18 + 1}),
+                    p -> p.topOut(new int[]{p.tbX + 2, p.stripY - 2, p.tbW - 4, p.stripRows * 18 + 1})),
             new Step(Icons.TAG, "Categorías",
                     "Una categoría dice qué Pokémon van juntos (IVs en 31 o en 0, cuántos 31, grupo huevo) y en qué cajas. Prueba la plantilla 0x31 … 6x31.",
                     p -> new int[]{p.sx, p.sy, p.sw, p.sh}),

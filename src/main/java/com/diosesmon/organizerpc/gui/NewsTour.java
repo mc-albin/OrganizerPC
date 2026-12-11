@@ -16,24 +16,27 @@ final class NewsTour {
     }
 
     private static final List<Step> STEPS = List.of(
-            new Step("breed", "Planificar crianza",
-                    "La planificación de la página ahora vive en el mod. Eliges tu Pokémon y tus IV y arma las parejas con tu PC. "
-                            + "Tiene Resumen, Parejas, Cadena y Cajas."),
-            new Step(null, "Puedes ahorrar cruces",
-                    "Tus Pokémon con más IV ocupan un paso de su tamaño o de uno menos, y la cadena se rearma a su alrededor. "
-                            + "Salen arriba del todo en Parejas."),
-            new Step(null, "La cadena como en la página",
-                    "Tu Pokémon a la derecha y los padres hacia la izquierda, con su brazal y su sexo. Arrástrala y acércala con la rueda."),
+            new Step(null, "Buscar por movimiento",
+                    "Escribe un movimiento en Buscar, como pulso, o mov:pulso dragon. Se marcan los que lo tienen puesto "
+                            + "o guardado en Cambiar Movimientos."),
+            new Step("breed", "Tipo y estadísticas juntos",
+                    "En Planificar crianza el tipo de crianza y las estadísticas son un solo paso. "
+                            + "El número de IV sale de las que marcas. Cada crianza tiene una X para borrarla."),
             new Step(null, "Pasos a seguir",
-                    "Mientras juegas, si llevas en el equipo una pareja que toca, sale una ficha con el brazal de cada uno, "
-                            + "el sexo que debe salir y los IV de la cría. También encima de la guardería."),
-            new Step(null, "Tu hembra sin comprarla",
-                    "Si no tienes una hembra con el IV, la saca de tu macho con un Ditto sin ningún 31, "
-                            + "o de tu hembra sin IV con un macho de campo. Cada Pokémon se usa en una sola crianza."),
-            new Step("settings", "Mover paneles",
-                    "En Ajustes, General. Coloca la barra de arriba y Pasos a seguir donde quieras y cambia su tamaño con el tirador."),
-            new Step(null, "Terminar crianza y colores",
-                    "En Resumen terminas una crianza que ya no quieres y eliges el color con que se marcan sus parejas."),
+                    "Ahora sale también dentro de la PC y puede ser más pequeña. Su X la oculta. "
+                            + "Se vuelve a encender en Ajustes, Tamaños."),
+            new Step("settings", "Tamaño de letra",
+                    "En Ajustes, Tamaños arrastras la barra de la letra y ves debajo cómo queda. Lo que no cabe se encoge para caber."),
+            new Step(null, "Eclosionar con un clic",
+                    "El botón del nido junto a AFK eclosiona todos los huevos de tu equipo con un solo clic."),
+            new Step(null, "Crías más seguras",
+                    "Un Pokémon que ya tenías nunca cuenta como cría. Solo cuenta uno que llegó después de que sus padres "
+                            + "se fueron a la guardería."),
+            new Step(null, "Tus propios bordes",
+                    "En Bordes, Mis bordes creas bordes con nombre, como Equipo 1. Pulsa Marcar y toca tus Pokémon para ponérselo."),
+            new Step("settings", "Cajas de crianza",
+                    "Ninguna caja se elige sola: en Ajustes, Cajas eliges las de cada crianza. En la barra de cajas "
+                            + "llevan una franja del color de su crianza, y una caja de crianza no puede ser de captura."),
             new Step(null, "¡Eso es todo!",
                     "Disfruta lo nuevo. Si algo no te queda claro, pasa el ratón por encima de los botones."));
 

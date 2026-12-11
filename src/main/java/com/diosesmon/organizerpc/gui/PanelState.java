@@ -103,6 +103,8 @@ final class PanelState {
     static boolean bordersOpen;
     /** Crianza cuyas cajas se eligen en la barra de cajas (StripMode.BREED; «» = las generales). */
     static String breedPick = "";
+    /** Las cajas de crianza se eligieron desde Ajustes, Cajas: Listo vuelve ahí. */
+    static boolean breedBackToSettings;
     /** Momento (ms) en que empezó a mover / se abrió la vista previa: evita clics dobles accidentales. */
     static long runStartedAt, previewOpenedAt;
 

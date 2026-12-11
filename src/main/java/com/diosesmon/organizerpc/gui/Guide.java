@@ -61,7 +61,7 @@ final class Guide {
         return switch (s) {
             case 1 -> p.gName;
             case 2 -> section(p, filterKey());
-            case 3 -> new int[]{p.tbX + 2, p.stripY - 2, p.tbW - 4, p.stripRows * 18 + 1};
+            case 3 -> p.topOut(new int[]{p.tbX + 2, p.stripY - 2, p.tbW - 4, p.stripRows * 18 + 1});
             case 4 -> section(p, "sort");
             default -> p.gDone;
         };

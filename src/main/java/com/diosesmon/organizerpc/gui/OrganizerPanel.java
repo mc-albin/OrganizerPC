@@ -51,6 +51,9 @@ public final class OrganizerPanel {
     final TextFieldWidget hexBaseField, hexAccentField;
     /** Buscador de Pokémon del planificador de crianza. */
     final TextFieldWidget pkField;
+    /** Nombre de un borde propio (ventanita Bordes). */
+    final TextFieldWidget borderField;
+    boolean borderShown;
     /** El buscador del planificador se dibujó este frame. */
     boolean pkShown;
 
@@ -89,6 +92,7 @@ public final class OrganizerPanel {
     static final int SW_W = 310, SW_H = 258;
     /** Botones a la izquierda de la barra de cajas: bloquear, captura, ocultar, IVs, huevo, ajustes y tutorial. */
     static final int MODE_BUTTONS = 8;
+    /** Ancho del botón Eclosionar, a la derecha de la barra de cajas (debajo de AFK). */
     static final int AW_W = 210, AW_H = 284;
     /** Rectángulos de botones (para el tutorial): {x, y, w, h}. */
     int[] rOrganize = new int[4], rLock = new int[4], rCapture = new int[4], rHide = new int[4], rMove = new int[4],
@@ -126,6 +130,9 @@ public final class OrganizerPanel {
         this.pkField = new TextFieldWidget(tr, 0, 0, 90, 10, Text.literal("Pokémon"));
         pkField.setMaxLength(24);
         pkField.setDrawsBackground(false);
+        this.borderField = new TextFieldWidget(tr, 0, 0, 90, 10, Text.literal("Borde"));
+        borderField.setMaxLength(20);
+        borderField.setDrawsBackground(false);
         refreshSnapshot();
         if (!cfg().tutorialDone && PanelState.tutorialStep < 0) {
             // Primera vez: el tutorial sale directamente (aunque el organizador estuviera oculto).
@@ -138,8 +145,7 @@ public final class OrganizerPanel {
         else if (com.diosesmon.organizerpc.update.Updater.state() == com.diosesmon.organizerpc.update.Updater.State.AVAILABLE
                 && !PanelState.updateNotified) {
             PanelState.updateNotified = true;
-            PanelState.status("Hay una versión nueva de OrganizerPC (v" + com.diosesmon.organizerpc.update.Updater.latestVersion()
-                    + "). Ajustes → Actualizar.", Ui.GOLD);
+            PanelState.status("Hay una versión nueva: pulsa la flecha junto a la foto del creador.", Ui.GOLD);
         }
     }
 
@@ -226,6 +232,7 @@ public final class OrganizerPanel {
             t0 = System.nanoTime();
             com.diosesmon.organizerpc.cobblemon.CrianzaMod.onPc(pc());
             OrganizerPCClient.lento("crianza con la PC", t0);
+            if (cfg().fixCaptureOverlap()) OrganizerPCClient.saveConfig();   // captura y crianza nunca en la misma caja
         } catch (Exception e) {
             snapshot = null;
             PanelState.status(e.getMessage(), Ui.BAD);
@@ -405,13 +412,13 @@ public final class OrganizerPanel {
         int pcH = (int) Math.ceil(PCGUI.BASE_HEIGHT / k);
 
         int n = Math.max(1, boxCount());
-        tbW = Math.min(w - 4, 440);
+        tbW = Math.min(w - 4, 520);   // más ancha: cajas más grandes
         stripRows = naturalRows();
         chipGap = 2;
         cramped = pcTop - topBarHeight(stripRows) - 3 < 1;
         if (cramped && stripRows > 1) {
             // Sin sitio encima de la PC: barra más ancha con todas las cajas en una fila (tapa menos la PC).
-            int wide = Math.min(w - 4, Math.max(440, pcW));
+            int wide = Math.min(w - 4, Math.max(520, pcW));
             int cw = (wide - 5 - (MODE_BUTTONS * 18 + 4) - 5 - (n - 1)) / n;
             if (cw >= 9) {
                 stripRows = 1;
@@ -535,8 +542,102 @@ public final class OrganizerPanel {
         return false; // «Mover» vive dentro del recuadro derecho
     }
 
+    /** ¿Hay una ventana o panel del organizador encima de ese punto? Ahí no sale la tarjeta del grupo huevo. */
+    boolean coveredAt(double mx, double my) {
+        if (Notice.showing() || NewsTour.showing() || PanelEditor.active || PanelState.confirm != null) return true;
+        if (inTopBar(mx, my) || inSide(mx, my)) return true;
+        if (Borders.inPopup(this, mx, my) || Search.inPopup(this, mx, my) || UpdateBox.in(this, mx, my)) return true;
+        if (searchShown && searchField.isFocused() && Search.inSuggest(this, mx, my)) return true;
+        return arrangeVisible() && inWin(PanelState.Win.ARRANGE, mx, my);
+    }
+
     boolean inTopBar(double mx, double my) {
-        return mx >= tbX && mx < tbX + tbW && my >= tbY && my < tbY + tbH;
+        int[] r = topRect();
+        return mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3];
+    }
+
+    // ------------------------------------------------------------------ escala propia de la barra de arriba
+
+    /** Escala de la barra de arriba (tirador de la esquina en Mover paneles). Crece desde abajo al centro. */
+    float ts() {
+        float t = cfg().topScale;
+        if (!(t > 0)) return 1F;
+        float max = Math.max(1F, (tbY + tbH) / (float) Math.max(1, tbH));
+        return Math.max(0.5F, Math.min(Math.min(2.5F, max), t));
+    }
+
+    float tax() {
+        return tbX + tbW / 2F;
+    }
+
+    float tay() {
+        return tbY + tbH;
+    }
+
+    double topInX(double mx) {
+        return tax() + (mx - tax()) / ts();
+    }
+
+    double topInY(double my) {
+        return tay() + (my - tay()) / ts();
+    }
+
+    /** Rectángulo de la barra (sin escala) a coordenadas del organizador. */
+    int[] topOut(int[] r) {
+        float t = ts();
+        float x0 = tax() + (r[0] - tax()) * t, y0 = tay() + (r[1] - tay()) * t;
+        return new int[]{(int) Math.floor(x0), (int) Math.floor(y0), (int) Math.ceil(r[2] * t), (int) Math.ceil(r[3] * t)};
+    }
+
+    int[] topRect() {
+        return topOut(new int[]{tbX, tbY, tbW, tbH});
+    }
+
+    private final int[][] topRaw = new int[14][], topDone = new int[14][];
+
+    private int[][] topFields() {
+        return new int[][]{rOrganize, rLock, rCapture, rHide, rMove, rAfk, rEgg, rBook, rIvs, rFilter, rSearch, rSettings, rPairs, rBreed};
+    }
+
+    /** Antes de la barra: sus botones vuelven a sus coordenadas propias. */
+    private void topRectsIn() {
+        int[][] f = topFields();
+        for (int i = 0; i < f.length; i++) if (f[i] != null && f[i] == topDone[i] && topRaw[i] != null) System.arraycopy(topRaw[i], 0, f[i], 0, 4);
+    }
+
+    /** Después: los botones quedan en coordenadas del organizador (para ventanitas, tutorial y foto del creador). */
+    private void topRectsOut() {
+        int[][] f = topFields();
+        for (int i = 0; i < f.length; i++) {
+            if (f[i] == null || f[i].length < 4) continue;
+            topRaw[i] = f[i].clone();
+            System.arraycopy(topOut(f[i]), 0, f[i], 0, 4);
+            topDone[i] = f[i];
+        }
+    }
+
+    /** La barra de arriba con su escala: dibujo (ctx) o clic (ctx null). */
+    private void topLayout(DrawContext ctx, Ui outer, int mx, int my, boolean blind) {
+        float t = ts();
+        int lmx = blind ? -9999 : (int) Math.floor(topInX(mx)), lmy = blind ? -9999 : (int) Math.floor(topInY(my));
+        topRectsIn();
+        if (ctx != null) {
+            ctx.getMatrices().push();
+            ctx.getMatrices().translate(tax(), tay(), 0F);
+            ctx.getMatrices().scale(t, t, 1F);
+            ctx.getMatrices().translate(-tax(), -tay(), 0F);
+            Ui tui = new Ui(Ui.Mode.DRAW, ctx, lmx, lmy);
+            TopBar.layout(this, tui);
+            if (searchShown) {
+                searchField.setEditableColor(Ui.TEXT & 0xFFFFFF);
+                searchField.render(ctx, lmx, lmy, delta);
+            }
+            ctx.getMatrices().pop();
+            outer.tooltipFrom(tui);
+        } else {
+            TopBar.layout(this, new Ui(Ui.Mode.CLICK, null, lmx, lmy));
+        }
+        topRectsOut();
     }
 
     boolean inSide(double mx, double my) {
@@ -585,7 +686,7 @@ public final class OrganizerPanel {
     }
 
     TextFieldWidget[] allFields() {
-        return new TextFieldWidget[]{nameField, speciesField, searchField, hexBaseField, hexAccentField, pkField};
+        return new TextFieldWidget[]{nameField, speciesField, searchField, hexBaseField, hexAccentField, pkField, borderField};
     }
 
     /** Pierde el foco el campo que ya no se ve (así las teclas vuelven a la PC). */
@@ -596,6 +697,7 @@ public final class OrganizerPanel {
         if (searchField.isFocused() && (hidden || !searchShown || PanelState.settingsOpen)) unfocusFields();
         if ((hexBaseField.isFocused() || hexAccentField.isFocused()) && !hexFieldsVisible()) unfocusFields();
         if (pkField.isFocused() && (hidden || !PanelState.plannerOpen || !pkShown)) unfocusFields();
+        if (borderField.isFocused() && (hidden || !PanelState.bordersOpen)) unfocusFields();
     }
 
     /** Da el foco a un campo sin click (por ejemplo al pulsar Cambiar). */
@@ -659,11 +761,7 @@ public final class OrganizerPanel {
         boolean blind = modal || planner || editor || news;
         Ui ui = new Ui(Ui.Mode.DRAW, ctx, blind ? -9999 : mx, blind ? -9999 : my);
         searchShown = false;
-        TopBar.layout(this, ui);
-        if (searchShown) {
-            searchField.setEditableColor(Ui.TEXT & 0xFFFFFF);
-            searchField.render(ctx, mx, my, delta);
-        }
+        topLayout(ctx, ui, mx, my, blind);
         SidePanel.layout(this, ui);
         if (nameFieldVisible()) {
             nameField.setEditableColor(Ui.TEXT & 0xFFFFFF);
@@ -673,6 +771,10 @@ public final class OrganizerPanel {
                 speciesField.render(ctx, mx, my, delta);
             }
         }
+        if (searchShown && searchField.isFocused() && !Search.popupOpen) {
+            clearDepth();
+            Search.suggest(this, ui);
+        }
         if (Search.popupOpen && searchShown) {
             clearDepth();
             Search.popup(this, ui);
@@ -680,9 +782,16 @@ public final class OrganizerPanel {
             Search.popupOpen = false;
         }
         CreatorBox.layout(this, ui);
+        clearDepth();
+        UpdateBox.layout(this, ui);
         if (PanelState.bordersOpen && PanelState.preview == null && !busy()) {
             clearDepth();
+            borderShown = false;
             Borders.popup(this, ui);
+            if (borderShown) {
+                borderField.setEditableColor(Ui.TEXT & 0xFFFFFF);
+                borderField.render(ctx, mx, my, delta);
+            }
         } else {
             PanelState.bordersOpen = false;
         }
@@ -723,11 +832,16 @@ public final class OrganizerPanel {
             ui = new Ui(Ui.Mode.DRAW, ctx, mx, my);
             NewsTour.layout(this, ui);
         }
+        if (Notice.showing()) {
+            clearDepth();
+            ui = new Ui(Ui.Mode.DRAW, ctx, mx, my);
+            Notice.layout(this, ui);
+        }
         dropHiddenFocus();
         // Tooltips con la escala del organizador (en x3/x4 los de Minecraft salen enormes).
         if (ui.tooltip() != null) Ui.drawTooltip(ctx, ui.tooltip(), mx, my, vw, vh);
         else if (PanelState.preview != null) PreviewOverlay.tooltip(this, ctx, rmx, rmy);
-        else if (PanelState.tutorialStep < 0 && !Guide.active() && !settingsVisible() && !planner && !editor) EggHover.render(this, ctx, rmx, rmy);
+        else if (PanelState.tutorialStep < 0 && !Guide.active() && !settingsVisible() && !planner && !editor && !news && !coveredAt(mx, my)) EggHover.render(this, ctx, rmx, rmy);
         popScale(ctx);
         ctx.getMatrices().pop();
     }
@@ -742,6 +856,10 @@ public final class OrganizerPanel {
         double mx = rmx / k, my = rmy / k;
         if (NewsTour.showing()) {
             if (button == 0) NewsTour.layout(this, new Ui(Ui.Mode.CLICK, null, (int) mx, (int) my));
+            return true;
+        }
+        if (Notice.showing()) {
+            if (button == 0) Notice.layout(this, new Ui(Ui.Mode.CLICK, null, (int) mx, (int) my));
             return true;
         }
         // Ajustes es una ventana aparte: tapa todo lo demás mientras está abierta.
@@ -777,6 +895,10 @@ public final class OrganizerPanel {
             if (f == null || mx < f[0] || mx >= f[0] + f[2] || my < f[1] || my >= f[1] + f[3]) return true;
         }
         Ui ui = new Ui(Ui.Mode.CLICK, null, (int) mx, (int) my);
+        if (searchShown && searchField.isFocused() && !Search.popupOpen && Search.inSuggest(this, mx, my)) {
+            if (button == 0) Search.suggest(this, ui);
+            return true;
+        }
         if (Search.inPopup(this, mx, my)) {
             unfocusFields();
             if (button == 0) Search.popup(this, ui);
@@ -787,12 +909,17 @@ public final class OrganizerPanel {
             Search.popupOpen = false;
         }
         if (Borders.inPopup(this, mx, my)) {
+            if (button == 0 && focusFieldAt(mx, my, borderField)) return true;
             unfocusFields();
             if (button == 0) Borders.popup(this, ui);
             return true;
         }
         if (PanelState.bordersOpen && !(rPairs != null && mx >= rPairs[0] && mx < rPairs[0] + rPairs[2] && my >= rPairs[1] && my < rPairs[1] + rPairs[3])) {
             PanelState.bordersOpen = false;
+        }
+        if (UpdateBox.in(this, mx, my)) {
+            if (button == 0) UpdateBox.layout(this, ui);
+            return true;
         }
         if (CreatorBox.in(this, mx, my)) {
             if (button == 0) CreatorBox.layout(this, ui);
@@ -809,13 +936,13 @@ public final class OrganizerPanel {
             return PreviewOverlay.click(this, rmx, rmy, button);
         }
         if (button != 0) return true;
-        if (inTop && searchShown && focusFieldAt(mx, my, searchField)) return true;
+        if (inTop && searchShown && focusFieldAt(topInX(mx), topInY(my), searchField)) return true;
         if (inSide && nameFieldVisible()) {
             if (focusFieldAt(mx, my, nameField)) return true;
             if (SidePanel.speciesFieldShown && focusFieldAt(mx, my, speciesField)) return true;
         }
         unfocusFields();
-        if (inTop) TopBar.layout(this, ui);
+        if (inTop) topLayout(null, ui, (int) mx, (int) my, false);
         else SidePanel.layout(this, ui);
         return true;
     }
@@ -916,7 +1043,11 @@ public final class OrganizerPanel {
         OrganizerConfig c = cfg();
         Set<Integer> scope = switch (kind) {
             case ORGANIZE_BOX -> Set.of(box);
-            case ORGANIZE_CAPTURE -> new TreeSet<>(c.captureBoxes);
+            case ORGANIZE_CAPTURE -> {
+                TreeSet<Integer> cap = new TreeSet<>(c.captureBoxes);
+                cap.removeAll(c.breedSet());
+                yield cap;
+            }
             default -> allBoxes();
         };
         return Planner.organize(new Planner.Request(snapshot, c.categories, scope, c.lockedOrBreed(),
@@ -939,7 +1070,11 @@ public final class OrganizerPanel {
         Comparator<UUID> byPos = Comparator.comparingInt((UUID u) -> snapshot.positionOf(u).box())
                 .thenComparingInt(u -> snapshot.positionOf(u).slot());
         ordered.sort(byPos);
-        return Planner.moveAndArrange(snapshot, ordered, targets, cfg().lockedBoxes, PanelState.moveSort, PanelState.moveSort2,
+        // Mover es a mano: las cajas bloqueadas que tú elegiste (de dónde salen o a dónde van) sí se usan; las demás no se tocan
+        Set<Integer> locked = new TreeSet<>(cfg().lockedBoxes);
+        locked.removeAll(targets);
+        for (UUID u : ordered) locked.remove(snapshot.positionOf(u).box());
+        return Planner.moveAndArrange(snapshot, ordered, targets, locked, PanelState.moveSort, PanelState.moveSort2,
                 cfg().captureBoxes);
     }
 
@@ -950,10 +1085,10 @@ public final class OrganizerPanel {
         return Planner.placeGroups(snapshot, breedGroups(), cfg().lockedBoxes);
     }
 
-    /** Cajas de una crianza: las suyas o, si no eligió, las generales. */
+    /** Cajas de una crianza: solo las que eligió. Sin cajas elegidas, ninguna: nada se escoge solo. */
     List<Integer> breedBoxesOf(String crianzaId) {
         List<Integer> own = cfg().breedBoxesBy.get(crianzaId);
-        return own != null && !own.isEmpty() ? own : cfg().breedBoxes;
+        return own == null ? List.of() : own;
     }
 
     /** Crianzas a mover (la elegida o todas), agrupadas por sus cajas: las que comparten cajas van una tras otra. */
@@ -1022,24 +1157,36 @@ public final class OrganizerPanel {
             }
         }
         if (usable == 0 && c.unsortedMode == OrganizerConfig.UnsortedMode.KEEP) {
-            if (noBoxes != null) PanelState.status(noBoxes + " no tiene cajas. Elígelas en la categoría.", Ui.GOLD);
-            else PanelState.status("Primero crea una categoría.", Ui.GOLD);
+            if (noBoxes != null) Notice.show("Faltan cajas", noBoxes + " no tiene cajas. Elígelas en la categoría.", Ui.GOLD);
+            else Notice.show("Sin categorías", "Primero crea una categoría en el panel de la derecha: el organizador reparte tus Pokémon según ellas.", Ui.GOLD);
             return;
         }
         int box = currentBox();
         if (kind == PanelState.PreviewKind.ORGANIZE_BOX && locked(box)) {
-            PanelState.status("Esta caja está bloqueada.", Ui.GOLD);
+            Notice.show("Caja bloqueada", "Esta caja está bloqueada.", Ui.GOLD);
             return;
         }
-        if (kind == PanelState.PreviewKind.ORGANIZE_CAPTURE && c.captureBoxes.isEmpty()) {
-            PanelState.status("Primero marca tus cajas de captura con el botón de la Poké Ball junto a la barra de cajas.", Ui.GOLD);
-            return;
+        if (kind == PanelState.PreviewKind.ORGANIZE_CAPTURE) {
+            Set<Integer> cap = new TreeSet<>(c.captureBoxes);
+            cap.removeAll(c.breedSet());
+            if (cap.isEmpty()) {
+                Notice.show("Sin cajas de captura", "Primero marca tus cajas de captura con el botón de la Poké Ball junto a la barra de cajas.", Ui.GOLD);
+                return;
+            }
         }
         Plan plan = computeOrganizePlan(kind, box);
-        if (plan == null) return;
+        if (plan == null) {
+            Notice.show("No se pudo leer la PC", "Cierra la PC y vuelve a abrirla para intentarlo otra vez.", Ui.BAD);
+            return;
+        }
         if (plan.isEmpty()) {
-            if (plan.noSpace().isEmpty()) PanelState.status("Todo está ya en su sitio.", Ui.GREEN);
-            else PanelState.status(plan.noSpace().size() + " Pokémon no caben. Añade más cajas a su categoría.", Ui.GOLD);
+            if (plan.noSpace().isEmpty()) {
+                Notice.show("Todo en su sitio", kind == PanelState.PreviewKind.ORGANIZE_CAPTURE
+                        ? "En tus cajas de captura no hay Pokémon que vayan a alguna categoría."
+                        : "Tus Pokémon ya están en las cajas de su categoría. No hay nada que mover.", Ui.GREEN);
+            } else {
+                Notice.show("No caben", plan.noSpace().size() + " Pokémon no caben. Añade más cajas a su categoría.", Ui.GOLD);
+            }
             return;
         }
         askIfNoSpace(plan, () -> openPreview(plan, kind, box));
@@ -1061,17 +1208,20 @@ public final class OrganizerPanel {
     /** «Ordenar cajas»: junta y ordena los Pokémon de las cajas elegidas. */
     void startArrange() {
         if (PanelState.arrangeBoxes.isEmpty()) {
-            PanelState.status("Elige primero las cajas que quieres ordenar.", Ui.GOLD);
+            Notice.show("Sin cajas", "Elige primero las cajas que quieres ordenar.", Ui.GOLD);
             return;
         }
         if (PanelState.arrangeBoxes.stream().allMatch(b -> cfg().breedBox(b) || locked(b))) {
-            PanelState.status("Esas cajas son de crianza o están bloqueadas: ordenar no las toca.", Ui.GOLD);
+            Notice.show("Nada que ordenar", "Esas cajas son de crianza o están bloqueadas: ordenar no las toca.", Ui.GOLD);
             return;
         }
         Plan plan = computeArrangePlan();
-        if (plan == null) return;
+        if (plan == null) {
+            Notice.show("No se pudo leer la PC", "Cierra la PC y vuelve a abrirla para intentarlo otra vez.", Ui.BAD);
+            return;
+        }
         if (plan.isEmpty()) {
-            PanelState.status("Esas cajas ya están ordenadas.", Ui.GREEN);
+            Notice.show("Ya ordenadas", "Esas cajas ya están ordenadas.", Ui.GREEN);
             return;
         }
         PanelState.arrangeOpen = false;
@@ -1192,7 +1342,7 @@ public final class OrganizerPanel {
             case HERE -> List.of(currentBox());
             case BOX -> {
                 List<Integer> out = new ArrayList<>();
-                for (int b : PanelState.moveBoxes) if (b >= 0 && b < boxCount() && !locked(b)) out.add(b);
+                for (int b : PanelState.moveBoxes) if (b >= 0 && b < boxCount()) out.add(b);   // elegidas a mano: también bloqueadas
                 yield out;
             }
             case CAPTURE -> {
@@ -1319,6 +1469,10 @@ public final class OrganizerPanel {
                 OrganizerPCClient.saveConfig();
             }
             case CAPTURE -> {
+                if (!cfg().captureBoxes.contains(box) && !locked(box) && cfg().breedBox(box)) {
+                    PanelState.status("La caja " + (box + 1) + " es de crianza: no puede ser de captura.", Ui.GOLD);
+                    return;
+                }
                 if (!cfg().captureBoxes.remove(box)) cfg().captureBoxes.add(box);
                 OrganizerPCClient.saveConfig();
             }
@@ -1334,6 +1488,7 @@ public final class OrganizerPanel {
                 if (!PanelState.arrangeBoxes.remove((Integer) box)) PanelState.arrangeBoxes.add(box);
             }
             case BREED -> {
+                if (PanelState.breedPick == null || PanelState.breedPick.isEmpty()) return;
                 if (locked(box)) {
                     PanelState.status("La caja " + (box + 1) + " está bloqueada.", Ui.GOLD);
                     return;

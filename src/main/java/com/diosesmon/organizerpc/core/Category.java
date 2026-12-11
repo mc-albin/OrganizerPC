@@ -48,7 +48,7 @@ public final class Category {
     /** Una categoría sin condiciones activas no clasifica nada (evita mover todo por error). */
     public boolean matches(PokemonInfo p) {
         List<Condition> active = activeConditions();
-        if (active.isEmpty()) return false;
+        if (active.isEmpty() || p.isEgg()) return false;
         if (logic == Logic.AND) {
             for (Condition c : active) if (!c.test(p)) return false;
             return true;

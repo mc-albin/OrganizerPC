@@ -1,5 +1,6 @@
 package com.diosesmon.organizerpc;
 
+import com.diosesmon.organizerpc.crianza.Huevo;
 import com.diosesmon.organizerpc.crianza.Breeder;
 import com.diosesmon.organizerpc.crianza.CriaCfg;
 import com.diosesmon.organizerpc.crianza.Crianzas;
@@ -608,5 +609,110 @@ class CrianzaArreglosTest {
         t0 = System.nanoTime();
         z.crearPlan(true);
         assertTrue(ms < 3000);
+    }
+
+    /** Un Pokémon igual a la cría que ya tenías no cuenta: ni con los padres en tu PC ni después de que se van. */
+    @Test
+    void criaQueYaTeniasNoCuenta() throws Exception {
+        List<Breeder> stock = new ArrayList<>();
+        for (int s : new int[]{Stats.PS, Stats.ATQ, Stats.DEF})
+            for (char g : new char[]{'M', 'F'}) for (int k = 0; k < 3; k++) stock.add(b(58, g, iv(s)));
+        Crianzas z = crianza(58, stock);
+        z.cfg().val[Stats.DEF] = 31;
+        z.cfg().n = 3;
+        z.cfg().spStat = Stats.DEF;
+        z.crearPlan(false);
+        PlanCria p = z.planAqui();
+        PlanCria.Nodo c = null;
+        for (PlanCria.Nodo n : z.crucesPlan(p)) {
+            if (n.padre == null) continue;
+            boolean hojas = true;
+            for (int h : n.hijos) if (!p.nodo(h).hijos.isEmpty() || !p.asig.containsKey(h)) hojas = false;
+            if (hojas) c = n;
+        }
+        assertNotNull(c);
+        int[] v = iv();
+        for (int s : c.set) v[s] = 31;
+        char g = z.sexoLugarDe(p, c);
+        // Ya tenías uno igual: con los padres en tu PC no es la cría
+        Breeder viejo = b(58, g, v);
+        List<Breeder> con = new ArrayList<>(stock);
+        con.add(viejo);
+        z.setStock(con, ids(con));
+        z.seguirPlanes(false);
+        assertFalse(p.hecho.contains(c.id), "los padres siguen en tu PC");
+        Thread.sleep(2100);
+        // Los padres se van: el que ya tenías tampoco es la cría
+        Set<String> fuera = new HashSet<>();
+        for (int h : c.hijos) fuera.add(p.asig.get(h));
+        con.removeIf(x -> fuera.contains(x.id()));
+        z.setStock(con, ids(con));
+        z.seguirPlanes(false);
+        assertTrue(p.criando.containsKey(c.id));
+        assertFalse(p.hecho.contains(c.id), "el que ya tenías no cuenta");
+        // Nace la cría de verdad
+        Breeder cria = b(58, g, v);
+        con.add(cria);
+        z.setStock(con, ids(con));
+        z.seguirPlanes(false);
+        assertTrue(p.hecho.contains(c.id));
+        assertEquals(cria.id(), p.asig.get(c.id));
+    }
+
+    /** Con el huevo visto, solo cuenta la cría que sale de él: misma especie, IVs y sexo forzado. */
+    @Test
+    void criaConfirmadaConElHuevo() throws Exception {
+        List<Breeder> stock = new ArrayList<>();
+        for (int s : new int[]{Stats.PS, Stats.ATQ, Stats.DEF})
+            for (char g : new char[]{'M', 'F'}) for (int k = 0; k < 3; k++) stock.add(b(58, g, iv(s)));
+        Crianzas z = crianza(58, stock);
+        z.cfg().val[Stats.DEF] = 31;
+        z.cfg().n = 3;
+        z.cfg().spStat = Stats.DEF;
+        z.crearPlan(false);
+        PlanCria p = z.planAqui();
+        PlanCria.Nodo c = null;
+        for (PlanCria.Nodo n : z.crucesPlan(p)) {
+            if (n.padre == null) continue;
+            boolean hojas = true;
+            for (int h : n.hijos) if (!p.nodo(h).hijos.isEmpty() || !p.asig.containsKey(h)) hojas = false;
+            if (hojas) c = n;
+        }
+        assertNotNull(c);
+        int[] v = iv();
+        for (int s : c.set) v[s] = 31;
+        char g = z.sexoLugarDe(p, c);
+        int otra = -1;
+        for (int s = 0; s < 6 && otra < 0; s++) if (v[s] != 31) otra = s;
+        int[] delHuevo = v.clone();
+        delHuevo[otra] = 17;
+        // Los padres se van a la guardería
+        List<Breeder> con = new ArrayList<>(stock);
+        z.setStock(con, ids(con));
+        Set<String> fuera = new HashSet<>();
+        for (int h : c.hijos) fuera.add(p.asig.get(h));
+        con.removeIf(x -> fuera.contains(x.id()));
+        z.setStock(con, ids(con));
+        z.seguirPlanes(false);
+        assertTrue(p.criando.containsKey(c.id));
+        Thread.sleep(50);
+        // Aparece el huevo
+        Map<String, Huevo> hs = new HashMap<>();
+        hs.put("eeeeeeee-0000-0000-0000-000000000001", new Huevo(58, delHuevo.clone(), g, false, 0L));
+        z.verHuevos(hs);
+        // Llega uno con los IV del paso que no salió de ese huevo: no cuenta
+        Breeder otro = b(58, g, v);
+        con.add(otro);
+        z.setStock(con, ids(con));
+        z.seguirPlanes(false);
+        assertFalse(p.hecho.contains(c.id), "no salió del huevo");
+        // Nace la cría del huevo
+        Breeder cria = b(58, g, delHuevo);
+        con.add(cria);
+        z.setStock(con, ids(con));
+        z.seguirPlanes(false);
+        assertTrue(p.hecho.contains(c.id));
+        assertEquals(cria.id(), p.asig.get(c.id));
+        assertTrue(z.huevos.isEmpty(), "el huevo ya se usó");
     }
 }

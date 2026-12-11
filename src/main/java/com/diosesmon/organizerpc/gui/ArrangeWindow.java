@@ -32,7 +32,7 @@ final class ArrangeWindow {
         if (ui.chip(lx + qw + 3, r, qw, 13, "Capturas", false, Ui.CYAN)) {
             PanelState.arrangeCats.clear();
             PanelState.arrangeBoxes.clear();
-            PanelState.arrangeBoxes.addAll(p.cfg().captureBoxes);
+            for (int b : p.cfg().captureBoxes) if (!p.cfg().breedBox(b)) PanelState.arrangeBoxes.add(b);
             if (PanelState.arrangeBoxes.isEmpty()) PanelState.status("No tienes cajas de captura marcadas.", Ui.GOLD);
         }
         ui.tooltip(lx + qw + 3, r, qw, 13, "Todas tus cajas de captura.");

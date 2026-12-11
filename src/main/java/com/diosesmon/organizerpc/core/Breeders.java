@@ -73,7 +73,7 @@ public final class Breeders {
 
     /** Igual, pero con {@code allowShiny} los shinys también cuentan («Seguir con shiny», para eventos shiny). */
     public static boolean isBreeder(PokemonInfo p, boolean includeDitto, boolean averageSize, boolean allowShiny) {
-        if (p == null || !p.ivsKnown()) return false;
+        if (p == null || !p.ivsKnown() || p.isEgg()) return false;
         if ((p.shiny() && !allowShiny) || p.castrated() || !averageSize) return false;
         Set<EggGroupKey> g = p.eggGroups();
         if (g.isEmpty() || g.contains(EggGroupKey.UNDISCOVERED)) return false;

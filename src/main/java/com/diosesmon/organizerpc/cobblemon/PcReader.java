@@ -22,6 +22,8 @@ public final class PcReader {
 
     /** Caché por instancia de Pokemon: los grupos huevo y los IVs no cambian mientras la PC está abierta. */
     private static final Map<Pokemon, PokemonInfo> CACHE = new java.util.WeakHashMap<>();
+    /** Movimientos que tiene cada Pokémon (los 4 puestos y toda la lista de Cambiar Movimientos), en minúsculas y sin tildes. */
+    private static final Map<UUID, List<String>> MOVES = new java.util.concurrent.ConcurrentHashMap<>();
 
     private PcReader() {
     }
@@ -49,6 +51,7 @@ public final class PcReader {
     public static PokemonInfo info(Pokemon p) {
         PokemonInfo cached = CACHE.get(p);
         if (cached != null && cached.uuid().equals(p.getUuid())) return cached;
+        MOVES.put(p.getUuid(), readMoves(p));
         int[] ivs = new int[6];
         IVs src = p.getIvs();
         for (int i = 0; i < 6; i++) {
@@ -64,6 +67,43 @@ public final class PcReader {
                 p.getLevel(), ivs, EggGroupData.lookup(p), p.getShiny(), gender(p), scale(p), castrated(p));
         CACHE.put(p, info);
         return info;
+    }
+
+    /** Movimientos de este Pokémon (vacío si no se leyó todavía). */
+    public static List<String> moves(UUID u) {
+        List<String> l = MOVES.get(u);
+        return l == null ? List.of() : l;
+    }
+
+    private static List<String> readMoves(Pokemon p) {
+        List<String> out = new java.util.ArrayList<>();
+        try {
+            for (var m : p.getMoveSet()) {
+                if (m == null) continue;
+                out.add(norm(m.getDisplayName().getString()) + "|" + norm(m.getName()) + "|" + m.getDisplayName().getString());
+            }
+        } catch (Exception ignored) {
+        }
+        try {
+            for (var b : p.getBenchedMoves()) {
+                if (b == null || b.getMoveTemplate() == null) continue;
+                out.add(norm(b.getMoveTemplate().getDisplayName().getString()) + "|" + norm(b.getMoveTemplate().getName()) + "|" + b.getMoveTemplate().getDisplayName().getString());
+            }
+        } catch (Exception ignored) {
+        }
+        // Lo mismo que lista Cambiar Movimientos en el resumen: los que aprende por nivel hasta su nivel y los guardados
+        try {
+            for (var t : p.getRelearnableMoves()) {
+                if (t == null) continue;
+                out.add(norm(t.getDisplayName().getString()) + "|" + norm(t.getName()) + "|" + t.getDisplayName().getString());
+            }
+        } catch (Exception ignored) {
+        }
+        return List.copyOf(out);
+    }
+
+    private static String norm(String s) {
+        return java.text.Normalizer.normalize(s == null ? "" : s, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(java.util.Locale.ROOT);
     }
 
     private static float scale(Pokemon p) {

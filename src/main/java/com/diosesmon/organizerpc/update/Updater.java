@@ -98,6 +98,11 @@ public final class Updater {
         return manualAt;
     }
 
+    /** Repositorio de GitHub de las releases («usuario/repo»), o vacío. */
+    public static String repo() {
+        return repo.matches("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+") ? repo : "";
+    }
+
     /** Reads the repository from organizerpc-update.properties and checks in the background. */
     public static void checkAsync() {
         repo = readRepo();

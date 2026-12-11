@@ -20,6 +20,8 @@ final class PanelEditor {
     private static String drag;
     /** true: se está cambiando el tamaño, no moviendo. */
     private static boolean resize;
+    /** Arrastrando el tirador de la esquina de la barra de arriba: su escala. */
+    private static boolean scaling;
     private static int grabX, grabY;
     /** Guías de imán que se ven mientras arrastras (-1 = ninguna). */
     private static int guideX = -1, guideY = -1;
@@ -50,7 +52,7 @@ final class PanelEditor {
 
     private static List<Box> boxes(OrganizerPanel p) {
         List<Box> l = new ArrayList<>();
-        l.add(new Box(TOP, "Barra de arriba", new int[]{p.tbX, p.tbY, p.tbW, p.tbH}));
+        l.add(new Box(TOP, "Barra de arriba", p.topRect()));
         l.add(new Box(STEPS, "Pasos a seguir", stepsRect(p)));
         return l;
     }
@@ -68,6 +70,12 @@ final class PanelEditor {
     private static int[] handle(Box b) {
         int[] r = b.r();
         if (b.id().equals(TOP)) return new int[]{r[0] + r[2] - HANDLE / 2 - 1, r[1] + r[3] / 2 - HANDLE, HANDLE, HANDLE * 2};
+        return new int[]{r[0] + r[2] - HANDLE, r[1] + r[3] - HANDLE, HANDLE, HANDLE};
+    }
+
+    /** Tirador de la esquina de la barra de arriba: más grande o más pequeña, a tu gusto. */
+    private static int[] corner(Box b) {
+        int[] r = b.r();
         return new int[]{r[0] + r[2] - HANDLE, r[1] + r[3] - HANDLE, HANDLE, HANDLE};
     }
 
@@ -120,17 +128,25 @@ final class PanelEditor {
         // Libre a tu gusto; con Shift se pega a la cuadrícula y a los bordes
         boolean free = !Screen.hasShiftDown();
         guideX = guideY = -1;
+        if (scaling) {
+            // Crece desde abajo al centro: el borde derecho marca la escala
+            float half = p.tbW / 2F;
+            float t = (mx - p.tax()) / half;
+            if (!free) t = Math.round(t * 20F) / 20F;
+            cfg.topScale = Math.max(0.5F, Math.min(2.5F, t));
+            return;
+        }
         if (resize) {
             int[] r = me.r();
             if (drag.equals(TOP)) {
-                int w = mx - r[0];
+                int w = Math.round((mx - r[0]) / p.ts());
                 if (!free) w = Math.round(w / (float) GRID) * GRID;
                 cfg.topWidth = Math.max(OrganizerPanel.TOP_MIN_W, Math.min(p.vw - 4, w));
-                guideX = r[0] + cfg.topWidth;
+                guideX = mx;
             } else {
-                float s = (mx - r[0]) * p.k / StepsHud.W;
+                float s = (mx - r[0]) * p.k / StepsHud.W / StepsHud.guiFactor();
                 if (!free) s = Math.round(s * 20F) / 20F;
-                cfg.stepsScale = Math.max(0.6F, Math.min(1.6F, s));
+                cfg.stepsScale = Math.max(0.3F, Math.min(1.6F, s));
             }
             return;
         }
@@ -174,7 +190,8 @@ final class PanelEditor {
                 if (b.id().equals(STEPS)) StepsHud.drawEditor(ui, p);
                 ui.rect(r[0], r[1], r[2], r[3], Ui.alpha(Ui.THEME, on ? 0x40 : hov ? 0x28 : 0x14));
                 ui.border(r[0], r[1], r[2], r[3], on || hov ? Ui.THEME : Ui.alpha(Ui.THEME, 0xB0));
-                String t = b.name() + (b.id().equals(STEPS) ? " · " + Math.round(StepsHud.scale() * 100) + "%" : "");
+                String t = b.name() + (b.id().equals(STEPS) ? " · " + Math.round(StepsHud.userScale() * 100) + "%"
+                        : " · " + Math.round(p.ts() * 100) + "%");
                 int tw = ui.width(t) + 10;
                 int cx = r[0] + r[2] / 2;
                 int cy = r[1] + Math.min(r[3] / 2 - 6, 20);
@@ -184,7 +201,17 @@ final class PanelEditor {
                 ui.rect(hd[0], hd[1], hd[2], hd[3], hh ? Ui.GOLD : Ui.THEME);
                 ui.border(hd[0], hd[1], hd[2], hd[3], 0xFF000000);
             }
-            ui.tooltip(hd[0], hd[1], hd[2], hd[3], "§eCambiar tamaño", b.id().equals(TOP) ? "§7Arrastra para hacer la barra más ancha o estrecha." : "§7Arrastra para hacer los pasos más grandes o pequeños.");
+            ui.tooltip(hd[0], hd[1], hd[2], hd[3], b.id().equals(TOP) ? "§eAncho" : "§eCambiar tamaño",
+                    b.id().equals(TOP) ? "§7Arrastra para hacer la barra más ancha o estrecha." : "§7Arrastra para hacer los pasos más grandes o pequeños.");
+            if (b.id().equals(TOP)) {
+                int[] cr = corner(b);
+                if (ui.drawing()) {
+                    boolean ch = ui.hover(cr[0], cr[1], cr[2], cr[3]) || (on && scaling);
+                    ui.rect(cr[0], cr[1], cr[2], cr[3], ch ? Ui.GOLD : Ui.THEME);
+                    ui.border(cr[0], cr[1], cr[2], cr[3], 0xFF000000);
+                }
+                ui.tooltip(cr[0], cr[1], cr[2], cr[3], "§eCambiar tamaño", "§7Arrastra para hacer la barra", "§7más grande o más pequeña.");
+            }
         }
         if (ui.drawing()) {
             if (guideX >= 0) ui.rect(guideX, 0, 1, p.vh, Ui.alpha(Ui.GOLD, 0xC0));
@@ -201,6 +228,7 @@ final class PanelEditor {
             cfg.stepsX = cfg.stepsY = -1F;
             cfg.stepsScale = 1F;
             cfg.topWidth = 0;
+            cfg.topScale = 1F;
             OrganizerPCClient.saveConfig();
             return;
         }
@@ -212,6 +240,16 @@ final class PanelEditor {
         // Empezar a arrastrar: primero los tiradores, después los paneles (los pasos van encima)
         if (!ui.drawing() && !ui.consumed()) {
             List<Box> l = boxes(p);
+            scaling = false;
+            for (int i = l.size() - 1; i >= 0 && drag == null; i--) {
+                if (!l.get(i).id().equals(TOP)) continue;
+                int[] cr = corner(l.get(i));
+                if (ui.hover(cr[0], cr[1], cr[2], cr[3])) {
+                    drag = TOP;
+                    scaling = true;
+                    resize = false;
+                }
+            }
             for (int i = l.size() - 1; i >= 0 && drag == null; i--) {
                 int[] hd = handle(l.get(i));
                 if (ui.hover(hd[0], hd[1], hd[2], hd[3])) {
@@ -224,6 +262,7 @@ final class PanelEditor {
                 if (ui.hover(r[0], r[1], r[2], r[3])) {
                     drag = l.get(i).id();
                     resize = false;
+                    scaling = false;
                     grabX = ui.mx() - r[0];
                     grabY = ui.my() - r[1];
                 }

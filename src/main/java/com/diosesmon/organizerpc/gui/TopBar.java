@@ -28,6 +28,8 @@ final class TopBar {
             previewRow(p, ui, rx, ry, rw);
         } else if (PanelState.pairMode) {
             Pairs.row(p, ui, rx, ry, rw);
+        } else if (Borders.picking != null) {
+            Borders.row(p, ui, rx, ry, rw);
         } else if (PanelState.stripMode == PanelState.StripMode.ASSIGN && PanelState.editing != null) {
             Category c = PanelState.editing;
             ui.round(rx, ry + 5, 8, 8, c.color);
@@ -68,7 +70,12 @@ final class TopBar {
         ui.textTrim(x + 13, y + 5, w - 80, t, Ui.TEXT);
         if (ui.button(x + w - 60, y, 60, H, "Listo", Ui.Style.PRIMARY)) {
             PanelState.stripMode = PanelState.StripMode.NAVIGATE;
-            if (!PanelState.plannerOpen) {
+            if (PanelState.breedBackToSettings) {
+                PanelState.breedBackToSettings = false;
+                PanelState.settingsOpen = true;
+                PanelState.breedOnly = false;
+                PanelState.settingsTab = SettingsWindow.TAB_BOXES;
+            } else if (!PanelState.plannerOpen) {
                 PanelState.settingsOpen = true;
                 PanelState.breedOnly = true;
             }
@@ -95,7 +102,8 @@ final class TopBar {
         int afkW = ui.width("AFK") + 20;
         int filterW = ui.width("Filtrar") + 27;
         int breedW = 20;
-        int right = x + w - afkW - 6 - breedW - 3;
+        int hatchW = hatchWidth(ui);
+        int right = x + w - afkW - 6 - breedW - 3 - hatchW - 3;
 
         String[] labels = {"Organizar PC", "Capturas", "Ordenar"};
         ItemStack[] icons = {Icons.PC, Icons.POKE_BALL, Icons.IVS};
@@ -151,6 +159,7 @@ final class TopBar {
 
         // Crianza (junto a AFK): qué crianza mover, sus cajas, Ditto, muy raros y el .txt de breeders
         int cbx = x + w - afkW - 3 - breedW;
+        hatchButton(ui, cbx - 3 - hatchW, y, hatchW);
         p.rBreed = new int[]{cbx, y, breedW, H};
         boolean bOn = PanelState.plannerOpen || (PanelState.settingsOpen && PanelState.breedOnly);
         if (ui.button(cbx, y, breedW, H, "", Icons.PAIR, bOn ? Ui.Style.SELECTED : Ui.Style.NORMAL)) {
@@ -255,6 +264,52 @@ final class TopBar {
         }
     }
 
+    /** Icono de la guardería del Pokepad de DiosesMon (huevo en su nido); si no está, el huevo de siempre. */
+    private static final net.minecraft.util.Identifier NEST = net.minecraft.util.Identifier.of("pokepad", "textures/gui/sprites/app_guarderia.png");
+    private static Boolean nestOk;
+
+    private static boolean nest() {
+        if (nestOk == null) {
+            try {
+                nestOk = net.minecraft.client.MinecraftClient.getInstance().getResourceManager().getResource(NEST).isPresent();
+            } catch (Exception e) {
+                nestOk = false;
+            }
+        }
+        return nestOk;
+    }
+
+    private static int hatchWidth(Ui ui) {
+        int n = com.diosesmon.organizerpc.cobblemon.Hatch.eggsInParty();
+        return n > 0 ? 22 + ui.width(String.valueOf(n)) : 20;
+    }
+
+    /**
+     * Eclosionar, junto a Crianza y AFK: abre todos los huevos del equipo (cobblemon:daycare_egg) con un clic.
+     * Solo al pulsarlo, nunca solo. Si el servidor no te deja, sale apagado.
+     */
+    private static void hatchButton(Ui ui, int x, int y, int w) {
+        boolean puede = com.diosesmon.organizerpc.cobblemon.Hatch.available();
+        int n = com.diosesmon.organizerpc.cobblemon.Hatch.eggsInParty();
+        boolean run = com.diosesmon.organizerpc.cobblemon.Hatch.running();
+        boolean on = puede && n > 0 && !run;
+        boolean img = nest();
+        if (ui.button(x, y, w, H, img ? "" : n > 0 ? String.valueOf(n) : "", img ? null : Icons.EGG,
+                run ? Ui.Style.SELECTED : on ? Ui.Style.PRIMARY : Ui.Style.NORMAL) && on) {
+            int k = com.diosesmon.organizerpc.cobblemon.Hatch.hatchAll();
+            if (k > 0) PanelState.status("Eclosionando " + k + (k == 1 ? " huevo." : " huevos."), Ui.GREEN);
+        }
+        if (img && ui.drawing()) {
+            int ix = n > 0 ? x + 3 : x + (w - 14) / 2;
+            ui.ctx.drawTexture(NEST, ix, y + 2, 14, 14, 0, 0, 24, 25, 24, 25);
+            if (n > 0) ui.text(ix + 16, y + 5, String.valueOf(n), on || run ? Ui.TEXT_ON : Ui.TEXT_DIM);
+        }
+        if (!puede) ui.tooltip(x, y, w, H, "§eEclosionar", "§7En este servidor no puedes", "§7eclosionar desde aquí.");
+        else if (run) ui.tooltip(x, y, w, H, "§eEclosionando…", "§7Quedan §f" + n + "§7 en tu equipo.");
+        else if (n == 0) ui.tooltip(x, y, w, H, "§eEclosionar", "§7No llevas huevos en el equipo.");
+        else ui.tooltip(x, y, w, H, "§eEclosionar " + n + (n == 1 ? " huevo" : " huevos"), "§7Un clic eclosiona todos", "§7los huevos de tu equipo.");
+    }
+
     /** Posición del botón i (0-4) a la izquierda de la barra de cajas, en rejilla de {@code modeCols} columnas. */
     private static int[] modeRect(OrganizerPanel p, int i) {
         return new int[]{p.tbX + 5 + (i % p.modeCols) * 18, p.stripY + (i / p.modeCols) * 18, 16, 16};
@@ -326,7 +381,7 @@ final class TopBar {
         if (ui.button(r[0], r[1], 16, 16, "", Icons.BORDERS, PanelState.bordersOpen ? Ui.Style.SELECTED : bordOn ? Ui.Style.PRIMARY : Ui.Style.NORMAL)) {
             PanelState.bordersOpen = !PanelState.bordersOpen;
         }
-        ui.tooltip(r[0], r[1], 16, 16, "Bordes", "Resalta en la PC legendarios (dorado con estrella),", "shinys (arcoíris) y muy raros (morado).");
+        ui.tooltip(r[0], r[1], 16, 16, "Bordes", "Resalta en la PC legendarios, shinys y muy raros.", "", "También puedes crear tus bordes con nombre,", "por ejemplo Equipo 1 y Equipo 2.");
 
         r = modeRect(p, 6);
         p.rBook = r;
@@ -344,6 +399,9 @@ final class TopBar {
         int gap = p.chipGap;
         int startX = p.stripX0;
         boolean searching = Search.active();
+        // Cajas de crianza: franja arriba del color de su crianza, para que se vean siempre.
+        java.util.Map<String, com.diosesmon.organizerpc.core.WikiPairs.Crianza> crs = new java.util.HashMap<>();
+        for (var cr : com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().crianzas()) crs.put(cr.id(), cr);
         for (int b = 0; b < n; b++) {
             int cx = startX + (b % p.perRow) * (p.chipW + gap);
             int cy = p.stripY + (b / p.perRow) * 18;
@@ -395,6 +453,11 @@ final class TopBar {
             }
             ui.round(cx, cy, cw, ch, fill);
             if (stripe != 0) ui.rect(cx + 1, cy + ch - 2, cw - 2, 2, stripe);
+            String breedId = locked ? null : p.cfg().breedOwner(b);
+            var breedCr = breedId == null ? null : crs.get(breedId);
+            if (breedCr != null && PanelState.stripMode != PanelState.StripMode.BREED) {
+                ui.rect(cx + 1, cy + 1, cw - 2, 2, breedCr.color());
+            }
             int border = b == current || mine || breedMine ? 0xFFFFFFFF : hov ? Ui.BORDER_HOVER : Ui.alpha(0xFFFFFF, 0x18);
             ui.roundBorder(cx, cy, cw, ch, border);
             int numColor = b == current || mine ? 0xFFFFFFFF : Ui.TEXT_DIM;
@@ -438,6 +501,7 @@ final class TopBar {
             tip.add("Caja " + (b + 1) + (p.boxName(b).equals("Caja " + (b + 1)) ? "" : " · " + p.boxName(b)));
             if (locked) tip.add("Bloqueada: el organizador no la toca");
             if (capture) tip.add("Caja de captura");
+            if (breedCr != null) tip.add("De crianza: " + breedCr.name());
             tip.add(owner == null ? "Sin categoría" : "Categoría: " + owner.name);
             if (p.snapshot != null && b < p.snapshot.boxCount()) tip.add((30 - p.snapshot.freeSlots(b)) + "/30 ocupados");
             if (idx != null) {

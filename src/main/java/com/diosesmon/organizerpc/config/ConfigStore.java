@@ -100,6 +100,9 @@ public final class ConfigStore {
         o.addProperty("evictStrays", cfg.evictStrays);
         o.addProperty("compact", cfg.compact);
         o.addProperty("ivMarkSize", cfg.ivMarkSize);
+        o.addProperty("textSize", cfg.textSize);
+        o.addProperty("textScale", cfg.textScale);
+        o.addProperty("installId", cfg.installId);
         o.addProperty("captureSort", cfg.captureSort.name());
         o.addProperty("captureSort2", cfg.captureSort2.name());
         o.addProperty("themeBase", String.format("#%06X", cfg.themeBase & 0xFFFFFF));
@@ -118,6 +121,19 @@ public final class ConfigStore {
             pairs.add(po);
         }
         o.add("pairs", pairs);
+        JsonArray mbs = new JsonArray();
+        for (com.diosesmon.organizerpc.core.MarkBorder mb : cfg.markBorders) {
+            JsonObject mo = new JsonObject();
+            mo.addProperty("id", mb.id);
+            mo.addProperty("name", mb.name);
+            mo.addProperty("color", String.format("#%06X", mb.color & 0xFFFFFF));
+            mo.addProperty("on", mb.on);
+            JsonArray m = new JsonArray();
+            for (java.util.UUID u : mb.members) m.add(u.toString());
+            mo.add("members", m);
+            mbs.add(mo);
+        }
+        o.add("markBorders", mbs);
         JsonArray noWiki = new JsonArray();
         for (java.util.UUID u : cfg.noWiki) noWiki.add(u.toString());
         o.add("noWiki", noWiki);
@@ -131,6 +147,7 @@ public final class ConfigStore {
         o.addProperty("stepsX", cfg.stepsX);
         o.addProperty("stepsScale", cfg.stepsScale);
         o.addProperty("topWidth", cfg.topWidth);
+        o.addProperty("topScale", cfg.topScale);
         o.addProperty("stepsY", cfg.stepsY);
         JsonObject offs = new JsonObject();
         for (var e : cfg.panelOffsets.entrySet()) {
@@ -226,8 +243,26 @@ public final class ConfigStore {
         cfg.evictStrays = !o.has("evictStrays") || o.get("evictStrays").getAsBoolean();
         cfg.compact = !o.has("compact") || o.get("compact").getAsBoolean();
         if (o.has("ivMarkSize")) cfg.ivMarkSize = Math.max(0, Math.min(2, o.get("ivMarkSize").getAsInt()));
+        if (o.has("textSize")) cfg.textSize = Math.max(0, Math.min(2, o.get("textSize").getAsInt()));
+        if (o.has("textScale")) cfg.textScale = o.get("textScale").getAsFloat();
+        if (o.has("installId")) cfg.installId = o.get("installId").getAsString();
         cfg.captureSort = enumOr(SortMode.class, str(o, "captureSort"), SortMode.NONE);
         cfg.captureSort2 = enumOr(SortMode.class, str(o, "captureSort2"), SortMode.NONE);
+        if (o.has("markBorders") && o.get("markBorders").isJsonArray()) {
+            for (JsonElement e : o.getAsJsonArray("markBorders")) {
+                try {
+                    JsonObject mo = e.getAsJsonObject();
+                    Integer col = hex(str(mo, "color"));
+                    var mb = new com.diosesmon.organizerpc.core.MarkBorder(mo.get("id").getAsString(), mo.get("name").getAsString(),
+                            col == null ? 0xFF55AAFF : col);
+                    mb.on = !mo.has("on") || mo.get("on").getAsBoolean();
+                    if (mo.has("members")) for (JsonElement m : mo.getAsJsonArray("members")) mb.members.add(java.util.UUID.fromString(m.getAsString()));
+                    cfg.markBorders.add(mb);
+                } catch (Exception ignored) {
+                    // Borde ilegible: se ignora.
+                }
+            }
+        }
         if (o.has("pairs")) {
             for (JsonElement e : o.getAsJsonArray("pairs")) {
                 try {
@@ -263,6 +298,7 @@ public final class ConfigStore {
         if (o.has("stepsX")) cfg.stepsX = o.get("stepsX").getAsFloat();
         if (o.has("stepsScale")) cfg.stepsScale = o.get("stepsScale").getAsFloat();
         if (o.has("topWidth")) cfg.topWidth = o.get("topWidth").getAsInt();
+        if (o.has("topScale")) cfg.topScale = o.get("topScale").getAsFloat();
         if (o.has("stepsY")) cfg.stepsY = o.get("stepsY").getAsFloat();
         if (o.has("panelOffsets") && o.get("panelOffsets").isJsonObject()) {
             for (var e : o.getAsJsonObject("panelOffsets").entrySet()) {
@@ -293,7 +329,7 @@ public final class ConfigStore {
             }
         }
         if (o.has("breedSel") && o.get("breedSel").isJsonPrimitive()) cfg.breedSel = o.get("breedSel").getAsString();
-        if (o.has("breedBoxes")) {
+        if (false && o.has("breedBoxes")) {   // 1.3.1: ya no hay cajas generales, cada crianza elige las suyas
             for (JsonElement e : o.getAsJsonArray("breedBoxes")) {
                 try {
                     int b = e.getAsInt();

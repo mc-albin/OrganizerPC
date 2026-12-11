@@ -60,6 +60,19 @@ public final class PcScreenHook {
             BoxStorageSlot slot = panel.slotAt(mx, my);
             // Durante la ejecución no se puede arrastrar: la PC no debe cambiar a mitad del plan.
             if (MoveExecutor.isRunning() && slot != null) return false;
+            if (Borders.picking != null && button == 0) {
+                Pokemon mon = slot != null ? slot.getPokemon() : null;
+                if (mon == null) {
+                    for (var ps : panel.partySlots()) {
+                        if (mx >= ps.getX() && mx < ps.getX() + com.cobblemon.mod.common.client.gui.pc.StorageSlot.SIZE
+                                && my >= ps.getY() && my < ps.getY() + com.cobblemon.mod.common.client.gui.pc.StorageSlot.SIZE) mon = ps.getPokemon();
+                    }
+                }
+                if (mon != null) {
+                    Borders.toggle(panel.cfg(), mon.getUuid());
+                    return false;
+                }
+            }
             if (PanelState.pairMode && button == 0) {
                 Pokemon mon = slot != null ? slot.getPokemon() : null;
                 if (mon == null) {
@@ -76,12 +89,9 @@ public final class PcScreenHook {
             if (panel.moveWindowVisible() && button == 0 && slot != null) {
                 Pokemon p = slot.getPokemon();
                 if (p != null) {
-                    if (panel.locked(panel.currentBox())) {
-                        PanelState.status("Caja bloqueada: no se puede marcar.", Ui.GOLD);
-                    } else {
-                        panel.toggleSelection(p.getUuid());
-                        Ui.click();
-                    }
+                    // Mover es a mano: también se marcan Pokémon de cajas bloqueadas
+                    panel.toggleSelection(p.getUuid());
+                    Ui.click();
                     return false;
                 }
             }
@@ -99,7 +109,9 @@ public final class PcScreenHook {
             var field = panel.focusedField();
             if (field != null) {
                 boolean enter = key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER;
-                if (field == panel.searchField && enter) {
+                if (field == panel.borderField && enter) {
+                    Borders.save(panel);
+                } else if (field == panel.searchField && enter) {
                     int b = Search.nextBox(panel.currentBox());
                     if (b >= 0) panel.goToBox(b);
                     else PanelState.status(Search.active() ? "Ninguna caja tiene resultados." : "Escribe algo para buscar.", Ui.GOLD);
@@ -127,6 +139,10 @@ public final class PcScreenHook {
                 return false;
             }
             if (!PanelState.settingsOpen && !panel.plannerVisible() && Pairs.keyPressed(panel, key, scancode)) return false;
+            if (Borders.picking != null && key == GLFW.GLFW_KEY_ESCAPE) {
+                Borders.picking = null;
+                return false;
+            }
             if (PanelState.pairMode && key == GLFW.GLFW_KEY_ESCAPE) {
                 PanelState.pairMode = false;
                 return false;

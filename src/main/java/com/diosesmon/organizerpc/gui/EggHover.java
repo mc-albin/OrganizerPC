@@ -27,8 +27,14 @@ final class EggHover {
     static void render(OrganizerPanel p, DrawContext ctx, int rmx, int rmy) {
         BoxStorageSlot slot = p.slotAt(rmx, rmy);
         int mx = p.vx(rmx), my = p.vy(rmy);
-        if (slot == null) return;
-        Pokemon mon = slot.getPokemon();
+        Pokemon mon = slot == null ? null : slot.getPokemon();
+        if (slot == null) {
+            // También en tu equipo (a la izquierda de la PC)
+            int size = com.cobblemon.mod.common.client.gui.pc.StorageSlot.SIZE;
+            for (var ps : p.partySlots()) {
+                if (rmx >= ps.getX() && rmx < ps.getX() + size && rmy >= ps.getY() && rmy < ps.getY() + size) mon = ps.getPokemon();
+            }
+        }
         if (mon == null) return;
         var wm = com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().markOf(mon.getUuid());
         boolean eggs = OrganizerPCClient.config().eggGroupHover;

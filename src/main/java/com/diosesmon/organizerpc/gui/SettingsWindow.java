@@ -134,7 +134,6 @@ final class SettingsWindow {
         var st = com.diosesmon.organizerpc.update.Updater.state();
         String cur = "v" + com.diosesmon.organizerpc.update.Updater.currentVersion();
         String latest = com.diosesmon.organizerpc.update.Updater.latestVersion();
-        String notes = com.diosesmon.organizerpc.update.Updater.notes();
         switch (st) {
             case AVAILABLE, ERROR -> {
                 String label = "Actualizar a v" + latest;
@@ -145,8 +144,8 @@ final class SettingsWindow {
                 }
                 ui.tooltip(bx, y, bw, 15, st == com.diosesmon.organizerpc.update.Updater.State.ERROR
                         ? new String[]{com.diosesmon.organizerpc.update.Updater.error(), "Click para reintentar."}
-                        : notes.isBlank() ? new String[]{"Tienes " + cur + ". Se descarga ahora", "y se instala al cerrar el juego."}
-                        : new String[]{"Novedades: " + notes, "Se descarga ahora y se instala al cerrar el juego."});
+                        : new String[]{"Tienes " + cur + ". Se descarga ahora", "y se instala al cerrar el juego.", "",
+                        "Las novedades salen junto a", "la foto del creador."});
                 ui.textRight(bx - 5, y + 4, cur, Ui.TEXT_DIM);
             }
             case DOWNLOADING -> ui.textRight(right, y + 4, "Descargando v" + latest, Ui.GOLD);
@@ -301,7 +300,14 @@ final class SettingsWindow {
         }
         ui.tooltip(lx + hw + 4, r, iw - hw - 4, 16, "Quita la marca de captura de todas las cajas.");
         r += 24;
-        r += ui.wrapped(lx, r, iw, "Para bloquear o marcar cajas de captura una a una, usa el candado y la Poké Ball junto a la barra de cajas.", Ui.TEXT_DIM);
+        r += ui.wrapped(lx, r, iw, "Para bloquear o marcar cajas de captura una a una, usa el candado y la Poké Ball junto a la barra de cajas.", Ui.TEXT_DIM) + 6;
+        ui.rect(lx, r, iw, 1, 0x26FFFFFF);
+        r += 6;
+        ui.text(lx, r, "Cajas de crianza", Ui.TEXT);
+        ui.tooltip(lx, r - 2, iw, 12, "Cajas donde van las parejas de cada crianza.", "",
+                "Ninguna se elige sola: tú eliges las tuyas.", "Una caja de crianza no puede ser de captura,", "y organizar y ordenar no la tocan.");
+        r += 14;
+        breedBoxes(p, ui, lx, r, iw, true);
     }
 
     /**
@@ -413,7 +419,7 @@ final class SettingsWindow {
      * Qué crianza mover (todas o una) y sus cajas. Las cajas se eligen tocándolas en la barra de cajas,
      * como al crear una categoría. Cada crianza recuerda las suyas.
      */
-    static int breedBoxes(OrganizerPanel p, Ui ui, int lx, int r, int iw) {
+    static int breedBoxes(OrganizerPanel p, Ui ui, int lx, int r, int iw, boolean fromSettings) {
         OrganizerConfig c = p.cfg();
         var wp = com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs();
         String sel = p.breedSel();
@@ -447,9 +453,15 @@ final class SettingsWindow {
         r += 20;
 
         // Cajas: fichas de las elegidas + «Elegir cajas» (se tocan en la barra de cajas)
-        java.util.List<Integer> boxes = c.boxesFor(sel);
-        boolean general = !sel.isEmpty() && boxes.isEmpty() && !c.breedBoxes.isEmpty();
-        java.util.List<Integer> shown = general ? c.breedBoxes : boxes;
+        // Sin cajas generales: con Todas se ven las de cada crianza, y cada crianza elige las suyas (al empezar, Ninguna).
+        java.util.List<Integer> shown = new java.util.ArrayList<>();
+        java.util.List<Integer> colors = new java.util.ArrayList<>();
+        for (var cr : cs) {
+            if (!sel.isEmpty() && !cr.id().equals(sel)) continue;
+            java.util.List<Integer> own = c.breedBoxesBy.get(cr.id());
+            if (own == null) continue;
+            for (int b : own) if (!shown.contains(b)) { shown.add(b); colors.add(cr.color()); }
+        }
         ui.small(lx, r + 5, "Cajas", Ui.TEXT_DIM);
         int pickW = 78, bx = x0, limit = lx + iw - pickW - 4;
         if (shown.isEmpty()) {
@@ -462,28 +474,30 @@ final class SettingsWindow {
                     ui.text(bx, r + 4, "+" + (shown.size() - i), Ui.TEXT_DIM);
                     break;
                 }
-                ui.box(bx, r, cw, 16, general ? Ui.BTN : Ui.alpha(sel.isEmpty() ? Ui.THEME : col, 0x50),
-                        general ? Ui.BORDER : sel.isEmpty() ? Ui.THEME : col);
-                ui.textCenter(bx + cw / 2 + 1, r + 4, t, general ? Ui.TEXT_DIM : Ui.TEXT);
+                ui.box(bx, r, cw, 16, Ui.alpha(colors.get(i), 0x50), colors.get(i));
+                ui.textCenter(bx + cw / 2 + 1, r + 4, t, Ui.TEXT);
                 bx += cw + 3;
             }
-            if (general && bx + 50 < limit) ui.small(bx + 2, r + 5, "generales", Ui.TEXT_DIM);
         }
         ui.tooltip(x0, r, limit - x0, 16, shown.isEmpty()
-                ? new String[]{"Todavía no hay cajas para esta crianza.", "", "Pulsa Elegir cajas y tócalas", "en la barra de cajas."}
-                : general
-                ? new String[]{"Esta crianza no tiene cajas propias:", "usa las generales.", "",
-                "Elige otras para que no se mezcle", "con tus otras crianzas."}
-                : new String[]{"Aquí van las parejas de esta crianza,", "una pareja por fila, en orden.", "",
-                "Organizar y ordenar no tocan", "estas cajas."});
+                ? (sel.isEmpty()
+                ? new String[]{"Ninguna crianza tiene cajas.", "", "Elige una crianza con < y >,", "luego Elegir cajas."}
+                : new String[]{"Todavía no hay cajas para esta crianza.", "", "Pulsa Elegir cajas y tócalas", "en la barra de cajas."})
+                : new String[]{"Aquí van las parejas,", "una pareja por fila, en orden.", "",
+                "Organizar, ordenar y capturas", "no tocan estas cajas."});
         int px = lx + iw - pickW;
-        if (ui.button(px, r, pickW, 16, "Elegir cajas", Icons.BOX, Ui.Style.NORMAL)) {
+        boolean canPick = !sel.isEmpty();
+        if (ui.button(px, r, pickW, 16, "Elegir cajas", Icons.BOX, canPick ? Ui.Style.NORMAL : Ui.Style.GHOST) && canPick) {
+            java.util.List<Integer> boxes = c.boxesFor(sel);
             PanelState.breedPick = sel;
+            PanelState.breedBackToSettings = fromSettings;
             PanelState.stripMode = PanelState.StripMode.BREED;
             PanelState.settingsOpen = false;
             if (!boxes.isEmpty()) p.goToBox(boxes.get(0));
         }
-        ui.tooltip(px, r, pickW, 16, "Se cierra esta ventana:", "toca las cajas en la barra de cajas,", "como al crear una categoría.", "", "Listo para volver aquí.");
+        ui.tooltip(px, r, pickW, 16, canPick
+                ? new String[]{"Se cierra esta ventana:", "toca las cajas en la barra de cajas,", "como al crear una categoría.", "", "Listo para volver aquí."}
+                : new String[]{"Primero elige una crianza con < y >."});
         r += 20;
 
         int n = wp.memberCount(sel);
@@ -497,6 +511,59 @@ final class SettingsWindow {
                 : new String[]{"Lleva las parejas a sus cajas:", "una pareja por fila, macho a la izquierda", "y hembra a la derecha, en orden C1, C2…", "",
                 "Antes ves la vista previa y confirmas."});
         return r + 22;
+    }
+
+    /** Arrastrando la barra del tamaño de letra. */
+    private static boolean textDrag;
+
+    /** Tamaño de letra con una barra deslizable y un texto de muestra debajo. Devuelve la fila siguiente. */
+    private static int textSlider(Ui ui, OrganizerConfig c, int lx, int r, int iw) {
+        float v = Ui.textScale;
+        ui.text(lx, r, "Tamaño de letra", Ui.TEXT);
+        ui.textRight(lx + iw, r, Math.round(v * 100) + "%", Ui.THEME);
+        r += 13;
+        int tx = lx + 4, tw = iw - 8, ty = r + 6;
+        // Arrastrar: se lee el botón del ratón en cada fotograma
+        long win = MinecraftClient.getInstance().getWindow().getHandle();
+        boolean down = org.lwjgl.glfw.GLFW.glfwGetMouseButton(win, org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_LEFT) == org.lwjgl.glfw.GLFW.GLFW_PRESS;
+        if (!ui.drawing() && ui.hover(lx, r, iw, 14)) {
+            textDrag = true;
+            ui.consume();
+        }
+        if (textDrag && ui.drawing()) {
+            if (!down) {
+                textDrag = false;
+                save();
+            } else {
+                float f = Math.max(0F, Math.min(1F, (ui.mx() - tx) / (float) tw));
+                float nv = Ui.TEXT_MIN + f * (Ui.TEXT_MAX - Ui.TEXT_MIN);
+                nv = Math.round(nv * 20F) / 20F;
+                if (nv != c.textScale) {
+                    c.textScale = nv;
+                    Ui.textScale = nv;
+                    v = nv;
+                }
+            }
+        }
+        float f = (v - Ui.TEXT_MIN) / (Ui.TEXT_MAX - Ui.TEXT_MIN);
+        int kx = tx + Math.round(f * tw);
+        if (ui.drawing()) {
+            ui.round(tx, ty - 2, tw, 4, Ui.alpha(0xFFFFFFFF, 0x22));
+            ui.round(tx, ty - 2, Math.max(4, kx - tx), 4, Ui.THEME);
+            // Marca del tamaño normal
+            int nx = tx + Math.round((1F - Ui.TEXT_MIN) / (Ui.TEXT_MAX - Ui.TEXT_MIN) * tw);
+            ui.rect(nx, ty - 4, 1, 8, Ui.alpha(0xFFFFFFFF, 0x60));
+            boolean hov = textDrag || ui.hover(lx, r, iw, 14);
+            ui.round(kx - 4, ty - 5, 9, 10, hov ? 0xFFFFFFFF : 0xFFDDE1E6);
+            ui.roundBorder(kx - 4, ty - 5, 9, 10, Ui.THEME);
+        }
+        ui.tooltip(lx, r, iw, 14, "§eTamaño de letra", "§7Arrastra: a la izquierda más pequeña,", "§7a la derecha más grande.",
+                "§7La rayita es el tamaño normal.", "", "§7Si algo no cabe, se encoge para caber.");
+        r += 16;
+        // Texto de muestra con el tamaño elegido
+        ui.box(lx, r, iw, 18, Ui.FIELD, Ui.BORDER);
+        ui.textCenter(lx + iw / 2 + 1, r + 5, "Así se ve: Organizar PC", Ui.TEXT);
+        return r + 24;
     }
 
     private static void sizes(OrganizerPanel p, Ui ui, int lx, int r, int iw) {
@@ -535,6 +602,16 @@ final class SettingsWindow {
                 c.ivMarkSize = i;
                 save();
             }
+        }
+        r += 22;
+        r = textSlider(ui, c, lx, r, iw);
+        if (toggle(ui, lx, r, iw, "Pasos a seguir", c.stepsHud && c.stepsHudOutside,
+                "§ePasos a seguir", "§7La ficha con las parejas que toca criar,", "§7dentro y fuera de la PC.", "",
+                "§7Su X la oculta; aquí la vuelves a encender.", "§7Sitio y tamaño: General, Mover paneles.")) {
+            boolean on = !(c.stepsHud && c.stepsHudOutside);
+            c.stepsHud = on;
+            c.stepsHudOutside = on;
+            save();
         }
     }
 

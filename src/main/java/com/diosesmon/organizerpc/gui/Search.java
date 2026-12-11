@@ -93,7 +93,11 @@ final class Search {
 
     // ------------------------------------------------------------------ texto
 
-    private sealed interface Term permits StatTerm, CountTerm, GroupTerm, NameTerm, DexTerm, GenderTerm, ShinyTerm, CastratedTerm, SizeTerm, PairTerm {
+    private sealed interface Term permits StatTerm, CountTerm, GroupTerm, NameTerm, DexTerm, GenderTerm, ShinyTerm, CastratedTerm, SizeTerm, PairTerm, MoveTerm {
+    }
+
+    /** «mov:pulso»: tiene un movimiento cuyo nombre contiene ese texto. «mov=trueno»: justo ese movimiento. */
+    private record MoveTerm(String text, boolean exact) implements Term {
     }
 
     private record StatTerm(StatKey stat, int value) implements Term {
@@ -162,6 +166,16 @@ final class Search {
         String q = norm(raw).replaceAll("agua\\s+([123])", "agua$1").replaceAll("water\\s+([123])", "water$1")
                 .replaceAll("human\\s+like", "humanlike").replaceAll("sin\\s+genero", "singenero").replaceAll("([a-z]+)\\s*[:=]\\s*(31|0)\\b", "$1$2");
         List<Term> out = new ArrayList<>();
+        // mov:pulso dragon (hasta la coma o el final): nombre de un movimiento que tenga
+        var mv = java.util.regex.Pattern.compile("\\b(?:mov|movimiento|move)\\s*([:=])\\s*([^,;]+)").matcher(q);
+        StringBuilder rest = new StringBuilder();
+        while (mv.find()) {
+            String m = mv.group(2).trim().replaceAll("\\s+", " ");
+            if (!m.isEmpty()) out.add(new MoveTerm(m, mv.group(1).equals("=")));
+            mv.appendReplacement(rest, " ");
+        }
+        mv.appendTail(rest);
+        q = rest.toString();
         for (String t : q.split("[\\s,;]+")) {
             if (t.isEmpty()) continue;
             var m = java.util.regex.Pattern.compile("^([a-z]+)(31|0)$").matcher(t);
@@ -226,13 +240,14 @@ final class Search {
                 case StatTerm s -> "· " + s.stat().shortLabel + " en " + s.value();
                 case CountTerm c -> "· " + c.count() + "x31";
                 case GroupTerm g -> "· Grupo huevo " + String.join(" o ", g.groups().stream().map(k -> k.label).toList());
-                case NameTerm n -> "· Nombre contiene " + n.text() + "";
+                case NameTerm n -> "· Nombre o movimiento contiene " + n.text();
                 case DexTerm d -> d.from() == d.to() ? "· Pokédex nº " + d.from() : "· Pokédex del " + d.from() + " al " + d.to();
                 case GenderTerm g -> "· " + genderLabel(g.gender());
                 case ShinyTerm s -> "· Shiny";
                 case CastratedTerm c -> "· Castrado";
                 case PairTerm pt -> "· Pareja P" + pt.number();
                 case SizeTerm z -> "· Tamaño " + z.size();
+                case MoveTerm mt -> mt.exact() ? "· Tiene justo el movimiento " + mt.text() : "· Tiene un movimiento con " + mt.text();
             });
         }
         if (!groups.isEmpty()) {
@@ -252,6 +267,105 @@ final class Search {
         for (StatKey k : StatKey.values()) if (stats[k.ordinal()] >= 0) l.add("· Filtro: " + k.shortLabel + " en " + stats[k.ordinal()]);
         if (count >= 0) l.add("· Filtro: " + count + "x31" + (countOrMore ? " o más" : ""));
         return l;
+    }
+
+    /** ¿Tiene un movimiento (puesto o en Cambiar Movimientos) cuyo nombre contiene este texto? */
+    private static boolean hasMove(PokemonInfo p, String t) {
+        if (t.length() < 3) return false;
+        String sinEsp = t.replace(" ", "");
+        for (String m : com.diosesmon.organizerpc.cobblemon.PcReader.moves(p.uuid())) {
+            String[] k = m.split("\\|", 3);
+            if (k[0].contains(t) || (k.length > 1 && k[1].contains(sinEsp))) return true;
+        }
+        return false;
+    }
+
+    /** ¿Tiene justo este movimiento (nombre completo)? */
+    private static boolean hasMoveExact(PokemonInfo p, String t) {
+        String sinEsp = t.replace(" ", "");
+        for (String m : com.diosesmon.organizerpc.cobblemon.PcReader.moves(p.uuid())) {
+            String[] k = m.split("\\|", 3);
+            if (k[0].equals(t) || (k.length > 1 && k[1].equals(sinEsp))) return true;
+        }
+        return false;
+    }
+
+    // ------------------------------------------------------------------ elegir el movimiento exacto
+
+    private static String sugKey;
+    private static List<String[]> sug = List.of();
+    static final int SUG_ROW = 12, SUG_MAX = 8;
+
+    /** Movimientos de tu PC que contienen lo que escribiste: {nombre, cuántos Pokémon lo tienen}. */
+    static List<String[]> suggestions() {
+        String raw = text == null ? "" : text.trim();
+        String q = norm(raw).replaceFirst("^(?:mov|movimiento|move)\\s*:\\s*", "");
+        String key = q + "#" + System.identityHashCode(cacheModel);
+        if (key.equals(sugKey)) return sug;
+        sugKey = key;
+        sug = List.of();
+        if (cacheModel == null || q.length() < 3 || norm(raw).matches("^(?:mov|movimiento|move)\\s*=.*") || q.contains(" ") && q.split(" ").length > 3) return sug;
+        java.util.Map<String, Integer> cuenta = new java.util.HashMap<>();
+        java.util.Map<String, String> nombre = new java.util.HashMap<>();
+        for (int b = 0; b < cacheModel.boxCount(); b++) {
+            for (int s = 0; s < PcModel.SLOTS_PER_BOX; s++) {
+                UUID u = cacheModel.at(b, s);
+                if (u == null) continue;
+                Set<String> vistos = new HashSet<>();
+                for (String m : com.diosesmon.organizerpc.cobblemon.PcReader.moves(u)) {
+                    String[] k = m.split("\\|", 3);
+                    if (!k[0].contains(q) || !vistos.add(k[0])) continue;
+                    cuenta.merge(k[0], 1, Integer::sum);
+                    nombre.putIfAbsent(k[0], k.length > 2 ? k[2] : k[0]);
+                }
+            }
+        }
+        // Un solo movimiento que se llama justo así: no hace falta elegir
+        if (cuenta.isEmpty() || (cuenta.size() == 1 && cuenta.containsKey(q))) return sug;
+        List<String> orden = new ArrayList<>(cuenta.keySet());
+        // Primero el que se llama justo así, después los que empiezan así, después el resto
+        orden.sort(java.util.Comparator.<String>comparingInt(k -> k.equals(q) ? 0 : k.startsWith(q) ? 1 : 2).thenComparing(k -> k));
+        List<String[]> out = new ArrayList<>();
+        for (String k : orden) out.add(new String[]{nombre.get(k), String.valueOf(cuenta.get(k)), k});
+        sug = out;
+        return sug;
+    }
+
+    static int[] suggestRect(OrganizerPanel p) {
+        List<String[]> l = suggestions();
+        if (l.isEmpty() || p.rSearch == null) return null;
+        int n = Math.min(SUG_MAX, l.size());
+        return new int[]{p.rSearch[0], p.rSearch[1] + p.rSearch[3] + 1, Math.max(120, p.rSearch[2]), 13 + n * SUG_ROW + 2};
+    }
+
+    static boolean inSuggest(OrganizerPanel p, double mx, double my) {
+        int[] r = suggestRect(p);
+        return r != null && mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3];
+    }
+
+    /** Lista debajo de Buscar: eliges Trueno, Onda Trueno… y busca justo ese. */
+    static void suggest(OrganizerPanel p, Ui ui) {
+        int[] r = suggestRect(p);
+        if (r == null) return;
+        List<String[]> l = suggestions();
+        ui.box(r[0], r[1], r[2], r[3], Ui.BG, Ui.THEME);
+        ui.small(r[0] + 4, r[1] + 3, "Movimientos: elige uno", Ui.TEXT_DIM);
+        int y = r[1] + 13;
+        for (int i = 0; i < Math.min(SUG_MAX, l.size()); i++) {
+            String[] s = l.get(i);
+            boolean hov = ui.hover(r[0] + 1, y, r[2] - 2, SUG_ROW);
+            if (hov) ui.rect(r[0] + 1, y, r[2] - 2, SUG_ROW, Ui.BTN_HOVER);
+            int cw = ui.width(s[1]) + 4;
+            ui.fit(r[0] + 5, y + 2, r[2] - 12 - cw, s[0], Ui.TEXT, false);
+            ui.textRight(r[0] + r[2] - 5, y + 2, s[1], Ui.THEME);
+            if (ui.area(r[0] + 1, y, r[2] - 2, SUG_ROW)) {
+                text = "mov=" + s[2];
+                p.searchField.setText(text);
+                p.unfocusFields();
+            }
+            ui.tooltip(r[0] + 1, y, r[2] - 2, SUG_ROW, "§e" + s[0], "§7" + s[1] + " Pokémon de tu PC lo tienen.", "§7Click: buscar justo este movimiento.");
+            y += SUG_ROW;
+        }
     }
 
     private static boolean matches(PokemonInfo p, List<Term> terms) {
@@ -282,7 +396,8 @@ final class Search {
                 case GroupTerm g -> !Collections.disjoint(g.groups(), p.eggGroups());
                 case NameTerm n -> {
                     if (name == null) name = norm(p.name()) + " " + norm(SidePanel.speciesName(p.speciesId())) + " " + p.speciesId();
-                    yield name.contains(n.text());
+                    // Sin «mov:» también vale un movimiento que tenga («pulso» marca a los que tienen Pulso Dragón)
+                    yield name.contains(n.text()) || hasMove(p, n.text());
                 }
                 case DexTerm d -> p.dex() >= d.from() && p.dex() <= d.to();
                 case GenderTerm g -> p.gender() == g.gender();
@@ -293,6 +408,7 @@ final class Search {
                     yield bp != null && bp.number == pt.number();
                 }
                 case SizeTerm z -> z.size().equals(SizeVariation.sizeOf(p.scale()));
+                case MoveTerm mt -> mt.exact() ? hasMoveExact(p, mt.text()) : hasMove(p, mt.text());
             };
             if (!ok) return false;
         }

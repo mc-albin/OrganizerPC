@@ -102,8 +102,19 @@ public final class Ui {
     /** Aplica el tema guardado en la configuración (barato: no hace nada si no cambió). */
     public static void syncTheme() {
         var c = com.diosesmon.organizerpc.OrganizerPCClient.config();
-        if (c != null) applyTheme(c.themeBase, c.themeAccent);
+        if (c != null) {
+            applyTheme(c.themeBase, c.themeAccent);
+            textScale = c.textScale > 0 ? Math.max(TEXT_MIN, Math.min(TEXT_MAX, c.textScale))
+                    : TEXT_SIZES[Math.max(0, Math.min(TEXT_SIZES.length - 1, c.textSize))];
+        }
     }
+
+    /** Tamaño de letra (Ajustes, Tamaños): Normal, Grande, Muy grande. */
+    public static final float[] TEXT_SIZES = {1F, 1.2F, 1.4F};
+    /** Límites de la barra de tamaño de letra. */
+    public static final float TEXT_MIN = 0.8F, TEXT_MAX = 1.6F;
+    /** Escala del texto: los anchos medidos con width() crecen con ella y fit() encoge si no cabe. */
+    public static float textScale = 1F;
 
     // Colores de acento.
     public static final int BLUE = 0xFF5AA9FF;
@@ -165,6 +176,11 @@ public final class Ui {
 
     public List<Text> tooltip() {
         return tooltip;
+    }
+
+    /** Pasa el tooltip de otro Ui (la barra de arriba se dibuja con su propia escala). */
+    public void tooltipFrom(Ui o) {
+        if (o.tooltip != null) tooltip = o.tooltip;
     }
 
     public boolean hover(int x, int y, int w, int h) {
@@ -256,7 +272,21 @@ public final class Ui {
     // ------------------------------------------------------------------ texto
 
     public void text(int x, int y, String s, int color) {
-        if (drawing() && visible(y, 9)) ctx.drawText(tr, s, x, y, color, false);
+        if (!drawing() || !visible(y, 9)) return;
+        float f = textScale;
+        if (f == 1F) {
+            ctx.drawText(tr, s, x, y, color, false);
+            return;
+        }
+        drawScaled(s, x, y + (8 - 8 * f) / 2F, f, color);
+    }
+
+    private void drawScaled(String s, float x, float y, float sc, int color) {
+        ctx.getMatrices().push();
+        ctx.getMatrices().translate(x, y, 0);
+        ctx.getMatrices().scale(sc, sc, 1F);
+        ctx.drawText(tr, s, 0, 0, color, false);
+        ctx.getMatrices().pop();
     }
 
     /** Texto que cabe en {@code maxW}: si no cabe se hace más pequeño (sin «…»), y solo en último caso se corta. */
@@ -270,12 +300,15 @@ public final class Ui {
      */
     public void fit(int x, int y, int maxW, String s, int color, boolean center) {
         if (!drawing() || !visible(y, 9) || s.isEmpty() || maxW <= 0) return;
-        int w = tr.getWidth(s);
+        int raw = tr.getWidth(s), w = width(s);
         if (w <= maxW) {
-            ctx.drawText(tr, s, center ? x + (maxW - w + 1) / 2 : x, y, color, false);
+            if (textScale == 1F) ctx.drawText(tr, s, center ? x + (maxW - w + 1) / 2 : x, y, color, false);
+            else drawScaled(s, center ? x + (maxW - raw * textScale) / 2F : x, y + (8 - 8 * textScale) / 2F, textScale, color);
             return;
         }
-        float sc = Math.max(0.6F, maxW / (float) w);
+        w = raw;
+        // Lo más grande que quepa (hasta el tamaño de letra elegido); si no, se encoge como siempre
+        float sc = Math.max(0.6F, Math.min(textScale, maxW / (float) w));
         String t = s;
         if (w * sc > maxW) t = tr.trimToWidth(s, (int) (maxW / sc));
         float tw = tr.getWidth(t) * sc;
@@ -293,9 +326,10 @@ public final class Ui {
     public static void drawTooltip(DrawContext ctx, List<Text> lines, int mx, int my, int sw, int sh) {
         if (lines == null || lines.isEmpty()) return;
         TextRenderer tr = MinecraftClient.getInstance().textRenderer;
+        float f = textScale;
         int w = 0;
-        for (Text t : lines) w = Math.max(w, tr.getWidth(t));
-        int h = lines.size() * 10 - 1;
+        for (Text t : lines) w = Math.max(w, (int) Math.ceil(tr.getWidth(t) * f));
+        int h = Math.round(lines.size() * 10 * f) - 1;
         int x = mx + 10, y = my - 4;
         if (x + w + 8 > sw) x = Math.max(2, mx - w - 12);
         if (y + h + 8 > sh) y = Math.max(2, sh - h - 8);
@@ -304,20 +338,24 @@ public final class Ui {
         ctx.getMatrices().translate(0, 0, 800);
         Ui ui = new Ui(Mode.DRAW, ctx, -1, -1);
         ui.box(x - 4, y - 4, w + 8, h + 8, 0xF2101216, alpha(THEME, 0xC0));
-        int ty = y;
+        float ty = y;
         for (Text t : lines) {
-            ctx.drawText(tr, t, x, ty, TEXT == 0xFF15181C ? 0xFFF2F3F5 : TEXT, true);
-            ty += 10;
+            ctx.getMatrices().push();
+            ctx.getMatrices().translate(x, ty, 0);
+            ctx.getMatrices().scale(f, f, 1F);
+            ctx.drawText(tr, t, 0, 0, TEXT == 0xFF15181C ? 0xFFF2F3F5 : TEXT, true);
+            ctx.getMatrices().pop();
+            ty += 10 * f;
         }
         ctx.getMatrices().pop();
     }
 
     public void textRight(int rightX, int y, String s, int color) {
-        text(rightX - tr.getWidth(s), y, s, color);
+        text(rightX - width(s), y, s, color);
     }
 
     public void textCenter(int cx, int y, String s, int color) {
-        text(cx - tr.getWidth(s) / 2, y, s, color);
+        text(cx - width(s) / 2, y, s, color);
     }
 
     public String trim(String s, int maxW) {
@@ -326,29 +364,40 @@ public final class Ui {
     }
 
     public int width(String s) {
-        return tr.getWidth(s);
+        int w = tr.getWidth(s);
+        return textScale == 1F ? w : (int) Math.ceil(w * textScale);
     }
 
     /** Texto con salto de línea automático. Devuelve la altura usada. */
     public int wrapped(int x, int y, int maxW, String s, int color) {
-        int h = 0;
-        for (var line : tr.wrapLines(Text.literal(s), maxW)) {
-            if (drawing() && visible(y + h, 9)) ctx.drawText(tr, line, x, y + h, color, false);
-            h += 10;
+        int h = 0, lh = Math.round(10 * textScale);
+        for (var line : tr.wrapLines(lit(s), (int) (maxW / textScale))) {
+            if (drawing() && visible(y + h, lh)) {
+                if (textScale == 1F) ctx.drawText(tr, line, x, y + h, color, false);
+                else {
+                    ctx.getMatrices().push();
+                    ctx.getMatrices().translate(x, y + h, 0);
+                    ctx.getMatrices().scale(textScale, textScale, 1F);
+                    ctx.drawText(tr, line, 0, 0, color, false);
+                    ctx.getMatrices().pop();
+                }
+            }
+            h += lh;
         }
         return h;
     }
 
     public int wrappedHeight(int maxW, String s) {
-        return tr.wrapLines(Text.literal(s), maxW).size() * 10;
+        return tr.wrapLines(lit(s), (int) (maxW / textScale)).size() * Math.round(10 * textScale);
     }
 
     /** Texto pequeño (75 %). */
     public void small(int x, int y, String s, int color) {
         if (!drawing() || !visible(y, 7)) return;
         ctx.getMatrices().push();
-        ctx.getMatrices().translate(x, y, 0);
-        ctx.getMatrices().scale(0.75F, 0.75F, 1F);
+        float f = 0.75F * textScale;
+        ctx.getMatrices().translate(x, y + (6 - 8 * f) / 2F - (6 - 8 * 0.75F) / 2F, 0);
+        ctx.getMatrices().scale(f, f, 1F);
         ctx.drawText(tr, s, 0, 0, color, false);
         ctx.getMatrices().pop();
     }
@@ -357,7 +406,7 @@ public final class Ui {
     public void smallFit(int x, int y, int maxW, String s, int color) {
         if (!drawing() || !visible(y, 7) || s.isEmpty() || maxW <= 0) return;
         int w = tr.getWidth(s);
-        float sc = Math.max(0.5F, Math.min(0.75F, maxW / (float) w));
+        float sc = Math.max(0.5F, Math.min(0.75F * textScale, maxW / (float) w));
         String t = w * sc > maxW ? tr.trimToWidth(s, (int) (maxW / sc)) : s;
         ctx.getMatrices().push();
         ctx.getMatrices().translate(x, y + (6 - 8 * sc) / 2F, 0);
@@ -367,7 +416,7 @@ public final class Ui {
     }
 
     public int smallWidth(String s) {
-        return (int) Math.ceil(tr.getWidth(s) * 0.75F);
+        return (int) Math.ceil(tr.getWidth(s) * 0.75F * textScale);
     }
 
     // ------------------------------------------------------------------ iconos
@@ -412,9 +461,49 @@ public final class Ui {
     public void tooltip(int x, int y, int w, int h, String... lines) {
         if (drawing() && hover(x, y, w, h)) {
             List<Text> l = new ArrayList<>();
-            for (String s : lines) l.add(Text.literal(s));
+            for (String s : lines) l.add(lit(s));
             tooltip = l;
         }
+    }
+
+    /**
+     * Texto con códigos de color: los de Minecraft (§a, §7…) y además «§#RRGGBB» para un color exacto
+     * (el de cada estadística, igual que su brazal).
+     */
+    public static Text lit(String s) {
+        if (s == null || !s.contains("§#")) return Text.literal(s == null ? "" : s);
+        net.minecraft.text.MutableText out = Text.empty();
+        int i = 0;
+        while (i < s.length()) {
+            int j = s.indexOf("§#", i);
+            if (j < 0) {
+                out.append(Text.literal(s.substring(i)));
+                break;
+            }
+            if (j > i) out.append(Text.literal(s.substring(i, j)));
+            if (j + 8 > s.length()) {
+                out.append(Text.literal(s.substring(j)));
+                break;
+            }
+            int col;
+            try {
+                col = Integer.parseInt(s.substring(j + 2, j + 8), 16);
+            } catch (NumberFormatException e) {
+                out.append(Text.literal(s.substring(j, j + 2)));
+                i = j + 2;
+                continue;
+            }
+            int k = s.indexOf("§#", j + 8);
+            String seg = k < 0 ? s.substring(j + 8) : s.substring(j + 8, k);
+            out.append(Text.literal(seg).withColor(col));
+            i = k < 0 ? s.length() : k;
+        }
+        return out;
+    }
+
+    /** «§#RRGGBB» con ese color. */
+    public static String hex(int argb) {
+        return String.format("§#%06X", argb & 0xFFFFFF);
     }
 
     public void tooltipLines(int x, int y, int w, int h, List<String> lines) {
