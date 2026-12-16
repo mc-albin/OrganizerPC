@@ -446,8 +446,8 @@ final class SettingsWindow {
             sel = p.breedSel();
         }
         ui.tooltip(x0 + 16, r, w - 32, 16, sel.isEmpty()
-                ? new String[]{"Todas tus crianzas.", "", "Cada una va a sus propias cajas.",
-                "Las que no tienen cajas propias", "van a las cajas generales.", "", "Con < y > eliges una sola."}
+                ? new String[]{"Todas tus crianzas.", "", "Con cajas elegidas aquí van todas juntas,", "en orden de prioridad, aunque sean",
+                "cajas de otra crianza.", "Sin cajas aquí, cada una va a las suyas.", "", "Con < y > eliges una sola."}
                 : new String[]{"Crianza " + name + ".", "", "Tiene sus propias cajas: así no se",
                 "mezcla con tus otras crianzas.", "", "Con < y > cambias de crianza."});
         r += 20;
@@ -456,7 +456,9 @@ final class SettingsWindow {
         // Sin cajas generales: con Todas se ven las de cada crianza, y cada crianza elige las suyas (al empezar, Ninguna).
         java.util.List<Integer> shown = new java.util.ArrayList<>();
         java.util.List<Integer> colors = new java.util.ArrayList<>();
-        for (var cr : cs) {
+        // Todas: las cajas para todas las crianzas juntas (pueden ser cajas de una crianza)
+        if (sel.isEmpty()) for (int b : c.breedBoxes) { shown.add(b); colors.add(Ui.THEME); }
+        if (!sel.isEmpty()) for (var cr : cs) {
             if (!sel.isEmpty() && !cr.id().equals(sel)) continue;
             java.util.List<Integer> own = c.breedBoxesBy.get(cr.id());
             if (own == null) continue;
@@ -481,12 +483,13 @@ final class SettingsWindow {
         }
         ui.tooltip(x0, r, limit - x0, 16, shown.isEmpty()
                 ? (sel.isEmpty()
-                ? new String[]{"Ninguna crianza tiene cajas.", "", "Elige una crianza con < y >,", "luego Elegir cajas."}
+                ? new String[]{"Sin cajas para todas las crianzas.", "", "Pulsa Elegir cajas: van todas juntas,", "en orden, una pareja por fila.", "",
+                "O elige una crianza con < y >", "para darle sus propias cajas."}
                 : new String[]{"Todavía no hay cajas para esta crianza.", "", "Pulsa Elegir cajas y tócalas", "en la barra de cajas."})
                 : new String[]{"Aquí van las parejas,", "una pareja por fila, en orden.", "",
                 "Organizar, ordenar y capturas", "no tocan estas cajas."});
         int px = lx + iw - pickW;
-        boolean canPick = !sel.isEmpty();
+        boolean canPick = true;
         if (ui.button(px, r, pickW, 16, "Elegir cajas", Icons.BOX, canPick ? Ui.Style.NORMAL : Ui.Style.GHOST) && canPick) {
             java.util.List<Integer> boxes = c.boxesFor(sel);
             PanelState.breedPick = sel;
@@ -537,7 +540,8 @@ final class SettingsWindow {
             } else {
                 float f = Math.max(0F, Math.min(1F, (ui.mx() - tx) / (float) tw));
                 float nv = Ui.TEXT_MIN + f * (Ui.TEXT_MAX - Ui.TEXT_MIN);
-                nv = Math.round(nv * 20F) / 20F;
+                // De 1 % en 1 %
+                nv = Math.round(nv * 100F) / 100F;
                 if (nv != c.textScale) {
                     c.textScale = nv;
                     Ui.textScale = nv;
@@ -605,12 +609,18 @@ final class SettingsWindow {
         }
         r += 22;
         r = textSlider(ui, c, lx, r, iw);
-        if (toggle(ui, lx, r, iw, "Pasos a seguir", c.stepsHud && c.stepsHudOutside,
-                "§ePasos a seguir", "§7La ficha con las parejas que toca criar,", "§7dentro y fuera de la PC.", "",
-                "§7Su X la oculta; aquí la vuelves a encender.", "§7Sitio y tamaño: General, Mover paneles.")) {
-            boolean on = !(c.stepsHud && c.stepsHudOutside);
-            c.stepsHud = on;
-            c.stepsHudOutside = on;
+        // Las dos en una fila: así caben encima de Listo
+        int hw = (iw - 4) / 2;
+        if (toggle(ui, lx, r, hw, "Pasos en la PC", c.stepsHud,
+                "§ePasos a seguir en la PC", "§7La ficha con las parejas que llevas", "§7en el equipo, abajo a la derecha.", "",
+                "§7Su X la oculta solo en la PC.")) {
+            c.stepsHud = !c.stepsHud;
+            save();
+        }
+        if (toggle(ui, lx + hw + 4, r, iw - hw - 4, "Pasos fuera", c.stepsHudOutside,
+                "§ePasos a seguir fuera de la PC", "§7La ficha mientras juegas, con las parejas", "§7que llevas en el equipo.", "",
+                "§7Su X la oculta solo fuera.", "§7Sitio y tamaño: General, Mover paneles.")) {
+            c.stepsHudOutside = !c.stepsHudOutside;
             save();
         }
     }

@@ -50,13 +50,13 @@ public final class OrganizerPCClient implements ClientModInitializer {
                 c -> com.diosesmon.organizerpc.update.Updater.applyOnExit());
         // Se engancha a la PC original de Cobblemon cada vez que se inicializa (abrir o redimensionar).
         ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
+            // La X de Pasos a seguir la oculta. Va antes que el organizador: la ficha está encima de todo y su click gana
+            net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents.allowMouseClick(screen).register(
+                    (s, mx, my, b) -> b != 0 || com.diosesmon.organizerpc.gui.StepsHud.click(mx, my));
             if (screen instanceof PCGUI gui) PcScreenHook.attach(gui);
             // Pasos a seguir también encima de otras pantallas (la guardería, el chat…). Fabric borra los eventos de la
             // pantalla cada vez que se reinicia (al volver de la PC a la guardería), así que se registra en cada init.
             ScreenEvents.afterRender(screen).register((s, ctx, mx, my, d) -> com.diosesmon.organizerpc.gui.StepsHud.renderScreen(s, ctx));
-            // La X de Pasos a seguir la oculta
-            net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents.allowMouseClick(screen).register(
-                    (s, mx, my, b) -> b != 0 || com.diosesmon.organizerpc.gui.StepsHud.click(mx, my));
         });
         ClientTickEvents.END_CLIENT_TICK.register(MoveExecutor::tick);
         // Busca actualizaciones otra vez cada 30 minutos mientras juegas

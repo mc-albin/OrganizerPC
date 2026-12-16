@@ -54,6 +54,9 @@ final class EggHover {
             for (EggGroupKey g : cachedGroups) names.add(g.label);
             if (names.isEmpty()) names.add("Desconocido");
             if (PcReader.info(mon).castrated()) names.add("Castrado");
+            // Con qué probabilidad nace de cada sexo
+            String sx = com.diosesmon.organizerpc.crianza.Especies.sexos(mon.getSpecies().getNationalPokedexNumber());
+            if (!sx.isEmpty()) names.add(sx.startsWith("♂") ? "Género " + sx : sx);
         }
         // Crianza de la wiki: a qué crianza y pareja va, qué paso y si cambia de género.
         List<String> wiki = new ArrayList<>();

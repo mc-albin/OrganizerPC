@@ -40,6 +40,8 @@ public final class CriaCfg {
     public int reach;
     /** Color que eligió el jugador para sus parejas («#RRGGBB»); vacío = el de su puesto. */
     public String color = "";
+    /** Solo Pokémon de un grupo huevo de tu Pokémon (sin puentes por otros grupos). */
+    public boolean soloGrupo;
 
     /** Estadísticas elegidas en orden: los IV de tu hembra van al final (su IV principal, el último). */
     public List<Integer> picked() {

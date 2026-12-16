@@ -116,19 +116,19 @@ public final class PartyNameplates {
             matrices.translate(0.0, yOff, -z);
 
             // Solo el símbolo del sexo que debe salir la cría (♂ azul, ♀ rosa; ★ dorada si es la final), grande y con borde
-            String g = glyph(mark);
-            int gc = "★".equals(g) ? 0xFFFFD25A : "♀".equals(g) ? 0xFFFF77B4 : "⚲".equals(g) ? 0xFFB07CFF : 0xFF5DADEC;
+            String g0 = glyph(mark);
+            int gc = "★".equals(g0) ? 0xFFFFD25A : "♀".equals(g0) ? 0xFFFF77B4 : "⚲".equals(g0) ? 0xFFB07CFF : 0xFF5DADEC;
+            // El sexo que eliges para la cría en la guardería, no el de este Pokémon
+            String g = g0;
             TextRenderer tr = mc.textRenderer;
             matrices.push();
             matrices.translate(0.0, (0.025F * scale) * 4F, 0.0);
             matrices.scale(0.05F * scale, -0.05F * scale, scale);
             Matrix4f m = matrices.peek().getPositionMatrix();
             float x = -tr.getWidth(g) / 2F, gy = -8F;
-            tr.draw(g, x, gy, 0x40FFFFFF, false, m, consumers, TextRenderer.TextLayerType.SEE_THROUGH, 0, full);
-            for (int[] d : new int[][]{{-1, 0}, {1, 0}, {0, -1}, {0, 1}})
-                tr.draw(g, x + d[0] * 0.6F, gy + d[1] * 0.6F, 0xFF101215, false, m, consumers, TextRenderer.TextLayerType.NORMAL, 0, full);
-            matrices.translate(0, 0, -0.01F);
-            tr.draw(g, x, gy, gc, false, matrices.peek().getPositionMatrix(), consumers, TextRenderer.TextLayerType.NORMAL, 0, full);
+            tr.draw(g, x, gy, Ui.alpha(gc, 0x50), false, m, consumers, TextRenderer.TextLayerType.SEE_THROUGH, 0, full);
+            // Con su color y borde oscuro (como un cartel brillante): antes el borde tapaba el color
+            tr.drawWithOutline(net.minecraft.text.Text.literal(g).asOrderedText(), x, gy, gc, 0xFF101215, m, consumers, full);
             matrices.pop();
 
             if (stack != null && !stack.isEmpty()) {

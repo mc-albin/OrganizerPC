@@ -55,6 +55,16 @@ public final class Especies {
     public static final List<String> HUEVOS = List.of("Monstruo", "Agua 1", "Agua 2", "Agua 3", "Bicho", "Volador", "Campo", "Hada",
             "Planta", "Humanoide", "Mineral", "Amorfo", "Dragón", "Ditto");
 
+    /**
+     * Formas de Alola hasta la 7.ª generación: cada una va con su propio número (10000 + Pokédex) para que el motor la
+     * críe aparte de la normal. [especie, de quién evoluciona]: Ninetales de Alola sale de Vulpix de Alola; Raichu,
+     * Exeggutor y Marowak de Alola salen de la especie normal al evolucionar, como en la página.
+     */
+    public static final int ALOLA = 10000;
+    private static final int[][] FORMAS_ALOLA = {{19, 0}, {20, ALOLA + 19}, {26, 25}, {27, 0}, {28, ALOLA + 27}, {37, 0}, {38, ALOLA + 37},
+            {50, 0}, {51, ALOLA + 50}, {52, 0}, {53, ALOLA + 52}, {74, 0}, {75, ALOLA + 74}, {76, ALOLA + 75}, {88, 0}, {89, ALOLA + 88},
+            {103, 102}, {105, 104}};
+
     private static final Map<Integer, List<Integer>> LINEA = new HashMap<>();
     private static final Map<Integer, Set<Integer>> FAM = new HashMap<>();
     private static final Map<Integer, Integer> SAFARI_COST = new HashMap<>();
@@ -77,6 +87,10 @@ public final class Especies {
                 for (int k = 0; k < Math.min(6, p.length); k++) s[k] = Integer.parseInt(p[k].trim());
             }
             PDX.put(i, new Sp(i, c[1], e, Integer.parseInt(c[3]), Integer.parseInt(c[4]), Integer.parseInt(c[5]), s, "1".equals(c[7])));
+        }
+        for (int[] a : FORMAS_ALOLA) {
+            Sp b = PDX.get(a[0]);
+            if (b != null) PDX.put(ALOLA + a[0], new Sp(ALOLA + a[0], b.n() + " de Alola", b.e(), a[1], b.cr(), b.gr(), b.s(), b.lock()));
         }
         for (String l : lines("safari.tsv")) {
             String[] c = l.split("\t");
@@ -140,6 +154,22 @@ public final class Especies {
             // Sin datos: la crianza no tendrá especies.
         }
         return out;
+    }
+
+    /** ¿Es una forma de Alola? */
+    public static boolean alola(int dex) {
+        return dex > ALOLA;
+    }
+
+    /** Número de la Pokédex de verdad (sin la forma). */
+    public static int pokedex(int dex) {
+        return dex > ALOLA ? dex - ALOLA : dex;
+    }
+
+    /** El número de la forma de Alola de esa especie (o el mismo si no tiene). */
+    public static int deAlola(int dex) {
+        load();
+        return PDX.containsKey(ALOLA + dex) ? ALOLA + dex : dex;
     }
 
     public static Sp sp(int dex) {
@@ -216,6 +246,26 @@ public final class Especies {
         if (sp(dex) == null) return dex;
         List<Integer> l = lineaDe(dex);
         return l.get(l.size() - 1);
+    }
+
+    /** Cómo nacen: «Solo macho», «Solo hembra», «Sin sexo» o «♂ 87 % · ♀ 13 %». */
+    public static String sexos(int dex) {
+        Sp s = sp(dex);
+        if (s == null) return "";
+        int g = s.gr();
+        if (g < 0) return "Sin sexo";
+        if (g == 0) return "Solo macho";
+        if (g == 8) return "Solo hembra";
+        int f = Math.round(g * 100F / 8F);
+        return "♂ " + (100 - f) + " % · ♀ " + f + " %";
+    }
+
+    /** Probabilidad en % de que nazca de ese sexo ('M' o 'F'); -1 si no tiene sexo. */
+    public static int pctSexo(int dex, char g) {
+        Sp s = sp(dex);
+        if (s == null || s.gr() < 0) return -1;
+        int f = Math.round(s.gr() * 100F / 8F);
+        return g == 'F' ? f : 100 - f;
     }
 
     /** Línea entera de un solo sexo (Flabébé, Tauros, Miltank…). */

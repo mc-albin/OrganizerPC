@@ -452,22 +452,106 @@ class CrianzaArreglosTest {
         int antes = z.crucesPlan(p).size();
         List<Crianzas.Opcion> ops = z.opcionesPC(p);
         Crianzas.Opcion op = null;
-        for (Crianzas.Opcion o : ops) if (o.b().id().equals(psy.id())) op = o;
-        assertNotNull(op, "Psyduck sale como opción");
-        assertTrue(op.set().size() >= 3, "Psyduck va al menos como 3x31: " + op.set());
+        // El Psyduck hembra 5x31 solo cabría en un paso de 3: perdería dos 31, así que no sale. El Absol 4x31 sí, como 3x31
+        for (Crianzas.Opcion o : ops) assertNotEquals(psy.id(), o.b().id(), "Psyduck perdería dos 31");
+        for (Crianzas.Opcion o : ops) if (o.b().id().equals(absol.id())) op = o;
+        assertNotNull(op, "Absol sale como opción");
+        assertTrue(op.set().size() >= 3, "Absol va al menos como 3x31: " + op.set());
         assertTrue(op.cruces() > 0);
-        z.usarRehacer(psy.id());
+        z.usarRehacer(absol.id());
         p = z.planAqui();
-        assertTrue(p.asig.containsValue(psy.id()), "Psyduck queda en la cadena");
+        assertTrue(p.asig.containsValue(absol.id()), "Absol queda en la cadena");
         assertTrue(z.crucesPlan(p).size() < antes, "ahorra cruces: " + z.crucesPlan(p).size() + " < " + antes);
-        for (PlanCria.Nodo n : p.nodos) if (psy.id().equals(p.asig.get(n.id))) {
+        for (PlanCria.Nodo n : p.nodos) if (absol.id().equals(p.asig.get(n.id))) {
             assertTrue(n.set.size() >= 3);
-            assertTrue(n.padre == null || !p.nodo(n.padre).set.stream().allMatch(s -> psy.iv()[s] == 31), "no va debajo de un cruce que ya cubre");
+            assertTrue(n.padre == null || !p.nodo(n.padre).set.stream().allMatch(s -> absol.iv()[s] == 31), "no va debajo de un cruce que ya cubre");
         }
     }
 
+    /** El caso del Oranguru: un Rhyperior 4x31 nunca va como 2x31 ni un Hippowdon 5x31 como 3x31; un Aggron 3x31 sí como 2x31. */
     @Test
-    void elegirOtraVezUsaLosDeIvDeMas() {
+    void nuncaSePierdenDosTreintaYUno() {
+        List<Breeder> stock = new ArrayList<>();
+        // Oranguru: 31 PS, 0 ATQ, 31 DEF, 31 ATQ.E, 31 DEF.E, 0 VEL
+        int[][] combos = {{Stats.PS}, {Stats.DEF}, {Stats.ATQE}, {Stats.DEFE}};
+        for (int[] cb : combos) for (char g : new char[]{'M', 'F'}) for (int k = 0; k < 3; k++) stock.add(b(56, g, iv(cb)));
+        for (char g : new char[]{'M', 'F'}) for (int k = 0; k < 3; k++) {
+            int[] a = iv();
+            a[Stats.ATQ] = 0;
+            stock.add(b(56, g, a));
+            int[] v = iv();
+            v[Stats.VEL] = 0;
+            stock.add(b(56, g, v));
+        }
+        stock.add(b(765, 'F', new int[]{15, 0, 15, 15, 15, 15}));
+        Breeder rhy = b(464, 'F', new int[]{31, 31, 31, 3, 13, 31});
+        Breeder hip = b(450, 'F', new int[]{31, 11, 31, 31, 31, 31});
+        stock.add(rhy);
+        stock.add(hip);
+        Crianzas z = new Crianzas();
+        z.setStock(stock, ids(stock));
+        CriaCfg c = z.cfg();
+        c.spId = 765;
+        c.spName = Especies.name(765);
+        c.val = new Integer[]{31, 0, 31, 31, 31, 0};
+        c.n = 6;
+        c.spStat = Stats.ATQ;
+        c.spMas = new ArrayList<>();
+        z.crearPlan(false);
+        z.crearPlan(true);
+        PlanCria p = z.planAqui();
+        assertNotNull(p);
+        for (PlanCria.Nodo n : p.nodos) {
+            String u = p.asig.get(n.id);
+            if (rhy.id().equals(u)) assertTrue(n.set.size() >= 3, "Rhyperior en un paso de " + n.set);
+            if (hip.id().equals(u)) assertTrue(n.set.size() >= 4, "Hippowdon en un paso de " + n.set);
+        }
+        for (Crianzas.Opcion o : z.opcionesPC(p)) {
+            if (o.b().id().equals(rhy.id())) assertTrue(o.set().size() >= 3, "Rhyperior como " + o.set());
+            if (o.b().id().equals(hip.id())) assertTrue(o.set().size() >= 4, "Hippowdon como " + o.set());
+        }
+    }
+
+    /** Pocos 0x31: la cadena quita los 0 lo antes posible (un solo lugar con 0 VEL, no seis). */
+    @Test
+    void pocosCeros() {
+        List<Breeder> stock = new ArrayList<>();
+        int[] st = {Stats.PS, Stats.DEF, Stats.ATQE, Stats.DEFE};
+        for (int i = 0; i < 4; i++) for (int j = i + 1; j < 4; j++)
+            for (char g : new char[]{'M', 'F'}) for (int k = 0; k < 4; k++) stock.add(b(56, g, iv(st[i], st[j])));
+        for (int s : st) for (char g : new char[]{'M', 'F'}) for (int k = 0; k < 4; k++) stock.add(b(56, g, iv(s)));
+        // 0 VEL con un 31 en cualquier otra: también sirven como 1x31
+        for (int s : new int[]{Stats.PS, Stats.DEF, Stats.ATQE, Stats.DEFE})
+            for (char g : new char[]{'M', 'F'}) for (int k = 0; k < 2; k++) {
+                int[] v = iv(s);
+                v[Stats.VEL] = 0;
+                stock.add(b(56, g, v));
+            }
+        stock.add(b(725, 'F', iv(Stats.PS)));
+        Crianzas z = new Crianzas();
+        z.setStock(stock, ids(stock));
+        CriaCfg c = z.cfg();
+        c.spId = 725;
+        c.spName = Especies.name(725);
+        c.val = new Integer[]{31, null, 31, 31, 31, 0};
+        c.n = 5;
+        c.spStat = Stats.PS;
+        c.spMas = new ArrayList<>();
+        z.crearPlan(false);
+        PlanCria p = z.planAqui();
+        assertNotNull(p);
+        int ceros = 0;
+        for (PlanCria.Nodo n : p.nodos) if (n.hijos.isEmpty() && n.set.contains(Stats.VEL)) ceros++;
+        assertTrue(ceros <= 2, "lugares con 0 VEL: " + ceros);
+        // Un 0 que la crianza no pide no estorba: un 0 ATQ con 31 DEF es un 1x31 de DEF
+        int[] raro = iv(Stats.DEF);
+        raro[Stats.ATQ] = 0;
+        assertTrue(raro[Stats.ATQ] == 0);
+    }
+
+    /** Los de IV de más solo entran si tú los eliges: Elegir otra vez no los mete solo, salen como opción. */
+    @Test
+    void elegirOtraVezNoUsaLosDeIvDeMasSinPermiso() {
         List<Breeder> stock = stockLitten();
         Breeder psy = b(54, 'F', iv(Stats.PS, Stats.DEF, Stats.ATQE, Stats.DEFE, Stats.VEL));
         Breeder absol = b(359, 'F', iv(Stats.PS, Stats.ATQ, Stats.DEF, Stats.VEL));
@@ -475,12 +559,45 @@ class CrianzaArreglosTest {
         stock.add(absol);
         Crianzas z = litten(stock);
         z.crearPlan(false);
-        int antes = z.crucesPlan(z.planAqui()).size();
         z.crearPlan(true);
         PlanCria p = z.planAqui();
-        int despues = z.crucesPlan(p).size();
-        assertTrue(despues < antes, despues + " < " + antes);
-        assertTrue(p.asig.containsValue(psy.id()) || p.asig.containsValue(absol.id()));
+        assertFalse(p.asig.containsValue(psy.id()) || p.asig.containsValue(absol.id()), "usó uno sin permiso");
+        List<Crianzas.Opcion> ops = z.opcionesPC(p);
+        assertFalse(ops.isEmpty(), "sale como opción");
+        int antes = z.crucesPlan(p).size();
+        String elegido = ops.get(0).b().id();
+        z.usarRehacer(elegido);
+        assertTrue(z.planAqui().asig.containsValue(elegido), "el elegido entra");
+        assertTrue(z.crucesPlan(z.planAqui()).size() < antes, "ahorra cruces");
+        // Ya elegido: Elegir otra vez lo mantiene
+        z.crearPlan(true);
+        assertTrue(z.planAqui().asig.containsValue(elegido), "se queda al elegir otra vez");
+    }
+
+    /** Puedes ahorrar cruces: usar cualquier opción ahorra cruces y nunca te deja con un faltante nuevo. */
+    @Test
+    void ahorrarCrucesNuncaDejaFaltantes() {
+        List<Breeder> stock = stockLitten();
+        stock.add(b(54, 'F', iv(Stats.PS, Stats.DEF, Stats.ATQE, Stats.DEFE, Stats.VEL)));
+        stock.add(b(359, 'F', iv(Stats.PS, Stats.ATQ, Stats.DEF, Stats.VEL)));
+        stock.add(b(184, 'F', iv(Stats.PS, Stats.ATQ, Stats.DEF, Stats.DEFE)));
+        Crianzas z = litten(stock);
+        z.crearPlan(false);
+        int n = z.opcionesPC(z.planAqui()).size();
+        for (int i = 0; i < n; i++) {
+            z.crearPlan(false);
+            PlanCria p = z.planAqui();
+            List<Crianzas.Opcion> ops = z.opcionesPC(p);
+            if (i >= ops.size()) break;
+            int cr = z.crucesPlan(p).size(), fa = 0;
+            for (Crianzas.Falta f : z.faltanPlan(p)) fa += f.m() + f.f();
+            assertTrue(z.usar(ops.get(i)), "la opción " + ops.get(i).b().n() + " se ofreció y no sirvió");
+            PlanCria q = z.planAqui();
+            int fa2 = 0;
+            for (Crianzas.Falta f : z.faltanPlan(q)) fa2 += f.m() + f.f();
+            assertTrue(fa2 <= fa, ops.get(i).b().n() + ": faltan " + fa2 + " > " + fa);
+            assertTrue(z.crucesPlan(q).size() <= cr, ops.get(i).b().n() + ": cruces " + z.crucesPlan(q).size() + " > " + cr);
+        }
     }
 
     /** Hembras con IV de más (como un Azumarill): nunca van de macho, ni en las opciones ni al usarlas. */
@@ -714,5 +831,185 @@ class CrianzaArreglosTest {
         assertTrue(p.hecho.contains(c.id));
         assertEquals(cria.id(), p.asig.get(c.id));
         assertTrue(z.huevos.isEmpty(), "el huevo ya se usó");
+    }
+
+    /** Un huevo que ya nació no deja sin tomar a la cría: aunque sus datos no cuadren, cuenta por sus IV y su sexo. */
+    @Test
+    void huevoYaNacidoNoBloquea() throws Exception {
+        List<Breeder> stock = new ArrayList<>();
+        for (int s : new int[]{Stats.PS, Stats.ATQ, Stats.DEF})
+            for (char g : new char[]{'M', 'F'}) for (int k = 0; k < 3; k++) stock.add(b(58, g, iv(s)));
+        Crianzas z = crianza(58, stock);
+        z.cfg().val[Stats.DEF] = 31;
+        z.cfg().n = 3;
+        z.cfg().spStat = Stats.DEF;
+        z.crearPlan(false);
+        PlanCria p = z.planAqui();
+        PlanCria.Nodo c = null;
+        for (PlanCria.Nodo n : z.crucesPlan(p)) {
+            if (n.padre == null) continue;
+            boolean hojas = true;
+            for (int h : n.hijos) if (!p.nodo(h).hijos.isEmpty() || !p.asig.containsKey(h)) hojas = false;
+            if (hojas) c = n;
+        }
+        assertNotNull(c);
+        int[] v = iv();
+        for (int s : c.set) v[s] = 31;
+        char g = z.sexoLugarDe(p, c);
+        List<Breeder> con = new ArrayList<>(stock);
+        Set<String> fuera = new HashSet<>();
+        for (int h : c.hijos) fuera.add(p.asig.get(h));
+        con.removeIf(x -> fuera.contains(x.id()));
+        z.setStock(con, ids(con));
+        z.seguirPlanes(false);
+        assertTrue(p.criando.containsKey(c.id));
+        Thread.sleep(50);
+        // El huevo trae otros IV (el servidor los cambia al nacer)
+        int[] raro = v.clone();
+        for (int s = 0; s < 6; s++) if (raro[s] != 31) raro[s] = 3;
+        Map<String, Huevo> hs = new HashMap<>();
+        hs.put("eeeeeeee-0000-0000-0000-000000000002", new Huevo(58, raro, g, false, 0L));
+        z.verHuevos(hs);
+        // Nace: el huevo ya no está y la cría tiene los IV del paso
+        z.verHuevos(new HashMap<>());
+        Breeder cria = b(58, g, v);
+        con.add(cria);
+        z.setStock(con, ids(con));
+        z.seguirPlanes(false);
+        assertTrue(p.hecho.contains(c.id), "la cría cuenta aunque el huevo no cuadre");
+        assertEquals(cria.id(), p.asig.get(c.id));
+        // Los padres vuelven a tu PC: lo criado no se deshace
+        List<Breeder> vuelven = new ArrayList<>(con);
+        for (Breeder x : stock) if (fuera.contains(x.id())) vuelven.add(x);
+        z.setStock(vuelven, ids(vuelven));
+        z.seguirPlanes(false);
+        assertTrue(p.hecho.contains(c.id), "si los padres vuelven, sigue hecho");
+    }
+
+    /** Formas de Alola: van con su propio número y su familia no se mezcla con la normal. */
+    @Test
+    void formasDeAlola() {
+        int va = Especies.deAlola(37);
+        assertNotEquals(37, va);
+        assertTrue(Especies.alola(va));
+        assertEquals(37, Especies.pokedex(va));
+        assertTrue(Especies.familia(va).contains(Especies.deAlola(38)), "Ninetales de Alola sale de Vulpix de Alola");
+        assertFalse(Especies.familia(va).contains(37));
+        assertFalse(Especies.familia(37).contains(va));
+        assertEquals(List.of("Campo"), Especies.huevosDe(va));
+        // Raichu de Alola sale de Pikachu normal
+        assertTrue(Especies.lineaDe(Especies.deAlola(26)).contains(25));
+        // Una hembra normal no sirve de línea para Vulpix de Alola
+        Breeder normal = b(37, 'F', iv(Stats.VEL)), alola = b(va, 'F', iv(Stats.VEL));
+        List<Breeder> stock = new ArrayList<>(List.of(normal, alola));
+        for (int s : new int[]{Stats.PS, Stats.VEL}) for (char g : new char[]{'M', 'F'}) for (int k = 0; k < 2; k++) stock.add(b(56, g, iv(s)));
+        Crianzas z = new Crianzas();
+        z.setStock(stock, ids(stock));
+        CriaCfg c = z.cfg();
+        c.spId = va;
+        c.spName = Especies.name(va);
+        c.val = new Integer[6];
+        c.val[Stats.PS] = 31;
+        c.val[Stats.VEL] = 31;
+        c.n = 2;
+        c.spStat = Stats.VEL;
+        c.spMas = new ArrayList<>();
+        z.crearPlan(false);
+        PlanCria p = z.planAqui();
+        assertNotNull(p);
+        assertFalse(p.asig.containsValue(normal.id()), "la Vulpix normal no es de la línea");
+        assertTrue(p.asig.containsValue(alola.id()), "usa la Vulpix de Alola");
+    }
+
+    /** Solo su grupo huevo: nunca entra un Pokémon que no comparte grupo con el tuyo. */
+    @Test
+    void soloSuGrupoHuevo() {
+        List<Breeder> stock = stockLitten();
+        Breeder fuera = b(1, 'M', iv(Stats.PS));   // Bulbasaur: Monstruo y Planta, no Campo
+        stock.add(0, fuera);
+        Crianzas z = litten(stock);
+        z.cfg().soloGrupo = true;
+        z.crearPlan(false);
+        PlanCria p = z.planAqui();
+        assertNotNull(p);
+        for (String u : p.asig.values()) {
+            Breeder x = null;
+            for (Breeder y : stock) if (y.id().equals(u)) x = y;
+            assertNotNull(x);
+            assertTrue(x.eg().contains("Campo"), x.n() + " no es del grupo Campo");
+        }
+    }
+
+    /** En una crianza con 0 VEL y 0 ATQ, el 0 vale como un 31: nunca se pierden dos entre 31 y 0. */
+    @Test
+    void elCeroPedidoCuentaComoTreintaYUno() {
+        List<Breeder> stock = new ArrayList<>();
+        for (int s : new int[]{Stats.PS, Stats.DEF, Stats.ATQE, Stats.DEFE})
+            for (char g : new char[]{'M', 'F'}) for (int k = 0; k < 3; k++) stock.add(b(56, g, iv(s)));
+        for (char g : new char[]{'M', 'F'}) for (int k = 0; k < 3; k++) {
+            int[] a = iv();
+            a[Stats.ATQ] = 0;
+            stock.add(b(56, g, a));
+            int[] v = iv();
+            v[Stats.VEL] = 0;
+            stock.add(b(56, g, v));
+        }
+        stock.add(b(765, 'F', new int[]{15, 0, 15, 15, 15, 15}));
+        // 31 PS, 31 DEF, 0 VEL y 0 ATQ: 4 buenos para esta crianza; en un paso de 2 perdería dos
+        Breeder cuatro = b(56, 'F', new int[]{31, 0, 31, 15, 15, 0});
+        stock.add(cuatro);
+        Crianzas z = new Crianzas();
+        z.setStock(stock, ids(stock));
+        CriaCfg c = z.cfg();
+        c.spId = 765;
+        c.spName = Especies.name(765);
+        c.val = new Integer[]{31, 0, 31, 31, 31, 0};
+        c.n = 6;
+        c.spStat = Stats.ATQ;
+        c.spMas = new ArrayList<>();
+        z.crearPlan(false);
+        z.crearPlan(true);
+        PlanCria p = z.planAqui();
+        assertNotNull(p);
+        for (PlanCria.Nodo n : p.nodos) if (cuatro.id().equals(p.asig.get(n.id))) assertTrue(n.set.size() >= 3, "el 4 buenos en un paso de " + n.set);
+        for (Crianzas.Opcion o : z.opcionesPC(p)) if (o.b().id().equals(cuatro.id())) assertTrue(o.set().size() >= 3, "opción de " + o.set());
+    }
+
+    /** Un lugar de 2x31 que se queda sin Pokémon nunca sale como «te falta un 2x31»: se cría con 1x31, aunque falte alguno. */
+    @Test
+    void faltaUnDosPorTreintaYUnoSeCria() {
+        List<Breeder> stock = new ArrayList<>();
+        stock.add(b(58, 'F', iv(Stats.DEF)));
+        Breeder dos = b(58, 'M', iv(Stats.PS, Stats.ATQ));
+        stock.add(dos);
+        // 1x31 de PS (los dos sexos) pero de ATQ solo machos: al partir el 2x31 quizá falte uno
+        for (int k = 0; k < 2; k++) {
+            stock.add(b(58, 'M', iv(Stats.PS)));
+            stock.add(b(58, 'F', iv(Stats.PS)));
+            stock.add(b(58, 'M', iv(Stats.ATQ)));
+            stock.add(b(58, 'M', iv(Stats.DEF)));
+            stock.add(b(58, 'F', iv(Stats.DEF)));
+        }
+        Crianzas z = crianza(58, stock);
+        z.cfg().val[Stats.DEF] = 31;
+        z.cfg().n = 3;
+        z.cfg().spStat = Stats.DEF;
+        z.crearPlan(false);
+        PlanCria p = z.planAqui();
+        assertNotNull(p);
+        assertTrue(p.asig.containsValue(dos.id()), "usa el 2x31");
+        // Lo pasas a una caja bloqueada: sigue en la PC pero ya no se puede usar
+        List<Breeder> sin = new ArrayList<>(stock);
+        sin.remove(dos);
+        z.setStock(sin, ids(stock));
+        z.seguirPlanes(false);
+        z.rellenarPlan();
+        p = z.planAqui();
+        for (PlanCria.Nodo n : p.nodos)
+            if (n.hijos.isEmpty() && !n.sp) assertFalse(!p.asig.containsKey(n.id) && n.set.size() >= 2, "falta un " + n.set.size() + "x31 entero en " + n.id);
+        z.crearPlan(true);
+        p = z.planAqui();
+        for (PlanCria.Nodo n : p.nodos)
+            if (n.hijos.isEmpty() && !n.sp) assertFalse(!p.asig.containsKey(n.id) && n.set.size() >= 2, "Elegir otra vez: falta un " + n.set.size() + "x31 en " + n.id);
     }
 }

@@ -26,12 +26,18 @@ final class PlannerWindow {
     private static final int ROW = 16;
     /** Pestaña del resultado: 0 Resumen, 1 Parejas, 2 Cadena. */
     static int tab;
+    /** Sitios para el recorrido de novedades: pestañas de crianzas y «Solo su grupo huevo». */
+    static int[] rTabs, rGrupo;
     /** Buscando Pokémon (paso 1) aunque ya haya uno elegido. */
     static boolean picking;
     /** «Quitar parejas» / «Quitar crianza» pulsado una vez: pide confirmar. */
     private static long armedDel, armedSlot;
     /** Crianza que pediste borrar con su X: sale «¿Borrar esta crianza?». */
     private static String borrar;
+    /** Pestaña de crianza que se arrastra para cambiar su orden (su prioridad), y desde dónde. */
+    private static String arrastra;
+    private static int arrastraX;
+    private static boolean arrastro;
 
     private PlannerWindow() {
     }
@@ -263,11 +269,23 @@ final class PlannerWindow {
         }
     }
 
-    /** Crianzas guardadas (hasta 8) y + para una nueva. */
+    /** Crianzas guardadas (hasta 8) y + para una nueva. Se arrastran para cambiar su orden: la de la izquierda va primero. */
     private static void slotChips(OrganizerPanel p, Ui ui, int x, int y, int w) {
         Crianzas z = cz();
         z.cfg();
         int bx = x;
+        rTabs = new int[]{x, y, Math.min(w, z.slots.size() * 81), 13};
+        List<int[]> sitios = new ArrayList<>();
+        if (arrastra != null && ui.drawing()) {
+            long win = net.minecraft.client.MinecraftClient.getInstance().getWindow().getHandle();
+            boolean down = org.lwjgl.glfw.GLFW.glfwGetMouseButton(win, org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_LEFT) == org.lwjgl.glfw.GLFW.GLFW_PRESS;
+            if (Math.abs(ui.mx() - arrastraX) > 4) arrastro = true;
+            if (!down) {
+                if (arrastro) soltar(z, x, ui.mx(), ui);
+                arrastra = null;
+                arrastro = false;
+            }
+        }
         for (int i = 0; i < z.slots.size(); i++) {
             CriaCfg s = z.slots.get(i);
             String n = s.spName.isBlank() ? "Nueva" : s.sn();
@@ -275,7 +293,9 @@ final class PlannerWindow {
             if (bx + cw > x + w - 18) break;
             int col = parse(z.colorDe(s));
             boolean on = s.id.equals(z.slot);
-            ui.box(bx, y, cw, 13, on ? Ui.mix(Ui.BTN, col, 0.35F) : ui.hover(bx, y, cw, 13) ? Ui.BTN_HOVER : Ui.BTN, on ? col : Ui.BORDER);
+            sitios.add(new int[]{bx, cw});
+            boolean lleva = arrastro && s.id.equals(arrastra);
+            ui.box(bx, y, cw, 13, lleva ? Ui.alpha(col, 0x40) : on ? Ui.mix(Ui.BTN, col, 0.35F) : ui.hover(bx, y, cw, 13) ? Ui.BTN_HOVER : Ui.BTN, on ? col : Ui.BORDER);
             ui.round(bx + 3, y + 4, 5, 5, col);
             ui.smallFit(bx + 10, y + 3, cw - 21, n, on ? Ui.TEXT_ON : Ui.TEXT_DIM);
             // X: borrar esta crianza (pregunta antes)
@@ -285,8 +305,14 @@ final class PlannerWindow {
             ui.cross(xx + 2, y + 3, 5, xh ? Ui.BAD : Ui.TEXT_DIM);
             if (ui.area(xx, y + 1, 9, 11)) borrar = s.id;
             PlanCria pl = z.planes.get(s.id);
-            tip(ui, bx, y, cw, 13, n, pl == null ? "Sin parejas de tu PC." : pl.fin != null ? "§aTerminada." : "Con parejas de tu PC.",
-                    "", "Las de más a la izquierda tienen prioridad", "al repartir tus breeders.");
+            if (!arrastro) tip(ui, bx, y, cw, 13, n, pl == null ? "Sin parejas de tu PC." : pl.fin != null ? "§aTerminada." : "Con parejas de tu PC.",
+                    "", "Las de más a la izquierda tienen prioridad", "al repartir tus breeders.", "", "§fArrastra§7 para cambiar el orden.");
+            // Empezar a arrastrar (sin soltar el botón)
+            if (!ui.drawing() && arrastra == null && ui.hover(bx, y, cw - 11, 13)) {
+                arrastra = s.id;
+                arrastraX = ui.mx();
+                arrastro = false;
+            }
             tip(ui, xx, y + 1, 9, 11, "Borrar crianza", "Te pregunta antes.");
             if (!on && ui.area(bx, y, cw, 13)) {
                 z.slot = s.id;
@@ -295,6 +321,12 @@ final class PlannerWindow {
                 CrianzaMod.refresh();
             }
             bx += cw + 2;
+        }
+        // Dónde caería la que arrastras
+        if (arrastro && ui.drawing() && !sitios.isEmpty()) {
+            int k = destino(sitios, ui.mx());
+            int lx = k < sitios.size() ? sitios.get(k)[0] - 2 : sitios.get(sitios.size() - 1)[0] + sitios.get(sitios.size() - 1)[1];
+            ui.rect(lx, y - 1, 2, 15, Ui.THEME);
         }
         if (z.slots.size() < Crianzas.MAX_SLOTS && bx + 14 <= x + w) {
             if (ui.button(bx, y, 14, 13, "+", Ui.Style.NORMAL)) {
@@ -307,6 +339,36 @@ final class PlannerWindow {
             }
             tip(ui, bx, y, 14, 13, "Nueva crianza", "Puedes tener hasta §f" + Crianzas.MAX_SLOTS + "§7 a la vez.");
         }
+    }
+
+    /** Hueco entre pestañas más cercano al ratón (0 = antes de la primera). */
+    private static int destino(List<int[]> sitios, int mx) {
+        for (int i = 0; i < sitios.size(); i++) if (mx < sitios.get(i)[0] + sitios.get(i)[1] / 2) return i;
+        return sitios.size();
+    }
+
+    /** Suelta la pestaña: cambia el orden de las crianzas y vuelve a repartir tus breeders por prioridad. */
+    private static void soltar(Crianzas z, int x, int mx, Ui ui) {
+        int from = -1;
+        for (int i = 0; i < z.slots.size(); i++) if (z.slots.get(i).id.equals(arrastra)) from = i;
+        if (from < 0) return;
+        // Las mismas medidas que al dibujar
+        List<int[]> sitios = new ArrayList<>();
+        int bx = x;
+        for (CriaCfg s : z.slots) {
+            int cw = Math.min(79, ui.width(s.spName.isBlank() ? "Nueva" : s.sn()) + 25);
+            sitios.add(new int[]{bx, cw});
+            bx += cw + 2;
+        }
+        int to = destino(sitios, mx);
+        if (to > from) to--;
+        if (to == from) return;
+        CriaCfg c = z.slots.remove(from);
+        z.slots.add(to, c);
+        z.repartirPorPrioridad();
+        Ui.click();
+        CrianzaMod.save();
+        CrianzaMod.refresh();
     }
 
     static int parse(String hex) {
@@ -458,7 +520,9 @@ final class PlannerWindow {
             String[] bl = spBlock(ht.id(), ht.n());
             boolean evo = ht.from() != null && "evo".equals(ht.from().t);
             String title = evo ? ht.from().n : ht.n();
-            String sub = evo ? "se cría como " + ht.n() : ht.from() != null ? "evolución de " + ht.from().n : "#" + ht.id();
+            String sub = evo ? "se cría como " + ht.n() : ht.from() != null ? "evolución de " + ht.from().n : "#" + Especies.pokedex(ht.id());
+            String sx = Especies.sexos(ht.id());
+            if (!sx.isEmpty()) sub += " · " + sx;
             boolean hov = ui.hover(bx, by, bw, 22);
             ui.box(bx, by, bw, 22, hov ? Ui.BTN_HOVER : Ui.BTN, hov ? Ui.BORDER_HOVER : Ui.BORDER);
             Sprites.pokemon(ui, evo ? ht.from().id : ht.id(), bx + 2, by + 1, 20);
@@ -885,7 +949,7 @@ final class PlannerWindow {
                 }
             }
         }
-        int by = y + h - 2 * ROW - 4;
+        int by = y + h - 3 * ROW - 8;
         int hw = (w - 4) / 2;
         if (pl == null) {
             boolean can = z.pcActivo() && c.spStat >= 0 && c.picked().size() == c.n;
@@ -940,14 +1004,29 @@ final class PlannerWindow {
         }
         tip(ui, x, by, hw, ROW, "Seguir con shiny", "Para eventos shiny.", "", "§aSí§7: los shinys sirven para criar y una cría", "que nace shiny sigue la cadena sola.", "",
                 "§cNo§7: un shiny nunca se usa sin preguntarte.", "Si una cría nace shiny, en §fParejas§7 eliges", "§fUsarlo§7 o §fRepetir paso§7 con Pokémon nuevos.");
-        boolean on = cfg.stepsHud && cfg.stepsHudOutside;
-        if (ui.toggleButton(x + hw + 4, by, w - hw - 4, ROW, "Pasos a seguir: " + (on ? "Sí" : "No"), on)) {
-            cfg.stepsHud = !on;
-            cfg.stepsHudOutside = !on;
+        int pw = (w - hw - 8) / 2, px = x + hw + 4;
+        if (ui.toggleButton(px, by, pw, ROW, "Pasos en PC: " + (cfg.stepsHud ? "Sí" : "No"), cfg.stepsHud)) {
+            cfg.stepsHud = !cfg.stepsHud;
             OrganizerPCClient.saveConfig();
         }
-        tip(ui, x + hw + 4, by, w - hw - 4, ROW, "Pasos a seguir", "Mientras juegas, una ficha con las parejas", "que llevas en el equipo: el brazal de cada uno,",
+        tip(ui, px, by, pw, ROW, "Pasos a seguir en la PC", "La ficha abajo a la derecha de la PC", "con las parejas que llevas en el equipo.",
+                "Sin parejas en el equipo no sale nada.", "", "No cambia la de fuera de la PC.");
+        if (ui.toggleButton(px + pw + 4, by, w - hw - 8 - pw, ROW, "Fuera: " + (cfg.stepsHudOutside ? "Sí" : "No"), cfg.stepsHudOutside)) {
+            cfg.stepsHudOutside = !cfg.stepsHudOutside;
+            OrganizerPCClient.saveConfig();
+        }
+        tip(ui, px + pw + 4, by, w - hw - 8 - pw, ROW, "Pasos a seguir fuera", "Mientras juegas, una ficha con las parejas", "que llevas en el equipo: el brazal de cada uno,",
                 "el sexo que debe salir y los IV de la cría.", "Sin parejas en el equipo no sale nada.", "", "Para moverla o cambiar su tamaño:", "§fAjustes§7, §fGeneral§7, §fMover paneles§7.");
+        by += ROW + 4;
+        String grupos = String.join(", ", z.grpSp());
+        rGrupo = new int[]{x, by, w, ROW};
+        if (ui.toggleButton(x, by, w, ROW, "Solo su grupo huevo: " + (c.soloGrupo ? "Sí" : "No"), c.soloGrupo)) {
+            c.soloGrupo = !c.soloGrupo;
+            CrianzaMod.save();
+        }
+        tip(ui, x, by, w, ROW, "Solo su grupo huevo", grupos.isEmpty() ? "Elige antes tu Pokémon." : "Grupo de " + c.sn() + ": §f" + grupos,
+                "", "§aSí§7: solo Pokémon de ese grupo,", "sin puentes por otros grupos.", "", "§cNo§7: cualquiera que sirva.",
+                "", "Cuenta al elegir parejas o al", "pulsar §fElegir otra vez§7.");
     }
 
     private static void stat(Ui ui, int x, int y, int w, String big, String label) {
@@ -1026,10 +1105,8 @@ final class PlannerWindow {
                         + (o.faltan() > 0 ? " · " + o.faltan() + " faltante" + (o.faltan() > 1 ? "s" : "") + " menos" : "");
                 ui.smallFit(ex + 3, ry + 18, x + cw - 52 - ex, ah, Ui.GREEN);
                 if (ui.button(x + cw - 46, ry + 8, 42, 14, "Usar", Ui.Style.PRIMARY)) {
-                    if (o.tramo() != null) z.usarTramo(o.tramo());
-                    else if (o.rehace()) z.usarRehacer(o.b().id());
-                    else z.usarOpcion(o.nodo(), o.b().id());
-                    CrianzaMod.save();
+                    if (z.usar(o)) CrianzaMod.save();
+                    else PanelState.status("Esa opción ya no ahorra cruces sin que te falte otro: no se usó.", Ui.ORANGE);
                 }
                 List<String> tl = new ArrayList<>();
                 tl.add("Ocupa el paso de " + abrVal(c, pl, o.set()) + ".");
@@ -1078,7 +1155,10 @@ final class PlannerWindow {
                 if (z.criaSinSexo(pl, cr)) ui.small(ex + 3, ny + 2, "sin sexo", Ui.TEXT_DIM);
                 else {
                     char g = z.sexoLugarDe(pl, cr);
-                    ui.text(ex + 3, ny + 1, g == 'M' ? "♂ que salga macho" : "♀ que salga hembra", g == 'M' ? MALE : FEMALE);
+                    String t = g == 'M' ? "♂ que salga macho" : "♀ que salga hembra";
+                    ui.text(ex + 3, ny + 1, t, g == 'M' ? MALE : FEMALE);
+                    int pc = Especies.pctSexo(z.especieCria(pl, cr), g);
+                    if (pc >= 0) ui.small(ex + 6 + ui.width(t), ny + 2, pc + " %", Ui.TEXT_DIM);
                 }
             }
             ny += 13;

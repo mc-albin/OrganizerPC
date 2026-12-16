@@ -88,6 +88,10 @@ public final class OrganizerConfig {
     public float stepsX = -1F, stepsY = -1F;
     /** Tamaño de Pasos a seguir (1 = normal). */
     public float stepsScale = 1F;
+    /** «Pasos a seguir» en la PC: posición en fracción de la pantalla; negativo = abajo a la derecha. */
+    public float stepsPcX = -1F, stepsPcY = -1F;
+    /** Tamaño de Pasos a seguir en la PC (1 = normal). */
+    public float stepsPcScale = 1F;
     /** Ancho de la barra de arriba elegido en Mover paneles (0 = el de siempre). */
     public int topWidth = 0;
     /** Escala propia de la barra de arriba elegida en Mover paneles con el tirador de la esquina (1 = normal). */
@@ -111,7 +115,7 @@ public final class OrganizerConfig {
 
     /** Cajas de crianza de las crianzas que siguen vivas. Sin cajas generales: cada crianza elige las suyas. */
     public java.util.Set<Integer> breedSet() {
-        java.util.Set<Integer> s = new TreeSet<>();
+        java.util.Set<Integer> s = new TreeSet<>(breedBoxes);
         for (var e : breedBoxesBy.entrySet()) if (crianzaViva.test(e.getKey())) s.addAll(e.getValue());
         return s;
     }

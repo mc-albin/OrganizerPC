@@ -14,7 +14,7 @@ import java.util.List;
  * La PC de Cobblemon, el panel derecho y las ventanas no se mueven.
  */
 final class PanelEditor {
-    static final String TOP = "top", SIDE = "side", STEPS = "steps";
+    static final String TOP = "top", SIDE = "side", STEPS = "steps", STEPS_PC = "stepsPc";
     private static final int GRID = 8, SNAP = 5, HANDLE = 7;
     static boolean active;
     private static String drag;
@@ -53,7 +53,8 @@ final class PanelEditor {
     private static List<Box> boxes(OrganizerPanel p) {
         List<Box> l = new ArrayList<>();
         l.add(new Box(TOP, "Barra de arriba", p.topRect()));
-        l.add(new Box(STEPS, "Pasos a seguir", stepsRect(p)));
+        l.add(new Box(STEPS, "Pasos fuera", stepsRect(p)));
+        l.add(new Box(STEPS_PC, "Pasos en la PC", StepsHud.editorRect(p, true)));
         return l;
     }
 
@@ -143,6 +144,10 @@ final class PanelEditor {
                 if (!free) w = Math.round(w / (float) GRID) * GRID;
                 cfg.topWidth = Math.max(OrganizerPanel.TOP_MIN_W, Math.min(p.vw - 4, w));
                 guideX = mx;
+            } else if (drag.equals(STEPS_PC)) {
+                float s = (mx - r[0]) * p.k / StepsHud.W / StepsHud.pcBase();
+                if (!free) s = Math.round(s * 20F) / 20F;
+                cfg.stepsPcScale = Math.max(0.3F, Math.min(1.6F, s));
             } else {
                 float s = (mx - r[0]) * p.k / StepsHud.W / StepsHud.guiFactor();
                 if (!free) s = Math.round(s * 20F) / 20F;
@@ -164,6 +169,9 @@ final class PanelEditor {
         if (drag.equals(STEPS)) {
             cfg.stepsX = x / (float) p.vw;
             cfg.stepsY = y / (float) p.vh;
+        } else if (drag.equals(STEPS_PC)) {
+            cfg.stepsPcX = x / (float) p.vw;
+            cfg.stepsPcY = y / (float) p.vh;
         } else {
             int[] o = offset(drag);
             cfg.panelOffsets.put(drag, new int[]{o[0] + x - me.r()[0], o[1] + y - me.r()[1]});
@@ -187,10 +195,12 @@ final class PanelEditor {
             int[] r = b.r(), hd = handle(b);
             boolean on = b.id().equals(drag), hov = ui.hover(r[0], r[1], r[2], r[3]);
             if (ui.drawing()) {
-                if (b.id().equals(STEPS)) StepsHud.drawEditor(ui, p);
+                if (b.id().equals(STEPS)) StepsHud.drawEditor(ui, p, false);
+                if (b.id().equals(STEPS_PC)) StepsHud.drawEditor(ui, p, true);
                 ui.rect(r[0], r[1], r[2], r[3], Ui.alpha(Ui.THEME, on ? 0x40 : hov ? 0x28 : 0x14));
                 ui.border(r[0], r[1], r[2], r[3], on || hov ? Ui.THEME : Ui.alpha(Ui.THEME, 0xB0));
                 String t = b.name() + (b.id().equals(STEPS) ? " · " + Math.round(StepsHud.userScale() * 100) + "%"
+                        : b.id().equals(STEPS_PC) ? " · " + Math.round(StepsHud.pcUserScale() * 100) + "%"
                         : " · " + Math.round(p.ts() * 100) + "%");
                 int tw = ui.width(t) + 10;
                 int cx = r[0] + r[2] / 2;
@@ -227,6 +237,8 @@ final class PanelEditor {
             cfg.panelOffsets.clear();
             cfg.stepsX = cfg.stepsY = -1F;
             cfg.stepsScale = 1F;
+            cfg.stepsPcX = cfg.stepsPcY = -1F;
+            cfg.stepsPcScale = 1F;
             cfg.topWidth = 0;
             cfg.topScale = 1F;
             OrganizerPCClient.saveConfig();

@@ -149,6 +149,9 @@ public final class ConfigStore {
         o.addProperty("topWidth", cfg.topWidth);
         o.addProperty("topScale", cfg.topScale);
         o.addProperty("stepsY", cfg.stepsY);
+        o.addProperty("stepsPcX", cfg.stepsPcX);
+        o.addProperty("stepsPcY", cfg.stepsPcY);
+        o.addProperty("stepsPcScale", cfg.stepsPcScale);
         JsonObject offs = new JsonObject();
         for (var e : cfg.panelOffsets.entrySet()) {
             JsonArray a = new JsonArray();
@@ -300,6 +303,9 @@ public final class ConfigStore {
         if (o.has("topWidth")) cfg.topWidth = o.get("topWidth").getAsInt();
         if (o.has("topScale")) cfg.topScale = o.get("topScale").getAsFloat();
         if (o.has("stepsY")) cfg.stepsY = o.get("stepsY").getAsFloat();
+        if (o.has("stepsPcX")) cfg.stepsPcX = o.get("stepsPcX").getAsFloat();
+        if (o.has("stepsPcY")) cfg.stepsPcY = o.get("stepsPcY").getAsFloat();
+        if (o.has("stepsPcScale")) cfg.stepsPcScale = o.get("stepsPcScale").getAsFloat();
         if (o.has("panelOffsets") && o.get("panelOffsets").isJsonObject()) {
             for (var e : o.getAsJsonObject("panelOffsets").entrySet()) {
                 try {
@@ -329,11 +335,11 @@ public final class ConfigStore {
             }
         }
         if (o.has("breedSel") && o.get("breedSel").isJsonPrimitive()) cfg.breedSel = o.get("breedSel").getAsString();
-        if (false && o.has("breedBoxes")) {   // 1.3.1: ya no hay cajas generales, cada crianza elige las suyas
+        if (o.has("breedBoxes") && o.get("breedBoxes").isJsonArray()) {   // 1.4.5: cajas para mover todas las crianzas juntas
             for (JsonElement e : o.getAsJsonArray("breedBoxes")) {
                 try {
                     int b = e.getAsInt();
-                    if (b >= 0 && !cfg.breedBoxes.contains(b) && cfg.breedBoxes.size() < 10) cfg.breedBoxes.add(b);
+                    if (b >= 0 && !cfg.breedBoxes.contains(b) && cfg.breedBoxes.size() < 60) cfg.breedBoxes.add(b);
                 } catch (Exception ignored) {
                     // Caja ilegible: se ignora.
                 }

@@ -94,6 +94,7 @@ class CrianzaParidadTest {
         List<String> fallos = new ArrayList<>();
         // La página no tiene la guía de tu hembra
         Crianzas.guiaActiva = false;
+        Crianzas.comoPagina = true;
         long t0 = System.nanoTime();
         for (JsonElement ce : casos) {
             JsonObject caso = ce.getAsJsonObject();
@@ -128,6 +129,7 @@ class CrianzaParidadTest {
         long ms = (System.nanoTime() - t0) / 1_000_000;
         System.out.println("Paridad: " + ok + "/" + casos.size() + " en " + ms + " ms");
         Crianzas.guiaActiva = true;
+        Crianzas.comoPagina = false;
         assertEquals(List.of(), fallos);
     }
 }

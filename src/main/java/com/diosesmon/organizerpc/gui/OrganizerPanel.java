@@ -1095,6 +1095,13 @@ public final class OrganizerPanel {
     java.util.Map<List<Integer>, List<List<UUID>>> breedGroups() {
         String sel = breedSel();
         java.util.Map<List<Integer>, List<List<UUID>>> out = new java.util.LinkedHashMap<>();
+        // Todas con cajas elegidas para todas: van juntas ahí, en orden de prioridad (pueden ser cajas de otras crianzas)
+        if (sel.isEmpty() && !cfg().breedBoxes.isEmpty()) {
+            List<List<UUID>> all = new ArrayList<>();
+            for (var cr : com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().crianzas()) all.addAll(cr.slots());
+            if (!all.isEmpty()) out.put(List.copyOf(cfg().breedBoxes), all);
+            return out;
+        }
         for (var cr : com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().crianzas()) {
             if (!sel.isEmpty() && !cr.id().equals(sel)) continue;
             List<Integer> boxes = breedBoxesOf(cr.id());
@@ -1488,13 +1495,18 @@ public final class OrganizerPanel {
                 if (!PanelState.arrangeBoxes.remove((Integer) box)) PanelState.arrangeBoxes.add(box);
             }
             case BREED -> {
-                if (PanelState.breedPick == null || PanelState.breedPick.isEmpty()) return;
+                if (PanelState.breedPick == null) return;
                 if (locked(box)) {
                     PanelState.status("La caja " + (box + 1) + " está bloqueada.", Ui.GOLD);
                     return;
                 }
                 if (capture(box)) {
                     PanelState.status("La caja " + (box + 1) + " es de captura: no puede ser de crianza.", Ui.GOLD);
+                    return;
+                }
+                // Nunca chocar con una categoría: sus cajas son para organizar
+                for (Category cat : cfg().categories) if (cat.boxes.contains(box)) {
+                    PanelState.status("La caja " + (box + 1) + " es de la categoría " + cat.name + ": no puede ser de crianza.", Ui.GOLD);
                     return;
                 }
                 List<Integer> bl = cfg().boxesFor(PanelState.breedPick);

@@ -83,7 +83,8 @@ public final class CrianzaMod {
             Saved s = GSON.fromJson(Files.readString(f, StandardCharsets.UTF_8), new TypeToken<Saved>() {
             }.getType());
             if (s == null) return;
-            if (s.slots != null) for (CriaCfg c : s.slots) if (c != null && c.id != null) {
+            // La crianza de ejemplo de las novedades nunca se queda (si se cerró el juego a medio recorrido)
+            if (s.slots != null) for (CriaCfg c : s.slots) if (c != null && c.id != null && !c.id.equals("demo-novedades")) {
                 c.normalize();
                 cz.slots.add(c);
             }
@@ -95,7 +96,13 @@ public final class CrianzaMod {
             if (s.huevos != null) s.huevos.forEach((k, v) -> {
                 if (k != null && v != null && v.iv != null && v.iv.length == 6) cz.huevos.put(k, v);
             });
-            if (s.planes != null) for (var e : s.planes.entrySet()) if (e.getValue() != null) {
+            if (cz.slots.isEmpty()) {
+                CriaCfg n = new CriaCfg();
+                n.id = "a";
+                cz.slots.add(n);
+            }
+            if (cz.cfg(cz.slot) == null) cz.slot = cz.slots.get(0).id;
+            if (s.planes != null) for (var e : s.planes.entrySet()) if (e.getValue() != null && !e.getKey().equals("demo-novedades")) {
                 e.getValue().normalize();
                 cz.planes.put(e.getKey(), e.getValue());
             }
@@ -169,7 +176,10 @@ public final class CrianzaMod {
                 List<String> eg = new ArrayList<>();
                 for (EggGroupKey k : EggGroupKey.values()) if (e.eggGroups().contains(k) && Especies.HUEVOS.contains(k.label)) eg.add(k.label);
                 String t = e.type();
-                lista.add(new Breeder(e.id().toString(), e.dex(), e.species(), gender(e.gender()), List.copyOf(eg), e.ivs().clone(), e.place(),
+                // Las formas de Alola van aparte: Vulpix de Alola cría Vulpix de Alola
+                boolean alola = e.species().endsWith("(Alola)") && Especies.deAlola(e.dex()) != e.dex();
+                int dex = alola ? Especies.deAlola(e.dex()) : e.dex();
+                lista.add(new Breeder(e.id().toString(), dex, alola ? Especies.name(dex) : e.species(), gender(e.gender()), List.copyOf(eg), e.ivs().clone(), e.place(),
                         t.charAt(0), e.why()));
             }
             for (Pokemon p : CobblemonClient.INSTANCE.getStorage().getParty().getSlots()) if (p != null) todos.add(p.getUuid().toString());
@@ -186,6 +196,14 @@ public final class CrianzaMod {
         if (c.huevos.size() != antes) dirty = true;
         c.setStock(lista, todos);
         boolean cambio = c.seguirPlanes(OrganizerPCClient.config().breedShiny);
+        // Crianza terminada: cartel con confeti y se borra sola (sus pasos y su pestaña)
+        for (com.diosesmon.organizerpc.crianza.CriaCfg s : new ArrayList<>(c.slots)) {
+            PlanCria pl = c.planes.get(s.id);
+            if (pl == null || pl.fin == null) continue;
+            com.diosesmon.organizerpc.gui.Fiesta.start(pl.nombre, pl.dex);
+            c.terminar(s);
+            cambio = true;
+        }
         OrganizerPCClient.lento("seguir las crianzas", t0);
         t0 = System.nanoTime();
         if (cambio || dirty) {

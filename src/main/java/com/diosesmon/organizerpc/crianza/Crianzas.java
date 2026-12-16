@@ -58,6 +58,8 @@ public final class Crianzas {
      * que una cría es la buena: especie, IVs y sexo forzado. Nunca se muestra.
      */
     public final Map<String, Huevo> huevos = new HashMap<>();
+    /** Huevos que siguen sin nacer en tu equipo o tu PC (en la última lectura). */
+    private final Set<String> huevosAhora = new HashSet<>();
     /** Un huevo visto hace más de esto ya no se usa para confirmar. */
     static final long HUEVO_MS = 3L * 24 * 3600 * 1000;
     /** Avisa cuando termina una crianza (nombre). */
@@ -101,6 +103,8 @@ public final class Crianzas {
     /** Huevos que hay ahora en tu equipo o tu PC. Los que nacieron se guardan hasta que su cría se use. */
     public void verHuevos(Map<String, Huevo> ahora) {
         long t = System.currentTimeMillis();
+        huevosAhora.clear();
+        for (String k : ahora.keySet()) huevosAhora.add(corto(k));
         for (var e : ahora.entrySet()) {
             Huevo h = e.getValue();
             if (h == null || h.iv == null || h.iv.length != 6) continue;
@@ -131,6 +135,25 @@ public final class Crianzas {
             if (h.encaja(x)) return e.getKey();
         }
         return hay ? null : "";
+    }
+
+    /**
+     * ¿Queda sin nacer un huevo de esa familia puesto después de que los padres se fueron? Entonces la cría es la de
+     * ese huevo y hay que esperarla. Si ya nacieron todos, la cría se confirma por sus IV y su sexo (como antes):
+     * los datos del huevo nunca dejan sin tomar a la cría de verdad.
+     */
+    private boolean huevoPendiente(PlanCria p, Nodo c, Set<Integer> fam) {
+        long desdeCria;
+        try {
+            desdeCria = Instant.parse(p.criando.get(c.id)).toEpochMilli() - 10L * 60 * 1000;
+        } catch (Exception e) {
+            return false;
+        }
+        for (var e : huevos.entrySet()) {
+            Huevo h = e.getValue();
+            if (h.visto >= desdeCria && fam.contains(h.dex) && huevosAhora.contains(e.getKey())) return true;
+        }
+        return false;
     }
 
     public boolean pcActivo() {
@@ -177,6 +200,12 @@ public final class Crianzas {
         if (eg == null || eg.isEmpty() || g.isEmpty() || eg.contains("Ditto")) return true;
         for (String x : eg) if (g.contains(x)) return true;
         return false;
+    }
+
+    /** «Solo su grupo huevo»: con la opción puesta, solo Pokémon que comparten un grupo huevo con tu Pokémon. */
+    private boolean grupoOk(Breeder b) {
+        CriaCfg c = cfg();
+        return c == null || !c.soloGrupo || sirveGrupo(b, grpSp());
     }
 
     static boolean sirveGrupo(Breeder b, List<String> gs) {
@@ -301,6 +330,11 @@ public final class Crianzas {
 
     /** La guía de tu hembra (la página no la tiene: la prueba de paridad la apaga). */
     public static boolean guiaActiva = true;
+    /**
+     * Solo para la prueba de paridad: el motor tal cual la página, sin las reglas propias del mod (un 0 que no se pide
+     * no cuenta como IV bueno, y la cadena quita los 0 lo antes posible).
+     */
+    public static boolean comoPagina;
 
     /** Pokémon que ya usan las otras crianzas: quedan bloqueados, ninguna otra crianza los toma. */
     private Set<String> usadosOtras() {
@@ -499,7 +533,7 @@ public final class Crianzas {
         StringBuilder vals = new StringBuilder();
         for (int s : ps) vals.append(cfg.val[s]).append(',');
         String k = slot + "|" + ps + "|" + vals + "|" + cfg.spId + "|" + us + "|" + hembraFija() + "|" + (man ? cfg.spSet().toString() : "0")
-                + "|" + (forma == null ? "" : forma.toString());
+                + "|" + (forma == null ? "" : forma.toString()) + "|" + cfg.soloGrupo;
         if (planCacheVer != stockVer) {
             planCache.clear();
             planCacheVer = stockVer;
@@ -515,7 +549,7 @@ public final class Crianzas {
         int todo = (1 << ps.size()) - 1;
         List<X> libres = new ArrayList<>();
         for (Breeder b : stock()) {
-            if (usadosO.contains(b.id())) continue;
+            if (usadosO.contains(b.id()) || !grupoOk(b)) continue;
             if (!(b.t() == 'B' || (b.t() == 'U' && fam.contains(b.dex()) && b.g() != 'M'))) continue;
             X x = new X();
             x.b = b;
@@ -527,7 +561,7 @@ public final class Crianzas {
                     x.n++;
                 }
             }
-            x.tot = b.ivTotales();
+            x.tot = totDe(b, cfg);
             x.sf = Especies.costoSafari(b.dex());
             boolean linea = fam.contains(b.dex()) && b.g() != 'M';
             if (conExtras && !linea && extras.contains(b.id()) && b.t() == 'B' && x.n >= 2) {
@@ -594,6 +628,21 @@ public final class Crianzas {
         return out;
     }
 
+    /**
+     * IV buenos de verdad para esta crianza: sus 31 y sus 0 solo donde la crianza pide 0. Un 0 en una stat que no se
+     * pide en 0 no vale nada aquí: un 0 ATQ con 31 DEF va como 1x31 de DEF, no como si trajera IV de más.
+     */
+    private static int totDe(Breeder b, CriaCfg cfg) {
+        if (comoPagina) return b.ivTotales();
+        int c = 0;
+        List<Integer> pk = cfg.picked();
+        for (int s = 0; s < 6; s++) {
+            int v = b.iv()[s];
+            if (v == 31 || (v == 0 && pk.contains(s) && cfg.val[s] != null && cfg.val[s] == 0)) c++;
+        }
+        return c;
+    }
+
     private static int maskDe(List<Integer> set, List<Integer> ps) {
         int m = 0;
         for (int s : set) if (ps.contains(s)) m |= 1 << ps.indexOf(s);
@@ -621,9 +670,17 @@ public final class Crianzas {
         return Integer.bitCount(m);
     }
 
-    /** a es mejor que b: menos faltan, después menos cruces, después menos IV de más. */
+    /**
+     * a es mejor que b: menos faltan, después menos cruces, después menos lugares con un 0 (los 0x31 hacen falta pocos:
+     * la cadena quita el 0 lo antes posible), después menos IV de más.
+     */
     private static boolean mejorQue(int[] a, int[] b) {
-        return b == null || a[0] < b[0] || (a[0] == b[0] && (a[1] < b[1] || (a[1] == b[1] && a[2] < b[2])));
+        if (b == null) return true;
+        if (a[0] != b[0]) return a[0] < b[0];
+        if (a[1] != b[1]) return a[1] < b[1];
+        int a3 = a.length > 3 ? a[3] : 0, b3 = b.length > 3 ? b[3] : 0;
+        if (a3 != b3) return a3 < b3;
+        return a[2] < b[2];
     }
 
     /** La búsqueda de planPC (armar/quien) con su memo. */
@@ -689,8 +746,18 @@ public final class Crianzas {
             return mejor;
         }
 
+        /** IV en 0 que pide este lugar. */
+        int ceros(int m) {
+            if (comoPagina) return 0;
+            int k = 0;
+            for (int i = 0; i < ps.size(); i++) if ((m & (1 << i)) != 0 && cfg().val[ps.get(i)] == 0) k++;
+            return k;
+        }
+
         boolean sirveExtra(X x, int m, String rol, List<String> con) {
             if (rol.equals("R") || rol.equals("L") || bits(m) < 2 || (m & ~x.m) != 0 || bits(m) < bits(x.m) - 1) return false;
+            // Con todos sus 31 o uno menos: nunca se gastan dos o más 31 (un 4x31 nunca va como 2x31)
+            if (pierde31(x.b.iv(), aStats(m), s -> cfg().picked().contains(s) && cfg().val[s] != null ? cfg().val[s] : -1) > 1) return false;
             if (con != null && !compartenEg(x.eg, con)) return false;
             Breeder b = x.b;
             if (Especies.lineaUnSexo(b.dex()) || b.t() != 'B') return false;
@@ -716,7 +783,7 @@ public final class Crianzas {
 
         R hoja(X q, int extra, String pl, String rol, int m) {
             R r = new R();
-            r.c = new int[]{0, 0, extra};
+            r.c = new int[]{0, 0, extra, ceros(m)};
             r.pl = pl;
             r.id = q.b.id();
             r.usados = List.of(q.ix);
@@ -730,7 +797,7 @@ public final class Crianzas {
 
         R falta(String pl, String rol, int m) {
             R r = new R();
-            r.c = new int[]{1, 0, 0};
+            r.c = new int[]{1, 0, 0, ceros(m)};
             r.pl = pl;
             if (rol.equals("L")) {
                 r.hembra = new Hembra(null, aStats(m));
@@ -742,7 +809,7 @@ public final class Crianzas {
 
         R lugarGuia(Breeder b) {
             R r = new R();
-            r.c = new int[]{0, 0, 0};
+            r.c = new int[]{0, 0, 0, 0};
             r.id = b == null ? null : b.id();
             r.eg = b == null ? List.of("Ditto") : egDe(b);
             return r;
@@ -751,7 +818,7 @@ public final class Crianzas {
         /** Tu macho de la línea con un Ditto sin 31: sale tu hembra con los IV que él trae (con su brazal). */
         R cruceDitto(Breeder macho, int m) {
             R r = new R();
-            r.c = new int[]{0, 1, 0};
+            r.c = new int[]{0, 1, 0, 0};
             r.pl = "D";
             r.A = lugarGuia(macho);
             r.B = lugarGuia(ditto);
@@ -781,7 +848,7 @@ public final class Crianzas {
             // 1. Tu hembra sin IV y el macho de campo
             if (A != null && !guiaF.isEmpty() && (fz == null || fzB == null)) {
                 R r = new R();
-                r.c = new int[]{A.c[0], A.c[1] + 1, A.c[2]};
+                r.c = new int[]{A.c[0], A.c[1] + 1, A.c[2], A.c[3]};
                 r.pl = "G";
                 r.A = A;
                 r.B = lugarGuia(guiaF.get(0));
@@ -798,7 +865,7 @@ public final class Crianzas {
             // 3. Tu macho sin nada con un Ditto, y su cría con el de campo
             if (A != null && sinNada != null && (fz == null || "D".equals(fzB))) {
                 R r = new R();
-                r.c = new int[]{A.c[0], A.c[1] + 2, A.c[2]};
+                r.c = new int[]{A.c[0], A.c[1] + 2, A.c[2], A.c[3]};
                 r.pl = "G";
                 r.A = A;
                 r.B = cruceDitto(sinNada, 0);
@@ -834,7 +901,7 @@ public final class Crianzas {
             if (rol.equals("L") && man && spMask != 0) {
                 if ((m & spMask) != spMask) {
                     best = new R();
-                    best.c = new int[]{99, 0, 0};
+                    best.c = new int[]{99, 0, 0, 0};
                     best.eg = egLinea;
                     memo.put(ks, best);
                     return best;
@@ -894,7 +961,7 @@ public final class Crianzas {
                         }
                     }
                     for (R B : B1 == null ? List.of(B0) : List.of(B0, B1)) {
-                        if (best != null && !mejorQue(new int[]{B.c[0], B.c[1] + 1, B.c[2]}, best.c)) continue;
+                        if (best != null && !mejorQue(new int[]{B.c[0], B.c[1] + 1, B.c[2], B.c[3]}, best.c)) continue;
                         List<Integer> uA = usados;
                         if (!B.usados.isEmpty()) {
                             uA = new ArrayList<>(usados);
@@ -903,7 +970,7 @@ public final class Crianzas {
                         List<String> conA = B.eg != null ? (B.eg.contains("Ditto") ? con : B.eg) : con;
                         R A = armar(m & ~x, "A", uA, conA, cam + "A");
                         if (extraCubre(A, m)) A = armar(m & ~x, "A", sin(uA, A), conA, cam + "A");
-                        int[] c = {A.c[0] + B.c[0], A.c[1] + B.c[1] + 1, A.c[2] + B.c[2]};
+                        int[] c = {A.c[0] + B.c[0], A.c[1] + B.c[1] + 1, A.c[2] + B.c[2], A.c[3] + B.c[3]};
                         if (!mejorQue(c, best == null ? null : best.c)) continue;
                         R r = new R();
                         r.c = c;
@@ -1023,12 +1090,12 @@ public final class Crianzas {
             return true;
         }
         boolean tipo = b.t() == 'B' || (b.t() == 'U' && l.linea()) || (l.enGuia() && l.linea() && guiaOk(b));
-        if (!tipo || Especies.lineaUnSexo(b.dex())) return false;
+        if (!tipo || Especies.lineaUnSexo(b.dex()) || !grupoOk(b)) return false;
         if (l.linea() && !cruza(egDe(b))) return false;
         if (!l.linea() && l.g() == 'F' && !Especies.criaPuede(b.dex(), l.hijoG())) return false;
         if (!l.linea() && p != null && !encaja(p, l.id(), b)) return false;
         for (int s : l.set()) if (b.iv()[s] != c.val[s]) return false;
-        int extra = b.ivTotales() - l.set().size();
+        int extra = totDe(b, c) - l.set().size();
         if (!l.linea() && extra > 0) return false;
         if (l.linea()) {
             int k = 0;
@@ -1120,8 +1187,8 @@ public final class Crianzas {
             extras.add(usar);
             base = planPC(null, extras);
         } else if (otraVez) {
-            // Tus Pokémon con IV de más también cuentan (con todos sus IV o uno menos) si la cadena sale mejor
-            extras.addAll(extrasLibres(viejo));
+            // Tus Pokémon con IV de más solo entran si tú los elegiste (ya están en la cadena); los demás
+            // salen en Puedes ahorrar cruces para que decidas
             if (viejo != null) for (String u : viejo.asig.values()) if (porId.containsKey(u)) {
                 Breeder b = porId.get(u);
                 int n = 0;
@@ -1194,6 +1261,7 @@ public final class Crianzas {
                 Nodo on = viejo.nodo(o);
                 if (on == null || !on.set.equals(n.set)) continue;
                 if (viejo.hecho.contains(o)) p.hecho.add(n.id);
+                if (viejo.conf.contains(o)) p.conf.add(n.id);
                 if (viejo.criando.containsKey(o)) p.criando.put(n.id, viejo.criando.get(o));
                 if (viejo.evo.contains(o)) p.evo.add(n.id);
                 if (viejo.malSexo.contains(o)) p.malSexo.add(n.id);
@@ -1243,25 +1311,21 @@ public final class Crianzas {
         planes.put(slot, p);
         asignar(p);
         if (otraVez) {
-            // Tus Pokémon con más IV que ahorran cruces se usan (un 2x31 en vez de criarlo con dos 1x31)
-            for (int k = 0; k < 12; k++) {
-                Opcion mejor = null;
-                for (Opcion o : opcionesNodo(p)) if (o.cruces() > 0 && (mejor == null || o.cruces() > mejor.cruces())) mejor = o;
-                if (mejor == null) break;
-                usarOpcion(mejor.nodo(), mejor.b().id());
-            }
-            // Tramos que se arman con menos cruces (tus crías sin usar, los de IV de más): la menor cantidad de crías
+            // Tramos que se arman con menos cruces (tus crías sin usar): la menor cantidad de crías. Los de IV de más
+            // que no elegiste no entran: salen como opción en Puedes ahorrar cruces
             for (int k = 0; k < 4 && forzado == null; k++) {
                 PlanCria q = planes.get(slot);
                 Tramo mejor = null;
                 if (q != null) for (Nodo n : q.nodos) {
                     if (!vale(q, n)) continue;
-                    Tramo t = tramo(q, n);
+                    Tramo t = tramo(q, n, false);
                     if (t != null && t.gana() && (mejor == null || t.ahorra() > mejor.ahorra())) mejor = t;
                 }
                 if (mejor == null) break;
                 aplicarTramo(q, mejor);
             }
+            // Lugares de 2 o más IV que se quedaron sin Pokémon (la forma vieja los tenía): se rearman con cruces
+            if (forzado == null) armarFaltantes();
         }
         repartirPorPrioridad();
     }
@@ -1319,6 +1383,11 @@ public final class Crianzas {
      * usaron y los de IV de más (con todos sus IV útiles o uno menos). null si no se puede tocar (ya empezó, es tu línea…).
      */
     private Tramo tramo(PlanCria p, Nodo n) {
+        return tramo(p, n, true);
+    }
+
+    /** libre: también los de IV de más que no elegiste (para mostrarlos como opción); si no, solo los que ya van en la cadena. */
+    private Tramo tramo(PlanCria p, Nodo n, boolean libre) {
         if (p == null || n == null || n.padre == null || n.sp || n.set.size() < 2 || p.hecho.contains(n.id) || p.criando.containsKey(n.id))
             return null;
         if (n.hijos.isEmpty() && p.asig.containsKey(n.id)) return null;
@@ -1348,7 +1417,7 @@ public final class Crianzas {
         Set<Integer> fam = familiaSp();
         List<X> L = new ArrayList<>();
         for (Breeder b : stock()) {
-            if (fuera.contains(b.id()) || b.t() != 'B') continue;
+            if (fuera.contains(b.id()) || b.t() != 'B' || !grupoOk(b)) continue;
             X x = new X();
             x.b = b;
             x.eg = egDe(b);
@@ -1356,10 +1425,11 @@ public final class Crianzas {
                 x.m |= 1 << i;
                 x.n++;
             }
-            x.tot = b.ivTotales();
+            x.tot = totDe(b, cfg);
             x.sf = Especies.costoSafari(b.dex());
             boolean linea = fam.contains(b.dex()) && b.g() != 'M';
-            if (!linea && x.n >= 2) {
+            boolean elegido = libre || p.asig.containsValue(b.id());
+            if (!linea && x.n >= 2 && elegido) {
                 x.extra = true;
                 L.add(x);
             } else if (x.m != 0 && x.tot == x.n) L.add(x);
@@ -1418,7 +1488,7 @@ public final class Crianzas {
         Map<String, String> plan = new LinkedHashMap<>(), picks = new LinkedHashMap<>();
         aplanar(t.r(), cam, plan, picks);
         forma.putAll(plan);
-        crearPlan(false, null, new PlanRes(forma, picks, null, false, new int[]{0, 0, 0}), new HashSet<>(picks.values()));
+        crearPlan(false, null, new PlanRes(forma, picks, null, false, new int[]{0, 0, 0, 0}), new HashSet<>(picks.values()));
     }
 
     /** Usar la opción de rearmar ese tramo. */
@@ -1437,8 +1507,10 @@ public final class Crianzas {
             Tramo hecho = null;
             for (Nodo n : p.nodos) {
                 if (!n.hijos.isEmpty() || p.asig.containsKey(n.id) || n.set.size() < 2) continue;
-                Tramo t = tramo(p, n);
-                if (t != null && t.faltanNuevos() == 0) {
+                // Un lugar de 2 o más IV sin Pokémon nunca se queda así: se cría con cruces de tu PC; lo que siga
+                // faltando sale por separado (1x31 sueltos, fáciles de atrapar)
+                Tramo t = tramo(p, n, false);
+                if (t != null) {
                     hecho = t;
                     break;
                 }
@@ -1772,6 +1844,7 @@ public final class Crianzas {
                 todos.remove(u);
                 p.asig.remove(c.id);
                 p.hecho.remove(c.id);
+                p.conf.remove(c.id);
                 p.evo.remove(c.id);
                 p.criando.put(c.id, Instant.now().toString());
                 if (c.padre == null) p.fin = null;
@@ -1782,7 +1855,7 @@ public final class Crianzas {
                 if (!p.hecho.contains(c.id)) continue;
                 String u = p.asig.get(c.id);
                 Breeder x = porId.get(u);
-                if (x == null || ivExactos(p, c, x)) continue;
+                if (x == null || ivExactos(p, c, x) || p.conf.contains(c.id)) continue;
                 String a = p.asig.get(c.hijos.get(0)), b = p.asig.get(c.hijos.get(1));
                 if (a == null || b == null || !porId.containsKey(a) || !porId.containsKey(b)) continue;
                 Nodo pd = p.nodo(c.padre);
@@ -1790,13 +1863,14 @@ public final class Crianzas {
                 todos.remove(u);
                 p.asig.remove(c.id);
                 p.hecho.remove(c.id);
+                p.conf.remove(c.id);
                 p.evo.remove(c.id);
                 if (c.padre == null) p.fin = null;
                 cambio = true;
             }
             // Reparación: paso marcado hecho mientras los dos padres siguen en tu PC (tomó un Pokémon que ya tenías)
             for (Nodo c : cruces) {
-                if (!p.hecho.contains(c.id) || c.hijos.size() < 2) continue;
+                if (!p.hecho.contains(c.id) || c.hijos.size() < 2 || p.conf.contains(c.id)) continue;
                 String u = p.asig.get(c.id);
                 String a = p.asig.get(c.hijos.get(0)), b = p.asig.get(c.hijos.get(1));
                 if (u == null || a == null || b == null || !porId.containsKey(a) || !porId.containsKey(b)) continue;
@@ -1805,6 +1879,7 @@ public final class Crianzas {
                 todos.remove(u);
                 p.asig.remove(c.id);
                 p.hecho.remove(c.id);
+                p.conf.remove(c.id);
                 p.evo.remove(c.id);
                 if (c.padre == null) p.fin = null;
                 cambio = true;
@@ -1821,6 +1896,7 @@ public final class Crianzas {
                 todos.remove(u);
                 p.asig.remove(c.id);
                 p.hecho.remove(c.id);
+                p.conf.remove(c.id);
                 p.evo.remove(c.id);
                 p.criando.put(c.id, Instant.now().toString());
                 p.malSexo.add(c.id);
@@ -1852,7 +1928,7 @@ public final class Crianzas {
                     continue;
                 }
                 // Con más de un IV útil de sobra se gastaría de más en este paso (opción vieja): el lugar queda libre
-                boolean deMas = !n.sp && utiles(p, b) > n.set.size() + 1;
+                boolean deMas = !n.sp && (utiles(p, b) > n.set.size() + 1 || pierde31(p, n.set, b) > 1);
                 if (!deMas && b.t() != 'S' && !(b.t() == 'U' && !n.sp) && (n.sp || encaja(p, n.id, b))) continue;
                 p.asig.remove(n.id);
                 p.faltan.add(n.id);
@@ -1917,7 +1993,7 @@ public final class Crianzas {
                         if (todos.contains(x.id()) || !fam.contains(x.dex()) || !(hg == 0 || x.g() == hg || x.g() == 'X') || !ivDelPaso(p, c, x)) continue;
                         if (!llegoDespues(p, c, x.id())) continue;
                         // Con los datos del huevo: la cría tiene que salir de un huevo de esta familia (especie, IVs, sexo)
-                        if (huevoDe(p, c, fam, x) == null) continue;
+                        if (huevoDe(p, c, fam, x) == null && huevoPendiente(p, c, fam)) continue;
                         boolean nuevo = !p.vistos.contains(corto(x.id()));
                         boolean es = (pasada == 0 && nuevo && ivExactos(p, c, x)) || (pasada == 1 && ivExactos(p, c, x)) || (pasada == 2 && nuevo);
                         if (!es) continue;
@@ -1971,6 +2047,7 @@ public final class Crianzas {
                 if (usado != null && !usado.isEmpty()) huevos.remove(usado);
                 p.asig.put(c.id, cria.id());
                 p.hecho.add(c.id);
+                p.conf.add(c.id);
                 p.criando.remove(c.id);
                 todos.add(cria.id());
                 p.info.put(cria.id(), new Info(cria.dex(), cria.n(), cria.g(), cria.iv()));
@@ -2082,6 +2159,7 @@ public final class Crianzas {
     private void rearmar(PlanCria p, Nodo c, Set<String> todos) {
         p.criando.remove(c.id);
         p.hecho.remove(c.id);
+        p.conf.remove(c.id);
         p.evo.remove(c.id);
         for (Nodo n : subarbol(p, c.id)) {
             if (n.id == c.id) continue;
@@ -2373,9 +2451,60 @@ public final class Crianzas {
             if (prev != null && prev.cruces() >= t.ahorra()) continue;
             mejor.put(clave.id(), new Opcion(clave, set, null, g, t.ahorra(), Math.max(0, t.faltanAhora() - t.faltanNuevos()), t.pierde(), n.id));
         }
-        List<Opcion> out = new ArrayList<>(mejor.values());
+        // Cada opción se prueba de verdad sobre una copia: solo sale si ahorra cruces y no te deja sin nadie en otro lugar
+        int[] antes = medida(p);
+        List<Opcion> out = new ArrayList<>();
+        for (Opcion o : mejor.values()) {
+            if (o.nodo() != null && o.tramo() == null) {
+                out.add(o);
+                continue;
+            }
+            Crianzas cp = copia();
+            cp.aplicar(o);
+            PlanCria q = cp.planAqui();
+            if (q == null) continue;
+            int[] luego = cp.medida(q);
+            if (luego[1] > antes[1] || luego[0] >= antes[0] && !(luego[0] == antes[0] && luego[1] < antes[1])) continue;
+            out.add(new Opcion(o.b(), o.set(), o.nodo(), o.g(), antes[0] - luego[0], antes[1] - luego[1], o.pierde(), o.tramo()));
+        }
         out.sort((a, b) -> b.cruces() - a.cruces());
         return out;
+    }
+
+    /** {cruces sin hacer, Pokémon que te faltan} del plan. */
+    private int[] medida(PlanCria p) {
+        int cr = 0, fa = 0;
+        for (Nodo c : crucesPlan(p)) if (!p.hecho.contains(c.id)) cr++;
+        for (Falta f : faltanPlan(p)) fa += f.m() + f.f();
+        return new int[]{cr, fa};
+    }
+
+    private void aplicar(Opcion o) {
+        if (o.tramo() != null) usarTramo(o.tramo());
+        else if (o.rehace()) usarRehacer(o.b().id());
+        else usarOpcion(o.nodo(), o.b().id());
+    }
+
+    /**
+     * Usar una opción de Puedes ahorrar cruces. Si al usarla te faltaría alguien más o no ahorra cruces, la cadena
+     * se queda como estaba y devuelve false.
+     */
+    public boolean usar(Opcion o) {
+        PlanCria p = planAqui();
+        if (p == null) return false;
+        String s = slot;
+        PlanCria antes = COPIA.fromJson(COPIA.toJson(p), PlanCria.class);
+        antes.normalize();
+        int[] m0 = medida(p);
+        aplicar(o);
+        PlanCria q = planes.get(s);
+        int[] m1 = q == null ? new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE} : medida(q);
+        if (m1[1] > m0[1] || (m1[0] >= m0[0] && !(m1[0] == m0[0] && m1[1] < m0[1]))) {
+            planes.put(s, antes);
+            repartirPorPrioridad();
+            return false;
+        }
+        return true;
     }
 
     /** Tus Pokémon libres con IV de más que sirven para esta crianza (al menos 2 de sus IV). */
@@ -2385,7 +2514,7 @@ public final class Crianzas {
         CriaCfg c = cfg();
         List<String> out = new ArrayList<>();
         for (Breeder b : pcBreeders()) {
-            if (usados.contains(b.id()) || b.t() != 'B' || Especies.lineaUnSexo(b.dex())) continue;
+            if (usados.contains(b.id()) || b.t() != 'B' || Especies.lineaUnSexo(b.dex()) || !grupoOk(b)) continue;
             int n = 0;
             for (int s : c.picked()) if (b.iv()[s] == c.val[s]) n++;
             if (n >= 2 && !(familiaSp().contains(b.dex()) && b.g() != 'M')) out.add(b.id());
@@ -2402,7 +2531,7 @@ public final class Crianzas {
         Set<String> usados = new HashSet<>();
         for (PlanCria x : planesVigentes()) usados.addAll(x.asig.values());
         List<Breeder> libres = new ArrayList<>();
-        for (Breeder b : pcBreeders()) if (!usados.contains(b.id()) && !Especies.lineaUnSexo(b.dex())) libres.add(b);
+        for (Breeder b : pcBreeders()) if (!usados.contains(b.id()) && !Especies.lineaUnSexo(b.dex()) && grupoOk(b)) libres.add(b);
         List<Opcion> out = new ArrayList<>();
         Set<String> tomados = new HashSet<>();
         Set<Integer> tapados = new HashSet<>();
@@ -2423,7 +2552,7 @@ public final class Crianzas {
                 if (tomados.contains(b.id()) || !ivsDe(p, n.set, b) || !sirveRol(b, rol) || !encaja(p, n.id, b)) continue;
                 int extra = b.ivTotales() - n.set.size();
                 // Solo en un paso con todos sus IV útiles o con uno menos: nunca se gasta un 5x31 en un paso de 3
-                if (extra <= 0 || utiles(p, b) > n.set.size() + 1) continue;
+                if (extra <= 0 || utiles(p, b) > n.set.size() + 1 || pierde31(p, n.set, b) > 1) continue;
                 if (mejor == null || extra < mejorExtra) {
                     mejor = b;
                     mejorExtra = extra;
@@ -2440,6 +2569,25 @@ public final class Crianzas {
             out.add(new Opcion(mejor, new ArrayList<>(n.set), n.id, g, cr, fa, 0));
         }
         return out;
+    }
+
+    /**
+     * Cuántos IV buenos de este Pokémon se pierden en un paso con esos IV: sus 31 que el paso no lleva en 31, y sus 0
+     * que la crianza pide en 0 y el paso no lleva. Un 5x31 en un paso de 4 pierde uno; un Rhyperior 4x31 en un paso de 2
+     * pierde dos y no se usa solo. Un 0 VEL en una crianza con 0 VEL vale como un 31; si la crianza no pide 0, no vale nada.
+     * val: lo que pide la crianza en esa stat (-1 si no la pide).
+     */
+    static int pierde31(int[] iv, java.util.Collection<Integer> set, java.util.function.IntUnaryOperator val) {
+        int k = 0;
+        for (int s = 0; s < 6; s++) {
+            if (iv[s] == 31 && !(set.contains(s) && val.applyAsInt(s) == 31)) k++;
+            else if (iv[s] == 0 && val.applyAsInt(s) == 0 && !set.contains(s)) k++;
+        }
+        return k;
+    }
+
+    private static int pierde31(PlanCria p, List<Integer> set, Breeder b) {
+        return pierde31(b.iv(), set, s -> p.val.containsKey(s) ? p.val(s) : -1);
     }
 
     /** IV de este Pokémon que sirven a la crianza (los que eliges, con su valor). */

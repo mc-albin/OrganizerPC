@@ -77,7 +77,12 @@ public final class EggLog {
                 g = "FEMALE".equalsIgnoreCase(fg) ? 'F' : "MALE".equalsIgnoreCase(fg) ? 'M' : "GENDERLESS".equalsIgnoreCase(fg) ? 'X' : 0;
             }
             boolean shiny = o.has("shiny") && o.get("shiny").getAsBoolean();
-            return new com.diosesmon.organizerpc.crianza.Huevo(sp.getNationalPokedexNumber(), ivs, g, shiny, 0L);
+            int dex = sp.getNationalPokedexNumber();
+            // Huevo de una forma de Alola: su cría va con el número de esa forma
+            if (o.has("regionalAspect") && !o.get("regionalAspect").isJsonNull()
+                    && o.get("regionalAspect").getAsString().toLowerCase(java.util.Locale.ROOT).contains("alola"))
+                dex = com.diosesmon.organizerpc.crianza.Especies.deAlola(dex);
+            return new com.diosesmon.organizerpc.crianza.Huevo(dex, ivs, g, shiny, 0L);
         } catch (Exception e) {
             return null;
         }

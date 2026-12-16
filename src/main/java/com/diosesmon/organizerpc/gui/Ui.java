@@ -430,6 +430,19 @@ public final class Ui {
         ctx.getMatrices().scale(s, s, 1F);
         ctx.drawItem(stack, 0, 0);
         ctx.getMatrices().pop();
+        limpiarColor();
+    }
+
+    /**
+     * El dibujo de un Pokémon de Cobblemon puede dejar el color de pintar cambiado: lo que se dibujaba después
+     * (como la ficha azul de VEL en las tarjetas) salía de otro color. Se termina lo pendiente y se deja como estaba.
+     */
+    public void limpiarColor() {
+        if (!drawing()) return;
+        ctx.draw();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
     }
 
     /** Aspa (X) de {@code size} píxeles dibujada con rectángulos (no depende de la fuente). */

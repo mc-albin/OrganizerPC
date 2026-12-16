@@ -167,9 +167,7 @@ public final class Pairs {
     /** Insignia con texto y color (parejas manuales «P1» y de la wiki «L2»). */
     static void badge(DrawContext ctx, int x, int y, String t, int color) {
         int size = StorageSlot.SIZE;
-        Ui ui = new Ui(Ui.Mode.DRAW, ctx, -1, -1);
-        ui.roundBorder(x, y, size, size, color);
-        ui.roundBorder(x + 1, y + 1, size - 2, size - 2, Ui.alpha(color, 0x70));
+        frame(ctx, x, y, size, color);
         var tr = MinecraftClient.getInstance().textRenderer;
         double gs = MinecraftClient.getInstance().getWindow().getScaleFactor();
         float sc = (float) (Math.max(1, Math.round(0.5 * gs)) / gs);
@@ -180,6 +178,46 @@ public final class Pairs {
         ctx.getMatrices().scale(sc, sc, 1F);
         ctx.drawText(tr, t, 0, 0, 0xFF101215, false);
         ctx.getMatrices().pop();
+    }
+
+    static final int MALE = 0xFF5AA9FF, FEMALE = 0xFFF783AC;
+
+    /**
+     * Pastilla oscura en el lado izquierdo del hueco, debajo de la insignia: el sexo con el que debe salir la cría
+     * (♂ azul, ♀ rosa, ⚲ sin sexo, ★ dorada si sale tu Pokémon final). A la izquierda para no tapar el sexo real
+     * del Pokémon, que Cobblemon pone a la derecha.
+     */
+    static void sexo(DrawContext ctx, int x, int y, String label, String g) {
+        var tr = MinecraftClient.getInstance().textRenderer;
+        double gs = MinecraftClient.getInstance().getWindow().getScaleFactor();
+        float sc = (float) (Math.max(1, Math.round(0.5 * gs)) / gs);
+        int size = StorageSlot.SIZE;
+        int col = "★".equals(g) ? 0xFFFFD25A : "♀".equals(g) ? FEMALE : "⚲".equals(g) ? 0xFFB07CFF : MALE;
+        int w = (int) Math.ceil(tr.getWidth(g) * sc) + 3, h = (int) Math.ceil(8 * sc) + 2;
+        int px = x + 1, py = y + Math.max(h + 2, size / 2 - h / 2);
+        ctx.fill(px, py, px + w, py + h, 0xE0101215);
+        ctx.getMatrices().push();
+        ctx.getMatrices().translate(px + 1.5F, py + 1, 0);
+        ctx.getMatrices().scale(sc, sc, 1F);
+        ctx.drawText(tr, g, 0, 0, col, false);
+        ctx.getMatrices().pop();
+    }
+
+    /**
+     * Borde de la pareja sin la esquina de arriba a la derecha: ahí van la estrella del shiny y las marcas de
+     * Cobblemon, que el borde tapaba.
+     */
+    static void frame(DrawContext ctx, int x, int y, int size, int color) {
+        int c2 = Ui.alpha(color, 0x70), gap = 10;
+        int r = x + size, b = y + size;
+        ctx.fill(x + 1, y, r - gap, y + 1, color);
+        ctx.fill(x + 2, y + 1, r - gap, y + 2, c2);
+        ctx.fill(x, y + 1, x + 1, b - 1, color);
+        ctx.fill(x + 1, y + 2, x + 2, b - 2, c2);
+        ctx.fill(x + 1, b - 1, r - 1, b, color);
+        ctx.fill(x + 2, b - 2, r - 2, b - 1, c2);
+        ctx.fill(r - 1, y + gap, r, b - 1, color);
+        ctx.fill(r - 2, y + gap, r - 1, b - 2, c2);
     }
 
     /**
@@ -228,7 +266,11 @@ public final class Pairs {
         } else {
             var wm = com.diosesmon.organizerpc.cobblemon.CrianzaMod.pairs().markOf(mon.getUuid());
             // «C1»: crianza y número de pareja (el sexo que hay que ponerle está en el tooltip)
-            if (wm != null) badge(ctx, slot.getX(), slot.getY(), wm.label(), wm.color());
+            if (wm != null) {
+                badge(ctx, slot.getX(), slot.getY(), wm.label(), wm.color());
+                // El sexo que eliges para la cría al dejarlos en la guardería, sin pasar el ratón
+                sexo(ctx, slot.getX(), slot.getY(), wm.label(), PartyNameplates.glyph(wm));
+            }
             if (wm != null && wm.waiting()) waitBadge(ctx, slot.getX(), slot.getY(), "falta".equals(wm.state()) ? "FALTA" : "ESPERA", wm.color());
         }
         if (cfg().noWiki.contains(mon.getUuid())) noWikiBadge(ctx, slot.getX(), slot.getY());

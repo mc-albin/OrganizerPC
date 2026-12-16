@@ -66,6 +66,8 @@ public final class PlanCria {
     public Set<String> cambio = new LinkedHashSet<>();
     public Set<Integer> faltan = new LinkedHashSet<>();
     public Set<Integer> hecho = new LinkedHashSet<>();
+    /** Cruces cuya cría nació con los padres ya en la guardería: nunca se deshacen aunque los padres vuelvan. */
+    public Set<Integer> conf = new LinkedHashSet<>();
     /** Cruce → desde cuándo se está criando. */
     public Map<Integer, String> criando = new HashMap<>();
     public Set<Integer> evo = new LinkedHashSet<>();
@@ -118,6 +120,7 @@ public final class PlanCria {
         if (cambio == null) cambio = new LinkedHashSet<>();
         if (faltan == null) faltan = new LinkedHashSet<>();
         if (hecho == null) hecho = new LinkedHashSet<>();
+        if (conf == null) conf = new LinkedHashSet<>();
         if (criando == null) criando = new HashMap<>();
         if (evo == null) evo = new LinkedHashSet<>();
         if (malSexo == null) malSexo = new LinkedHashSet<>();

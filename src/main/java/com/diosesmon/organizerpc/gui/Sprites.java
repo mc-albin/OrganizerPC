@@ -27,8 +27,11 @@ final class Sprites {
         if (dex <= 0) return ItemStack.EMPTY;
         return POKE.computeIfAbsent(dex, d -> {
             try {
-                Species s = PokemonSpecies.getByPokedexNumber(d, "cobblemon");
-                return s == null ? ItemStack.EMPTY : PokemonItem.Companion.from(s);
+                Species s = PokemonSpecies.getByPokedexNumber(com.diosesmon.organizerpc.crianza.Especies.pokedex(d), "cobblemon");
+                if (s == null) return ItemStack.EMPTY;
+                // Formas de Alola: el mismo Pokémon con su aspecto
+                if (com.diosesmon.organizerpc.crianza.Especies.alola(d)) return PokemonItem.Companion.from(s, java.util.Set.of("alolan"), 1, null);
+                return PokemonItem.Companion.from(s);
             } catch (Throwable e) {
                 return ItemStack.EMPTY;
             }

@@ -455,8 +455,9 @@ final class TopBar {
             if (stripe != 0) ui.rect(cx + 1, cy + ch - 2, cw - 2, 2, stripe);
             String breedId = locked ? null : p.cfg().breedOwner(b);
             var breedCr = breedId == null ? null : crs.get(breedId);
+            // Franja de la crianza abajo: arriba tapaba la estrella de las cajas con Pokémon de crianza
             if (breedCr != null && PanelState.stripMode != PanelState.StripMode.BREED) {
-                ui.rect(cx + 1, cy + 1, cw - 2, 2, breedCr.color());
+                ui.rect(cx + 1, cy + ch - 2, cw - 2, 2, breedCr.color());
             }
             int border = b == current || mine || breedMine ? 0xFFFFFFFF : hov ? Ui.BORDER_HOVER : Ui.alpha(0xFFFFFF, 0x18);
             ui.roundBorder(cx, cy, cw, ch, border);
